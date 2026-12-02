@@ -305,13 +305,19 @@
     "newsreader": "Newsreader:ital,wght@0,200..800;1,200..800",
     "pt-serif": "PT+Serif:ital,wght@0,400;0,700;1,400;1,700",
   };
-  const requestedGoogleFonts = new Set();
+  const requestedGoogleFonts = new Map();
   let pendingFont = Promise.resolve();
   const loadSelectedGoogleFont = () => {
     const selected = controls.font.value === "site" && controls.template.value === "europass-minimal"
       ? "eb-garamond" : controls.font.value;
-    if (!Object.hasOwn(googleFonts, selected) || requestedGoogleFonts.has(selected)) return;
-    requestedGoogleFonts.add(selected);
+    if (!Object.hasOwn(googleFonts, selected)) {
+      pendingFont = Promise.resolve();
+      return;
+    }
+    if (requestedGoogleFonts.has(selected)) {
+      pendingFont = requestedGoogleFonts.get(selected);
+      return;
+    }
     const stylesheet = document.createElement("link");
     stylesheet.rel = "stylesheet";
     stylesheet.href = "https://fonts.googleapis.com/css2?family=" + googleFonts[selected] + "&display=swap";
@@ -336,6 +342,7 @@
         resolve();
       }, { once: true });
     });
+    requestedGoogleFonts.set(selected, pendingFont);
     document.head.appendChild(stylesheet);
   };
   const templateDefaults = {
