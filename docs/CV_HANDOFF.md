@@ -1880,3 +1880,9 @@ weight, lack of rules, all six font selections, paper preview and simulated
 native print. The font test stubs remote CSS; actual glyph appearance and
 PDF embedding require a browser with access to Google Fonts. Run the
 existing CV browser workflow for Chromium desktop and mobile WebKit.
+
+## Unified Skills and Europass Minimal alignment
+
+The owner requested right-aligned dates and increased spacing between sections. This means right-aligning the date/location/credential text **within the existing left gutter**, not moving the date column to the right side of the document. The new variant uses reading section gaps of 2.6/1.8/1.1 rem (balanced/compact/LaTeX) and paper section margins of 16/12/8 pt, with the same paper rules for screen and print. Other template spacing remains unchanged.
+
+All CV templates now display a single **Skills** section containing the seven existing technical categories plus a final Languages row. Technical terms use literal ASCII commas and spaces, not middle dots. The language values remain the reported overall proficiency, not invented subskill scores. Keep source `Technical Skills` and `Languages` keys in YAML for compatibility; Liquid joins them at rendering time, preserving the existing technical-skills section ID, with one section control. The former standalone Europass language table is intentionally superseded. Old local section orders migrate by dropping the obsolete languages ID and retaining the original technical-skills position. No content is removed. Commas improve conventional tokenization but cannot guarantee ATS behavior. Browser checks cover date alignment, spacing, legacy order migration, all templates, unified Skills, and printable clones.

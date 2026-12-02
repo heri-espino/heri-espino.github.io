@@ -250,18 +250,18 @@ if (exists("_pages/cv.md")) {
       !cvScript.includes("syncSectionOrder()") ||
       !cvScript.includes('controls.template.value === "europass"') ||
       !cvScript.includes("sectionContainer.appendChild(section)") ||
-      !cvRenderer.includes('class="cv-europass-language-table"') ||
-      !cvRenderer.includes("Mother tongue(s)") ||
+      !cvRenderer.includes('class="cv-language-skills"') ||
+      !cvRenderer.includes("cv.sections.Languages") ||
       !cvStyles.includes('.cv-page[data-cv-template="europass"] .cv-entry-heading {') ||
       !cvStyles.includes("display: contents;") ||
       !cvStyles.includes('.cv-page[data-cv-template="europass"] .cv-entry-heading .cv-meta')) {
     failures.push("Europass must reorder work/education/skills and display dates left of entry content with honest language data.");
   }
-  if (!cvRenderer.includes("Listening, reading, spoken interaction") ||
+  if (!cvRenderer.includes("language.values | escape") ||
       !cvScript.includes('"Professional Experience", "Programming Experience", "Academic Experience"') ||
       !cvScript.includes('"Education", "Credentials", "Schools"') ||
       cvScript.includes('"Volunteering",')) {
-    failures.push("Europass must not fabricate CEFR subskill scores and must prioritize work before education.");
+    failures.push("Europass must preserve reported overall language levels and prioritize work before education.");
   }
   if (!cvStyles.includes('[data-cv-paginated="true"][data-cv-preview="paper"]') || !cvScript.includes('root.dataset.cvPaginated = "true"')) {
     failures.push("The CV must remain readable without JavaScript.");

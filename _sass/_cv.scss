@@ -3301,8 +3301,8 @@
   grid-row: 1;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  text-align: left !important;
+  align-items: flex-end;
+  text-align: right !important;
   margin: 0;
   width: 100%;
   max-width: none;
@@ -3342,4 +3342,37 @@
    screen measurement. A modest section gap replaces horizontal rules. */
 .cv-page[data-cv-template="europass-minimal"] .cv-preview-paper-body .cv-section > h2 {
   break-after: avoid;
+}
+
+
+/* Europass Minimal: dates stay in their left-hand gutter, but align at
+   the right edge next to the corresponding record. Increased whitespace
+   between major sections replaces decorative dividers; preserve density
+   differences and identical paper measurements in screen/print. */
+.cv-page[data-cv-template="europass-minimal"] #cv-document .cv-content {
+  gap: 2.6rem;
+}
+.cv-page[data-cv-template="europass-minimal"][data-cv-density="compact"] #cv-document .cv-content {
+  gap: 1.8rem;
+}
+.cv-page[data-cv-template="europass-minimal"][data-cv-density="latex"] #cv-document .cv-content {
+  gap: 1.1rem;
+}
+.cv-page[data-cv-template="europass-minimal"] .cv-preview-paper-body .cv-section {
+  margin-bottom: 16pt;
+}
+.cv-page[data-cv-template="europass-minimal"][data-cv-density="compact"] .cv-preview-paper-body .cv-section {
+  margin-bottom: 12pt;
+}
+.cv-page[data-cv-template="europass-minimal"][data-cv-density="latex"] .cv-preview-paper-body .cv-section {
+  margin-bottom: 8pt;
+}
+
+/* Semantic category/value rows keep skills and natural-language proficiency
+   together in the Skills section. Print clones preserve the same plain text.
+   Wrap long lists rather than clip, even with narrow fonts or mobile widths. */
+.cv-page .cv-skills dd {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
