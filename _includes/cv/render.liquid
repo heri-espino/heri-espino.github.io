@@ -278,8 +278,10 @@
                       {% assign cv_academic_context = true %}
                     {% endif %}
                     {% assign cv_org_logo = nil %}
+                    {% assign cv_hide_org_icon = false %}
                     {% for cv_logo_rule in site.data.cv_organization_logos %}
                       {% if cv_org_name contains cv_logo_rule.match %}
+                        {% assign cv_hide_org_icon = cv_logo_rule.hide %}
                         {% if cv_logo_rule.issuer_key %}
                           {% assign cv_issuer_logo = site.data.credential_issuers[cv_logo_rule.issuer_key] %}
                           {% assign cv_org_logo = cv_issuer_logo.logo %}
@@ -309,12 +311,14 @@
                     {% endif %}
                     {% if entry.institution %}
                       <p class="cv-organization">
+                        {% unless cv_hide_org_icon %}
                         <span class="cv-org-symbol" aria-hidden="true">
                           {% if cv_org_logo %}
                             <img class="cv-org-logo" src="{{ cv_org_logo_src | escape }}" alt="" width="16" height="16" data-cv-org-logo hidden>
                           {% endif %}
                           <i class="fa-solid {{ cv_fallback_icon }} cv-org-icon" aria-hidden="true"></i>
                         </span>
+                        {% endunless %}
                         {% if entry.institution_url %}<a href="{{ entry.institution_url }}" target="_blank" rel="noopener noreferrer">{% endif %}
                         {{ entry.institution }}
                         {% if entry.institution_url %}</a>{% endif %}
@@ -322,12 +326,14 @@
                     {% endif %}
                     {% if entry.organization %}
                       <p class="cv-organization">
+                        {% unless cv_hide_org_icon %}
                         <span class="cv-org-symbol" aria-hidden="true">
                           {% if cv_org_logo %}
                             <img class="cv-org-logo" src="{{ cv_org_logo_src | escape }}" alt="" width="16" height="16" data-cv-org-logo hidden>
                           {% endif %}
                           <i class="fa-solid {{ cv_fallback_icon }} cv-org-icon" aria-hidden="true"></i>
                         </span>
+                        {% endunless %}
                         {% if entry.organization_url %}<a href="{{ entry.organization_url }}" target="_blank" rel="noopener noreferrer">{% endif %}
                         {{ entry.organization }}
                         {% if entry.organization_url %}</a>{% endif %}
@@ -336,7 +342,7 @@
                     {% if entry.links %}
                       <p class="cv-links{% if entry.paper_hide_redundant_links %} cv-paper-redundant-links{% endif %}">
                         {% for link in entry.links %}
-                          <a href="{{ link.url | escape }}" target="_blank" rel="noopener noreferrer">{% if link.url contains 'zenodo.org' or link.url contains 'zenodo.' %}<img class="cv-zenodo-mark" src="https://about.zenodo.org/static/img/icons/zenodo-icon-blue.svg" alt="" width="14" height="14" aria-hidden="true" loading="lazy">{% endif %}{{ link.label | escape }}{% if link.doi %} · DOI: {{ link.doi | escape }}{% endif %}</a>
+                          <a href="{{ link.url | escape }}" target="_blank" rel="noopener noreferrer">{% if link.url contains 'zenodo.org' or link.url contains 'zenodo.' %}<img class="cv-zenodo-mark" src="https://about.zenodo.org/static/img/icons/zenodo-icon-blue.svg" alt="" width="14" height="14" aria-hidden="true" loading="lazy">{% endif %}{{ link.label | escape }}{% if link.doi %}{% unless link.label == "DOI" %} · DOI{% endunless %}: {{ link.doi | escape }}{% endif %}</a>
                         {% endfor %}
                       </p>
                     {% endif %}

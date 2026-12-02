@@ -162,7 +162,7 @@ test("Papers separates unsubmitted research notes from internal research studies
   await expect(page.locator("#published-technical-articles .portfolio-card")).toHaveCount(3);
 });
 
-test("Elsevier journal publication remains in CV Manuscripts with DOI and Zenodo links", async ({ page }) => {
+test("Elsevier journal publication remains in CV Manuscripts with concise DOI and portfolio links", async ({ page }) => {
   const doi = "10.1016/j.comgeo.2026.102287";
   const doiUrl = "https://doi.org/" + doi;
   const journalUrl = "https://www.sciencedirect.com/science/article/pii/S0925772126000453";
@@ -189,12 +189,14 @@ test("Elsevier journal publication remains in CV Manuscripts with DOI and Zenodo
     hasText: "Stepping–Stone diversion neighborhoods",
   });
   await expect(cvJournal).toHaveCount(1);
-  await expect(cvJournal).toContainText("Published");
-  await expect(cvJournal).toContainText(doi);
-  await expect(cvJournal.locator('.cv-links a[href="' + journalUrl + '"]')).toHaveCount(1);
-  await expect(cvJournal.locator('.cv-links a[href="' + doiUrl + '"]')).toHaveCount(1);
-  await expect(cvJournal.locator('.cv-links a[href="https://doi.org/10.5281/zenodo.21291269"]')).toHaveCount(1);
-  await expect(cvJournal.locator('.cv-links a[href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7634746"]')).toHaveCount(1);
+  await expect(cvJournal.locator(".cv-entry-role")).toHaveText("First Author");
+  await expect(cvJournal.locator(".cv-organization")).toHaveText("Elsevier · Computational Geometry");
+  await expect(cvJournal.locator(".cv-date")).toHaveText("Nov 2026");
+  await expect(cvJournal.locator(".cv-location")).toHaveCount(0);
+  await expect(cvJournal.locator("h3 a")).toHaveAttribute("href", journalUrl);
+  await expect(cvJournal.locator(".cv-links a")).toHaveCount(2);
+  await expect(cvJournal.locator('.cv-links a[href="' + doiUrl + '"]')).toHaveText("DOI: " + doi);
+  await expect(cvJournal.locator('.cv-links a[href="https://heri-espino.github.io/papers/stepping-stone.html"]')).toHaveText("Portfolio");
   await expect(source.locator("[data-cv-record]")).toHaveCount(4);
   await expect(page.locator('#cv-document [data-cv-section="published-articles-technical-writing"]'))
     .not.toContainText("Stepping–Stone diversion neighborhoods");
@@ -1560,4 +1562,22 @@ test("CV Skills uses plain comma-separated categories and includes languages in 
   await expect(page.locator(".cv-preview-paper-body .cv-skills dd").first()).toContainText("Python, Julia, C++");
   await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
   await page.emulateMedia({ media: "screen" });
+});
+
+
+test("CV selected software records omit all icons and AbaQuant uses the light Q", async ({ page }) => {
+  await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
+  const check = async (container) => {
+    for (const name of ["AwesomeFigures", "Docling Math", "Trend Estimation"]) {
+      const record = container.locator(".cv-entry, .cv-compact-entry").filter({ has: page.locator(".cv-organization", { hasText: name }) });
+      await expect(record).toHaveCount(1);
+      await expect(record.locator(".cv-org-symbol, .cv-org-icon, .cv-org-logo")).toHaveCount(0);
+    }
+    const aba = container.locator(".cv-entry, .cv-compact-entry").filter({ has: page.locator(".cv-organization", { hasText: /^AbaQuant$/ }) });
+    await expect(aba.locator(".cv-org-logo")).toHaveAttribute("src", /AbaQuant\/AbaQuant\/main\/docs\/_static\/q_light\.png$/);
+  };
+  await check(page.locator("#cv-document"));
+  await page.locator("#cv-panel-toggle").click();
+  await page.locator("#cv-preview").click();
+  await check(page.locator("#cv-paged-preview"));
 });

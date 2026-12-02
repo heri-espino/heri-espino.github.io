@@ -125,3 +125,7 @@ The owner explicitly supplied three raster source images for CV logo replacement
 | IESE Business School | `image(20261116-073659).png` | `iese-shield-owner.webp` | Preserve red shield, remove white background and excess margins |
 
 All three live in `assets/img/cv-organizations/`. Do not generate institutional marks from text or unrelated logos; they are user-provided images and not endorsements. Old local assets remain intact. Paletas is connected via `_data/cv_organization_logos.yml`; NYU and IESE connect via `_data/credential_issuers.yml`, reused by CV and credentials. Local URL conversion with `relative_url` now serves both publishing base paths. Asset and browser checks validate WebP signatures, actual image load and source-matched site paths.
+
+## 2026-12-02 — Owner-directed software logo simplification
+
+AbaQuant now uses its official white-background navy Q at `https://raw.githubusercontent.com/AbaQuant/AbaQuant/main/docs/_static/q_light.png`. This was visually compared to the historical Preety Good Quantum navy Q asset. The current quantum-cat mark is not changed. Trend Estimation, AwesomeFigures and Docling Math are deliberately text-only in the CV; the logo-rule hide flag suppresses both image and fallback glyph. Historical SVG assets remain in the repository, and the audit classifies the hidden rules separately from unmatched institutions.
