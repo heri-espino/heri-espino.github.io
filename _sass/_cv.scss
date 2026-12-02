@@ -3222,10 +3222,11 @@
 .cv-page[data-cv-font="libre-baskerville"] { --cv-font-stack: "Libre Baskerville", Georgia, "Times New Roman", serif; }
 .cv-page[data-cv-font="newsreader"] { --cv-font-stack: "Newsreader", Georgia, "Times New Roman", serif; }
 .cv-page[data-cv-font="pt-serif"] { --cv-font-stack: "PT Serif", Georgia, "Times New Roman", serif; }
+.cv-page[data-cv-font="stix-two-text"] { --cv-font-stack: "STIX Two Text", Georgia, "Times New Roman", serif; }
 
 /* Webfont choices apply to every template, including paper clones. Do not
    override icon fonts or the site's navigation. */
-.cv-page:is([data-cv-template="europass-minimal"], [data-cv-font="dm-serif-display"], [data-cv-font="eb-garamond"], [data-cv-font="fraunces"], [data-cv-font="libre-baskerville"], [data-cv-font="newsreader"], [data-cv-font="pt-serif"]) :is(#cv-document, .cv-preview-paper-body) :is(h1, h2, h3, summary, p, li, dt, dd, table, caption) {
+.cv-page:is([data-cv-template="europass-minimal"], [data-cv-font="dm-serif-display"], [data-cv-font="eb-garamond"], [data-cv-font="fraunces"], [data-cv-font="libre-baskerville"], [data-cv-font="newsreader"], [data-cv-font="pt-serif"], [data-cv-font="stix-two-text"]) :is(#cv-document, .cv-preview-paper-body) :is(h1, h2, h3, summary, p, li, dt, dd, table, caption) {
   font-family: var(--cv-font-stack);
   font-optical-sizing: auto;
 }

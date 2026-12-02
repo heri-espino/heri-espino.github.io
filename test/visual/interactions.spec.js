@@ -1507,19 +1507,21 @@ test("CV Europass Minimal uses a rule-free date gutter and selectable Google Fon
   await expect(page.locator("#cv-sections")).toHaveCSS("row-gap", "41.6px");
   const sectionOrder = await page.locator("#cv-sections > [data-cv-section]").evaluateAll((nodes) => nodes.map((node) => node.dataset.cvTitle));
   expect(sectionOrder.indexOf("Professional Experience")).toBeLessThan(sectionOrder.indexOf("Education"));
-  for (const [value, family] of [["dm-serif-display", "DM Serif Display"], ["eb-garamond", "EB Garamond"], ["fraunces", "Fraunces"], ["libre-baskerville", "Libre Baskerville"], ["newsreader", "Newsreader"], ["pt-serif", "PT Serif"]]) {
+  for (const [value, family] of [["dm-serif-display", "DM Serif Display"], ["eb-garamond", "EB Garamond"], ["fraunces", "Fraunces"], ["libre-baskerville", "Libre Baskerville"], ["newsreader", "Newsreader"], ["pt-serif", "PT Serif"], ["stix-two-text", "STIX Two Text"]]) {
     await font.selectOption(value);
     await expect(page.locator("#cv-document h1")).toHaveCSS("font-family", new RegExp(family));
   }
   await expect.poll(() => fontRequests.filter((url) => url.includes("family=PT+Serif")).length).toBe(1);
+  await expect.poll(() => fontRequests.filter((url) => url.includes("family=STIX+Two+Text")).length).toBe(1);
   await page.locator("#cv-preview").click();
   expect(await layout(".cv-preview-paper-body .cv-entry")).toEqual({display: "grid", headingDisplay: "contents", dateLeft: true, border: "0px", alignment: "right"});
-  await expect(page.locator(".cv-preview-paper-body h1").first()).toHaveCSS("font-family", /PT Serif/);
+  await expect(page.locator(".cv-preview-paper-body h1").first()).toHaveCSS("font-family", /STIX Two Text/);
   await expect(page.locator(".cv-preview-paper-body .cv-section").first()).toHaveCSS("margin-bottom", /10\.66/);
   await page.emulateMedia({ media: "print" });
   await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
   expect(await layout(".cv-preview-paper-body .cv-entry")).toEqual({display: "grid", headingDisplay: "contents", dateLeft: true, border: "0px", alignment: "right"});
   await expect(page.locator(".cv-preview-paper-body h1").first()).toHaveCSS("font-weight", "400");
+  await expect(page.locator(".cv-preview-paper-body h1").first()).toHaveCSS("font-family", /STIX Two Text/);
   if (testInfo.project.name === "desktop") {
     const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
     expect(pdf.subarray(0, 4).toString()).toBe("%PDF");
@@ -1541,7 +1543,10 @@ test("CV Skills uses plain comma-separated categories and includes languages in 
   for (const template of ["personal", "harvard", "europass", "europass-minimal", "minimal", "editorial", "professional"]) {
     await page.locator("#cv-template").selectOption(template);
     await expect(skills.locator("summary [role=heading]")).toHaveText("Skills");
-    await expect(skills.locator(".cv-skills > div")).toHaveCount(8);
+    await expect(skills.locator(".cv-skills > div")).toHaveCount(13);
+    for (const keyword of ["Microsoft Excel", "Amazon Web Services (AWS)", "Microsoft Azure", "Software as a Service (SaaS)", "Semidefinite Programming (SDP)", "Credit Scoring", "GitHub Actions", "Power BI"]) {
+      await expect(skills.locator(".cv-skills")).toContainText(keyword);
+    }
     await expect(skills.locator(".cv-skills dd").first()).toHaveText("Python, Julia, C++, C, R, Java, Mosel, VBA, SQL");
     await expect(skills.locator(".cv-skills")).not.toContainText(" · ");
     await expect(skills.locator(".cv-language-skills dd")).toHaveText(languageText);

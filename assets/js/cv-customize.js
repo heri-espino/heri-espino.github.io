@@ -294,8 +294,8 @@
     burgundy: "#7b2d42",
     graphite: "#363d48",
   };
-  // Load only the selected Google Fonts family. The uploaded collection
-  // contains these six families; no binary fonts are copied to the site.
+  // Load only the selected Google Fonts family. The owner supplied these
+  // families; no binary fonts are copied to the site.
   // The fixed catalog keeps external URLs independent of arbitrary input.
   const googleFonts = {
     "dm-serif-display": "DM+Serif+Display:ital@0;1",
@@ -304,6 +304,7 @@
     "libre-baskerville": "Libre+Baskerville:ital,wght@0,400..700;1,400..700",
     "newsreader": "Newsreader:ital,wght@0,200..800;1,200..800",
     "pt-serif": "PT+Serif:ital,wght@0,400;0,700;1,400;1,700",
+    "stix-two-text": "STIX+Two+Text:ital,wght@0,400..700;1,400..700",
   };
   const requestedGoogleFonts = new Map();
   let pendingFont = Promise.resolve();
@@ -329,7 +330,8 @@
         const faceName = selected.split("-").map((word) => word[0].toUpperCase() + word.slice(1)).join(" ");
         const fontFamily = selected === "eb-garamond" ? "EB Garamond" :
           selected === "dm-serif-display" ? "DM Serif Display" :
-          selected === "pt-serif" ? "PT Serif" : faceName;
+          selected === "pt-serif" ? "PT Serif" :
+          selected === "stix-two-text" ? "STIX Two Text" : faceName;
         const fontReady = document.fonts?.load('400 12px "' + fontFamily + '"');
         Promise.resolve(fontReady).catch(() => {}).then(() => document.fonts?.ready).then(() => {
           if (!printWasPrepared) renderPagedPreview();
