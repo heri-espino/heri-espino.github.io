@@ -707,13 +707,13 @@ cv:
           - "Retail optimization: designed a method to improve in-store sales."
 
     Technical Skills:
-      - { name: "Programming Languages", values: "Python · Julia · C++ · C · R · Java · Mosel · VBA · SQL" }
-      - { name: "AI & Machine Learning", values: "PyTorch · TensorFlow · scikit-learn · Statsmodels · CatBoost · XGBoost · Vertex AI · LangChain · Ollama · Docling" }
-      - { name: "Scientific Computing", values: "NumPy · SciPy · Numba · pandas · Polars · RAPIDS" }
-      - { name: "Data Engineering & Cloud", values: "Google Cloud Platform · Apache Airflow · PostgreSQL · MySQL · MongoDB · Neo4j · REST APIs · ETL pipelines" }
-      - { name: "Development & Systems", values: "Git · Docker · Jupyter · Google Colab · RStudio · uv · Conda · Vim · WSL2 · Linux · macOS · Windows 11 · Bash · Zsh · PowerShell" }
-      - { name: "Visualization & Documents", values: "Matplotlib · Plotly · Seaborn · UMAP · LaTeX/Beamer · Marp · Streamlit · Markdown · HTML · Power BI · Quarto · GeoGebra · Desmos" }
-      - { name: "Research & Specialized Tools", values: "NetworkX · GeoPandas · Mesa · Solara · Qiskit · NetLogo · QGIS · Mapper · Bloomberg Terminal · IBKR Trader Workstation" }
+      - { name: "Programming Languages", values: "Python, Julia, C++, C, R, Java, Mosel, VBA, SQL" }
+      - { name: "AI & Machine Learning", values: "PyTorch, TensorFlow, scikit-learn, Statsmodels, CatBoost, XGBoost, Vertex AI, LangChain, Ollama, Docling" }
+      - { name: "Scientific Computing", values: "NumPy, SciPy, Numba, pandas, Polars, RAPIDS" }
+      - { name: "Data Engineering & Cloud", values: "Google Cloud Platform, Apache Airflow, PostgreSQL, MySQL, MongoDB, Neo4j, REST APIs, ETL pipelines" }
+      - { name: "Development & Systems", values: "Git, Docker, Jupyter, Google Colab, RStudio, uv, Conda, Vim, WSL2, Linux, macOS, Windows 11, Bash, Zsh, PowerShell" }
+      - { name: "Visualization & Documents", values: "Matplotlib, Plotly, Seaborn, UMAP, LaTeX/Beamer, Marp, Streamlit, Markdown, HTML, Power BI, Quarto, GeoGebra, Desmos" }
+      - { name: "Research & Specialized Tools", values: "NetworkX, GeoPandas, Mesa, Solara, Qiskit, NetLogo, QGIS, Mapper, Bloomberg Terminal, IBKR Trader Workstation" }
 
     Credentials:
       - name: "AI in Financial Services: Foundations through Future Trends"

@@ -121,11 +121,12 @@
       <div class="cv-section-order-list" id="cv-section-order-list" role="list" aria-label="CV section order">
         {% for section_pair in cv.sections %}
           {% assign title = section_pair[0] %}
+          {% if title == "Languages" %}{% continue %}{% endif %}
           <div class="cv-section-order-item" data-cv-order-item="{{ title | slugify }}" role="listitem" draggable="true">
             <span class="cv-section-drag-indicator" aria-hidden="true">⋮⋮</span>
             <label>
               <input type="checkbox" data-cv-section-toggle="{{ title | slugify }}" checked>
-              <span>{{ title }}</span>
+              <span>{% if title == "Technical Skills" %}Skills{% else %}{{ title }}{% endif %}</span>
             </label>
             <div class="cv-section-order-actions">
               <button type="button" data-cv-move="up" aria-label="Move {{ title | escape }} up" title="Move up">↑</button>
@@ -220,12 +221,13 @@
   <article class="cv-content" id="cv-sections">
     {% for section_pair in cv.sections %}
       {% assign title = section_pair[0] %}
+          {% if title == "Languages" %}{% continue %}{% endif %}
       {% assign entries = section_pair[1] %}
       <section class="cv-section" data-cv-section="{{ title | slugify }}" data-cv-title="{{ title | escape }}" aria-labelledby="{{ title | slugify }}-heading">
         <details class="cv-details" open>
           <summary>
-            <span id="{{ title | slugify }}-heading" role="heading" aria-level="2">{{ title }}</span>
-            <span class="cv-details-count">{{ entries.size }} entries</span>
+            <span id="{{ title | slugify }}-heading" role="heading" aria-level="2">{% if title == "Technical Skills" %}Skills{% else %}{{ title }}{% endif %}</span>
+            <span class="cv-details-count">{% if title == "Technical Skills" %}{{ entries.size | plus: 1 }} categories{% else %}{{ entries.size }} entries{% endif %}</span>
           </summary>
           <div class="cv-details-body">
 
@@ -237,36 +239,11 @@
                 <dd>{{ entry.values }}</dd>
               </div>
             {% endfor %}
+            <div class="cv-language-skills">
+              <dt>Languages</dt>
+              <dd>{% for language in cv.sections.Languages %}{{ language.name | escape }} ({{ language.values | escape }}){% unless forloop.last %}, {% endunless %}{% endfor %}</dd>
+            </div>
           </dl>
-        {% elsif title == 'Languages' %}
-          <ul class="cv-inline-list">
-            {% for entry in entries %}
-              <li>
-                <strong>{{ entry.name }}</strong> — {{ entry.values }}
-              </li>
-            {% endfor %}
-          </ul>
-          <div class="cv-europass-languages" aria-label="Europass language skills">
-            <p class="cv-europass-mother-tongue"><strong>Mother tongue(s)</strong>
-              {% for entry in entries %}
-                {% assign lang_level = entry.values | downcase %}
-                {% if lang_level contains 'native' %}{{ entry.name }}{% endif %}
-              {% endfor %}
-            </p>
-            <table class="cv-europass-language-table">
-              <caption>Other language(s) · Reported overall CEFR level</caption>
-              <thead><tr><th scope="col">Language</th><th scope="col">Overall level</th></tr></thead>
-              <tbody>
-                {% for entry in entries %}
-                  {% assign lang_level = entry.values | downcase %}
-                  {% unless lang_level contains 'native' %}
-                    <tr><th scope="row">{{ entry.name }}</th><td>{{ entry.values }}</td></tr>
-                  {% endunless %}
-                {% endfor %}
-              </tbody>
-            </table>
-            <p class="cv-europass-language-note">Listening, reading, spoken interaction, spoken production and writing are not individually assessed in the available CV data.</p>
-          </div>
         {% else %}
           <div class="{% if title == 'Education' or title == 'Professional Experience' or title == 'Manuscripts' or title == 'Completed Research' or title == 'Working Drafts & Notes' or title == 'Programming Experience' %}cv-entry-list{% else %}cv-compact-grid{% endif %}">
             {% for entry in entries %}

@@ -397,8 +397,7 @@
     "Manuscripts": "Manuscripts",
     "Completed Research": "Completed Research",
     "Working Drafts & Notes": "Working Drafts & Notes",
-    "Technical Skills": "Digital and technical skills",
-    "Languages": "Language skills",
+    "Technical Skills": "Skills",
     "Credentials": "Certificates and credentials",
     "Published Articles & Technical Writing": "Publications",
     "Selected Academic Projects": "Projects",
@@ -412,7 +411,7 @@
   const europassOrder = [
     "Professional Experience", "Programming Experience", "Academic Experience",
     "Education", "Credentials", "Schools",
-    "Languages", "Technical Skills", "Manuscripts", "Completed Research", "Working Drafts & Notes",
+    "Technical Skills", "Manuscripts", "Completed Research", "Working Drafts & Notes",
     "Published Articles & Technical Writing", "Selected Academic Projects",
     "Leadership", "Awards", "Selected Extracurricular Activities"
   ];
@@ -427,7 +426,7 @@
     // Rename the old browser-only section ID without discarding the user's
     // customized ordering or introducing a duplicate section.
     const normalized = Array.isArray(saved)
-      ? saved.map((id) => id === "submitted-manuscripts" ? "manuscripts" : id)
+      ? saved.filter((id) => id !== "languages").map((id) => id === "submitted-manuscripts" ? "manuscripts" : id)
       : null;
     if (normalized && normalized.length === defaultSectionIds.length &&
         new Set(normalized).size === normalized.length &&
@@ -510,7 +509,7 @@
     row.addEventListener("dragend", clearDraggedSection);
   });
   const europassGroup = (section) => ({
-    "Languages": "PERSONAL SKILLS",
+    "Technical Skills": "PERSONAL SKILLS",
     "Manuscripts": "ADDITIONAL INFORMATION"
   })[section.dataset.cvTitle] || "";
   const syncSectionOrder = () => {
@@ -530,7 +529,7 @@
     }
   };
 
-  const displayTitle = (section) => usesEuropeanOrder()
+  const displayTitle = (section) => section.dataset.cvTitle === "Technical Skills" ? "Skills" : usesEuropeanOrder()
     ? (europassLabels[section.dataset.cvTitle] || section.dataset.cvTitle)
     : section.dataset.cvTitle;
   const updateSectionTitles = () => {
@@ -622,10 +621,7 @@
 
     for (const section of orderedSections()) {
       if (section.hidden) continue;
-      const europassLanguages = root.dataset.cvTemplate === "europass" && section.dataset.cvTitle === "Languages";
-      const originalList = europassLanguages
-        ? section.querySelector(".cv-europass-languages")
-        : section.querySelector(".cv-entry-list, .cv-compact-grid, .cv-skills, .cv-inline-list");
+      const originalList = section.querySelector(".cv-entry-list, .cv-compact-grid, .cv-skills, .cv-inline-list");
       if (!originalList) continue;
       const items = Array.from(originalList.children).filter(
         (item) => item.dataset.cvIncluded !== "false"
