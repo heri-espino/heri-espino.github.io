@@ -1475,3 +1475,53 @@ test("CV print geometry has tight margins and matched compact preview typography
   await page.emulateMedia({ media: "screen" });
   await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
 });
+
+
+test("CV Europass Minimal uses a rule-free date gutter and selectable Google Fonts", async ({ page }, testInfo) => {
+  // No external network is necessary to test the selection and layout contract.
+  const fontRequests = [];
+  await page.route("https://fonts.googleapis.com/css2?**", async (route) => {
+    fontRequests.push(route.request().url());
+    await route.fulfill({ contentType: "text/css", body: "/* deterministic webfont fixture */" });
+  });
+  await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
+  await page.locator("#cv-panel-toggle").click();
+  const template = page.locator("#cv-template");
+  const font = page.locator("#cv-font");
+  await template.selectOption("europass-minimal");
+  const layout = async (selector) => page.locator(selector).first().evaluate((entry) => ({
+    display: getComputedStyle(entry).display,
+    headingDisplay: getComputedStyle(entry.querySelector(".cv-entry-heading")).display,
+    dateLeft: entry.querySelector(".cv-meta").getBoundingClientRect().x < entry.querySelector("h3").getBoundingClientRect().x,
+    border: getComputedStyle(entry).borderBottomWidth,
+  }));
+  expect(await layout("#cv-sections .cv-entry")).toEqual({display: "grid", headingDisplay: "contents", dateLeft: true, border: "0px"});
+  const heading = page.locator("#cv-sections .cv-details > summary").first();
+  await expect(heading).toHaveCSS("border-bottom-width", "0px");
+  await expect(heading).toHaveCSS("font-weight", "400");
+  await expect(page.locator("#cv-document h1")).toHaveCSS("font-weight", "400");
+  await expect(page.locator("#cv-document h1")).toHaveCSS("text-align", "center");
+  const sectionOrder = await page.locator("#cv-sections > [data-cv-section]").evaluateAll((nodes) => nodes.map((node) => node.dataset.cvTitle));
+  expect(sectionOrder.indexOf("Professional Experience")).toBeLessThan(sectionOrder.indexOf("Education"));
+  for (const [value, family] of [["dm-serif-display", "DM Serif Display"], ["eb-garamond", "EB Garamond"], ["fraunces", "Fraunces"], ["libre-baskerville", "Libre Baskerville"], ["newsreader", "Newsreader"], ["pt-serif", "PT Serif"]]) {
+    await font.selectOption(value);
+    await expect(page.locator("#cv-document h1")).toHaveCSS("font-family", new RegExp(family));
+  }
+  await expect.poll(() => fontRequests.filter((url) => url.includes("family=PT+Serif")).length).toBe(1);
+  await page.locator("#cv-preview").click();
+  expect(await layout(".cv-preview-paper-body .cv-entry")).toEqual({display: "grid", headingDisplay: "contents", dateLeft: true, border: "0px"});
+  await expect(page.locator(".cv-preview-paper-body h1").first()).toHaveCSS("font-family", /PT Serif/);
+  await page.emulateMedia({ media: "print" });
+  await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+  expect(await layout(".cv-preview-paper-body .cv-entry")).toEqual({display: "grid", headingDisplay: "contents", dateLeft: true, border: "0px"});
+  await expect(page.locator(".cv-preview-paper-body h1").first()).toHaveCSS("font-weight", "400");
+  if (testInfo.project.name === "desktop") {
+    const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
+    expect(pdf.subarray(0, 4).toString()).toBe("%PDF");
+    expect(pdf.byteLength).toBeGreaterThan(1000);
+  }
+  await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+  await page.emulateMedia({ media: "screen" });
+  await template.selectOption("europass");
+  await expect(page.locator(".cv-preview-paper-body .cv-section > h2").first()).not.toHaveCSS("border-bottom-width", "0px");
+});

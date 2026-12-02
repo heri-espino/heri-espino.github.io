@@ -294,10 +294,62 @@
     burgundy: "#7b2d42",
     graphite: "#363d48",
   };
+  // Load only the selected Google Fonts family. The uploaded collection
+  // contains these six families; no binary fonts are copied to the site.
+  // The fixed catalog keeps external URLs independent of arbitrary input.
+  const googleFonts = {
+    "dm-serif-display": "DM+Serif+Display:ital@0;1",
+    "eb-garamond": "EB+Garamond:ital,wght@0,400..800;1,400..800",
+    "fraunces": "Fraunces:ital,wght@0,100..900;1,100..900",
+    "libre-baskerville": "Libre+Baskerville:ital,wght@0,400..700;1,400..700",
+    "newsreader": "Newsreader:ital,wght@0,200..800;1,200..800",
+    "pt-serif": "PT+Serif:ital,wght@0,400;0,700;1,400;1,700",
+  };
+  const requestedGoogleFonts = new Map();
+  let pendingFont = Promise.resolve();
+  const loadSelectedGoogleFont = () => {
+    const selected = controls.font.value === "site" && controls.template.value === "europass-minimal"
+      ? "eb-garamond" : controls.font.value;
+    if (!Object.hasOwn(googleFonts, selected)) {
+      pendingFont = Promise.resolve();
+      return;
+    }
+    if (requestedGoogleFonts.has(selected)) {
+      pendingFont = requestedGoogleFonts.get(selected);
+      return;
+    }
+    const stylesheet = document.createElement("link");
+    stylesheet.rel = "stylesheet";
+    stylesheet.href = "https://fonts.googleapis.com/css2?family=" + googleFonts[selected] + "&display=swap";
+    pendingFont = new Promise((resolve) => {
+      stylesheet.addEventListener("load", () => {
+        // Recalculate page breaks with the newly available face. Do not
+        // rebuild the continuous native-print DOM during an active print.
+        if (!printWasPrepared) renderPagedPreview();
+        const faceName = selected.split("-").map((word) => word[0].toUpperCase() + word.slice(1)).join(" ");
+        const fontFamily = selected === "eb-garamond" ? "EB Garamond" :
+          selected === "dm-serif-display" ? "DM Serif Display" :
+          selected === "pt-serif" ? "PT Serif" : faceName;
+        const fontReady = document.fonts?.load('400 12px "' + fontFamily + '"');
+        Promise.resolve(fontReady).catch(() => {}).then(() => document.fonts?.ready).then(() => {
+          if (!printWasPrepared) renderPagedPreview();
+          resolve();
+        });
+      }, { once: true });
+      stylesheet.addEventListener("error", () => {
+        requestedGoogleFonts.delete(selected);
+        stylesheet.remove();
+        resolve();
+      }, { once: true });
+    });
+    requestedGoogleFonts.set(selected, pendingFont);
+    document.head.appendChild(stylesheet);
+  };
   const templateDefaults = {
     personal: "#00104c",
     harvard: "#252525",
     europass: "#2176ac",
+    "europass-minimal": "#303030",
     minimal: "#123b63",
     editorial: "#31536e",
     professional: "#27374d",
@@ -385,9 +437,10 @@
   } catch (_error) {
     // Storage can be disabled; reordering still works during this visit.
   }
+  const usesEuropeanOrder = () => ["europass", "europass-minimal"].includes(root.dataset.cvTemplate);
   const orderedSections = () => {
     if (customSectionIds) return customSectionIds.map((id) => sectionById.get(id));
-    if (root.dataset.cvTemplate !== "europass") return sections;
+    if (!usesEuropeanOrder()) return sections;
     return [...sections].sort((a, b) => {
       const ai = europassOrder.indexOf(a.dataset.cvTitle);
       const bi = europassOrder.indexOf(b.dataset.cvTitle);
@@ -477,7 +530,7 @@
     }
   };
 
-  const displayTitle = (section) => root.dataset.cvTemplate === "europass"
+  const displayTitle = (section) => usesEuropeanOrder()
     ? (europassLabels[section.dataset.cvTitle] || section.dataset.cvTitle)
     : section.dataset.cvTitle;
   const updateSectionTitles = () => {
@@ -668,6 +721,7 @@
     renderSectionOrderControls();
     updateSectionTitles();
     root.dataset.cvFont = controls.font.value;
+    loadSelectedGoogleFont();
     root.dataset.cvDensity = controls.density.value;
     viewDensity[root.dataset.cvPreview] = controls.density.value;
     root.dataset.cvMarkers = controls.markers.value;
@@ -745,7 +799,7 @@
   controls.template.addEventListener("change", () => {
     // Europass uses grouped sections by default, while users remain free to
     // choose the chronological timeline afterwards.
-    if (controls.template.value === "europass") controls.order.value = "sections";
+    if (controls.template.value === "europass" || controls.template.value === "europass-minimal") controls.order.value = "sections";
     render();
   });
   profileInput.addEventListener("input", () => {
@@ -911,7 +965,10 @@
     root.dataset.cvPrintMeasuring = "false";
     rasterizePrintGraphics();
   };
-  printButton.addEventListener("click", () => {
+  printButton.addEventListener("click", async () => {
+    // Give a just-selected webfont time to settle, but never block printing
+    // indefinitely when the external provider is unavailable.
+    await Promise.race([pendingFont, new Promise((resolve) => setTimeout(resolve, 2500))]);
     preparePaperPrint();
     window.print();
   });
@@ -945,4 +1002,7 @@
     });
   });
   if (document.fonts?.ready) document.fonts.ready.then(() => renderPagedPreview());
+  document.fonts?.addEventListener("loadingdone", () => {
+    if (!printWasPrepared) renderPagedPreview();
+  });
 })();
