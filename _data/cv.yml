@@ -708,11 +708,16 @@ cv:
 
     Technical Skills:
       - { name: "Programming Languages", values: "Python, Julia, C++, C, R, Java, Mosel, VBA, SQL" }
-      - { name: "AI & Machine Learning", values: "PyTorch, TensorFlow, scikit-learn, Statsmodels, CatBoost, XGBoost, Vertex AI, LangChain, Ollama, Docling" }
+      - { name: "Office & Productivity", values: "Microsoft Office, Microsoft 365, Microsoft Excel, Microsoft Word, Microsoft PowerPoint, Microsoft Outlook, Microsoft Teams, Microsoft Access" }
+      - { name: "Business Intelligence & Visualization", values: "Power BI, Tableau, SPSS (IBM SPSS Statistics), Matplotlib, Plotly, Seaborn, UMAP, Streamlit" }
+      - { name: "AI & Machine Learning", values: "Artificial Intelligence (AI), Machine Learning, Deep Learning, Generative AI, Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), Natural Language Processing (NLP), Computer Vision, Reinforcement Learning, Explainable AI (XAI), Feature Engineering, Predictive Modeling, PyTorch, TensorFlow, scikit-learn, Statsmodels, CatBoost, XGBoost, Vertex AI, LangChain, Ollama, Docling, Hugging Face, OpenAI API" }
       - { name: "Scientific Computing", values: "NumPy, SciPy, Numba, pandas, Polars, RAPIDS" }
-      - { name: "Data Engineering & Cloud", values: "Google Cloud Platform, Apache Airflow, PostgreSQL, MySQL, MongoDB, Neo4j, REST APIs, ETL pipelines" }
-      - { name: "Development & Systems", values: "Git, Docker, Jupyter, Google Colab, RStudio, uv, Conda, Vim, WSL2, Linux, macOS, Windows 11, Bash, Zsh, PowerShell" }
-      - { name: "Visualization & Documents", values: "Matplotlib, Plotly, Seaborn, UMAP, LaTeX/Beamer, Marp, Streamlit, Markdown, HTML, Power BI, Quarto, GeoGebra, Desmos" }
+      - { name: "Data Engineering & Cloud", values: "Google Cloud Platform (GCP), Amazon Web Services (AWS), Microsoft Azure, Software as a Service (SaaS), Google BigQuery, Apache Spark, PySpark, Databricks, Snowflake, Apache Airflow, PostgreSQL, MySQL, MongoDB, Neo4j, REST APIs, ETL pipelines, Kubernetes" }
+      - { name: "Development & Systems", values: "Git, Docker, Jupyter, Google Colab, RStudio, uv, Conda, Vim, WSL2, Linux, macOS, Windows 11, Bash, Zsh, PowerShell, GitHub, GitHub Actions, Visual Studio Code, CI/CD, MLOps, Agile Methodologies, Scrum" }
+      - { name: "Scientific Writing & Documents", values: "LaTeX/Beamer, Marp, Markdown, HTML, Quarto, GeoGebra, Desmos" }
+      - { name: "Statistics & Econometrics", values: "Statistical Modeling, Statistical Inference, Bayesian Statistics, Econometrics, Multivariate Statistics, Hypothesis Testing, Experimental Design, Time Series Analysis, Spatial Statistics" }
+      - { name: "Applied Mathematics & Optimization", values: "Probability Theory, Stochastic Processes, Stochastic Calculus, Monte Carlo Simulation, Numerical Analysis, Linear Algebra, Mathematical Optimization, Convex Optimization, Semidefinite Programming (SDP), Computational Geometry, Graph Theory, Topological Data Analysis (TDA), Operations Research" }
+      - { name: "Finance, Risk & Actuarial Science", values: "Quantitative Finance, Financial Modeling, Financial Analysis, Corporate Finance, Risk Management, Credit Risk, Market Risk, Operational Risk, Liquidity Risk, Portfolio Optimization, Derivatives Pricing, Fixed Income, Value at Risk (VaR), Expected Shortfall (ES), Stress Testing, Backtesting, Algorithmic Trading, Actuarial Modeling, Fraud Detection, Credit Scoring" }
       - { name: "Research & Specialized Tools", values: "NetworkX, GeoPandas, Mesa, Solara, Qiskit, NetLogo, QGIS, Mapper, Bloomberg Terminal, IBKR Trader Workstation" }
 
     Credentials:
