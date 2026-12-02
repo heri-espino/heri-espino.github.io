@@ -63,14 +63,17 @@
 # These are project identities, not outside institutional affiliations.
 # Maintained AbaQuant project icon from its canonical documentation repository.
 - match: "abaquant"
-  logo: "https://raw.githubusercontent.com/AbaQuant/AbaQuant/main/docs/_static/q_dark.png"
+  logo: "https://raw.githubusercontent.com/AbaQuant/AbaQuant/main/docs/_static/q_light.png"
 - match: "proximitygraphs"
   logo: "/assets/img/cv-organizations/proximitygraphs.svg"
 - match: "trend estimation"
+  hide: true
   logo: "/assets/img/cv-organizations/trendestimation.svg"
 - match: "awesomefigures"
+  hide: true
   logo: "/assets/img/cv-organizations/awesomefigures.svg"
 - match: "docling math"
+  hide: true
   logo: "/assets/img/cv-organizations/doclingmath.svg"
 - match: "openai"
   logo: "https://www.google.com/s2/favicons?domain=openai.com&sz=128"

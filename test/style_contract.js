@@ -566,7 +566,7 @@ if (exists("_pages/cv.md")) {
   }
   // AbaQuant's canonical repository now provides the owner-maintained icon.
   if (!logoSource.includes('- match: "abaquant"') ||
-      !logoSource.includes('https://raw.githubusercontent.com/AbaQuant/AbaQuant/main/docs/_static/q_dark.png')) {
+      !logoSource.includes('https://raw.githubusercontent.com/AbaQuant/AbaQuant/main/docs/_static/q_light.png')) {
     failures.push("AbaQuant must use its official repository icon.");
   }
   if (!exists("assets/img/cv-organizations/preety-good-quantum-cat.webp") ||
@@ -586,6 +586,12 @@ if (exists("_pages/cv.md")) {
         !logoSource.includes('- match: "' + name + '"') ||
         !logoSource.includes('logo: "/' + path + '"')) {
       failures.push("Missing authored-library logo or mapping: " + name);
+    }
+  }
+  for (const name of ["trend estimation", "awesomefigures", "docling math"]) {
+    if (!logoSource.includes('- match: "' + name + '"\n  hide: true') ||
+        !cvRenderer.includes("{% unless cv_hide_org_icon %}")) {
+      failures.push("Owner-requested text-only organization must not render an icon: " + name);
     }
   }
   const libraryCv = read("_data/cv.yml").split("    Programming Experience:")[1]?.split("    Academic Experience:")[0] || "";
@@ -696,15 +702,14 @@ if (exists("_pages/cv.md")) {
   const manuscriptCvRecords = cvSources.split("    Manuscripts:")[1]?.split("    Completed Research:")[0] || "";
   const publishedCvRecords = cvSources.split("    Published Articles & Technical Writing:")[1]?.split("    Selected Academic Projects:")[0] || "";
   if (!cvSources.includes('Elsevier · Discrete Applied Mathematics · Under Review') ||
-      !manuscriptCvRecords.includes('Elsevier · Computational Geometry · Published') ||
+      !manuscriptCvRecords.includes('organization: "Elsevier · Computational Geometry"\n        publication_stage: published') ||
       !manuscriptCvRecords.includes('10.1016/j.comgeo.2026.102287') ||
       !manuscriptCvRecords.includes('https://www.sciencedirect.com/science/article/pii/S0925772126000453') ||
-      !manuscriptCvRecords.includes('https://doi.org/10.5281/zenodo.21291269') ||
       publishedCvRecords.includes('Geometry and Volume of Stepping-Stone Diversion Neighborhoods') ||
       !steppingStoneSource.includes("label: Published") ||
       !steppingStoneSource.includes("publication_stage: published") ||
       !steppingStoneSource.includes('doi: "10.1016/j.comgeo.2026.102287"')) {
-    failures.push("Elsevier Stepping-Stone must be published but listed in the CV Manuscripts section with both journal and Zenodo DOIs.");
+    failures.push("Elsevier Stepping-Stone must retain published metadata, journal URL and DOI in CV Manuscripts.");
   }
   // Owner's November 2026 request supersedes the earlier preference to
   // leave standalone-course descriptions blank. Each course now has one
@@ -997,13 +1002,16 @@ if (exists("_pages/cv.md")) {
   const steppingStoneInManuscripts = [...manuscriptResearchGroup.matchAll(
     /^      - name: Geometry and Volume of Stepping-Stone Diversion Neighborhoods in Euclidean Spaces of Arbitrary Dimension$/gm
   )].length;
+  const compactSteppingStone = manuscriptResearchGroup.split("      - name: Unit-Region Factorization")[0];
   if (steppingStoneInManuscripts !== 1 ||
-      !manuscriptResearchGroup.includes('https://doi.org/10.1016/j.comgeo.2026.102287') ||
-      !manuscriptResearchGroup.includes('https://doi.org/10.5281/zenodo.21291269') ||
-      !manuscriptResearchGroup.includes('https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7634746') ||
-      !manuscriptResearchGroup.includes('papers/espino_2026_stepping-stone-empty-regions.pdf') ||
-      !manuscriptResearchGroup.includes('papers/stepping-stone.html')) {
-    failures.push("The original Stepping-Stone research record must appear once, retaining journal DOI, Zenodo, SSRN, PDF, and portfolio links.");
+      !compactSteppingStone.includes('url: "https://www.sciencedirect.com/science/article/pii/S0925772126000453"') ||
+      !compactSteppingStone.includes('label: DOI, url: "https://doi.org/10.1016/j.comgeo.2026.102287"') ||
+      !compactSteppingStone.includes('label: Portfolio, url: "https://heri-espino.github.io/papers/stepping-stone.html"') ||
+      (compactSteppingStone.match(/label:/g) || []).length !== 2 ||
+      compactSteppingStone.includes("location:") ||
+      compactSteppingStone.includes("Peer-Reviewed Journal Article") ||
+      compactSteppingStone.includes("Computational Geometry · Published")) {
+    failures.push("Stepping-Stone CV entry must have first-author role, date, journal link, DOI and portfolio only.");
   }
   if (!cvRenderer.includes("title == 'Completed Research'") ||
       !cvRenderer.includes("title == 'Working Drafts & Notes'") ||
@@ -1420,10 +1428,9 @@ if (exists("_pages/cv.md")) {
   const steppingStone = read("_pages/papers/stepping-stone.md");
   const ssrnUrl = "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7634746";
   const trackerUrl = "https://track.authorhub.elsevier.com/?uuid=35e367b9-c1b6-4c73-870c-4252cebfb430";
-  if (!cv.includes('label: SSRN, url: "' + ssrnUrl + '"') ||
-      !steppingStone.includes('[SSRN preprint](' + ssrnUrl + ')') ||
+  if (!steppingStone.includes('[SSRN preprint](' + ssrnUrl + ')') ||
       !steppingStone.includes('secondary_pdf: /papers/espino_2026_stepping-stone-empty-regions.pdf')) {
-    failures.push("Stepping-Stone SSRN preprint link must appear in both CV and paper page.");
+    failures.push("Stepping-Stone SSRN preprint and author PDF must remain on the paper detail page.");
   }
   if (!cv.includes('label: Track submission, url: "' + trackerUrl + '"') ||
       !unitRegion.includes('resource_url: ' + trackerUrl) ||

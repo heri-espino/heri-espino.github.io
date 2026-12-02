@@ -16,15 +16,16 @@ const rules = logoYaml.split(/(?=^- match: )/m).filter((part) => part.startsWith
   name: part.match(/^- match: "([^"]+)"/)?.[1],
   logo: part.match(/^  logo: "([^"]+)"/m)?.[1],
   issuer: part.match(/^  issuer_key: ([^\n]+)/m)?.[1],
+  hidden: /^  hide: true$/m.test(part),
 }));
 const records = [...cv.matchAll(/^        (?:organization|institution):\s*(.+)$/gm)].map((m) =>
   m[1].trim().replace(/^['"]|['"]$/g, ""));
 const names = [...new Set(records)];
-const grouped = { local: [], vector: [], favicon: [], remote: [], unmatched: [] };
+const grouped = { local: [], vector: [], favicon: [], remote: [], hidden: [], unmatched: [] };
 for (const name of names) {
   const rule = rules.find((r) => name.toLowerCase().includes(r.name));
   const url = rule?.logo || issuers[rule?.issuer] || "";
-  const kind = !rule ? "unmatched" : url.includes("/assets/") ? "local" :
+  const kind = !rule ? "unmatched" : rule.hidden ? "hidden" : url.includes("/assets/") ? "local" :
     url.includes("google.com/s2/") ? "favicon" :
     /\.svg(\?|$)/i.test(url) ? "vector" : "remote";
   grouped[kind].push({ name, rule: rule?.name ?? null, url });
@@ -34,6 +35,7 @@ console.log(JSON.stringify({
   distinctLabels: names.length,
   matchingRules: rules.length,
   counts: Object.fromEntries(Object.entries(grouped).map(([k, items]) => [k, items.length])),
+  hidden: grouped.hidden.map((x) => x.name),
   unmatched: grouped.unmatched.map((x) => x.name),
   faviconOnly: grouped.favicon.map((x) => x.name),
 }, null, 2));
