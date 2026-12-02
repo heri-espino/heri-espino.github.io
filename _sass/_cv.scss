@@ -2568,13 +2568,13 @@
    Hierarchy comes from weight and color, not arbitrary size or spacing.
    Keep LaTeX/paper/print, Harvard and Europass layouts unchanged. */
 @media screen {
-  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]) {
+  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]):not([data-cv-template="europass-minimal"]) {
     --cv-reading-row-gap: 0.24rem;
     --cv-reading-font-size: 0.96rem;
     --cv-reading-line-height: 1.36;
   }
 
-  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]) :is(#cv-document, #cv-timeline) :is(.cv-entry, .cv-compact-entry) .cv-entry-heading > div {
+  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]):not([data-cv-template="europass-minimal"]) :is(#cv-document, #cv-timeline) :is(.cv-entry, .cv-compact-entry) .cv-entry-heading > div {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -2584,39 +2584,39 @@
 
   /* The title, organization, links and description share a size
      and the selected template font family, including their anchors. */
-  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]) :is(#cv-document, #cv-timeline) :is(.cv-entry, .cv-compact-entry) :is(.cv-entry-heading h3, .cv-organization, .cv-links, .cv-highlights, .cv-meta) {
+  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]):not([data-cv-template="europass-minimal"]) :is(#cv-document, #cv-timeline) :is(.cv-entry, .cv-compact-entry) :is(.cv-entry-heading h3, .cv-organization, .cv-links, .cv-highlights, .cv-meta) {
     font-family: var(--cv-font-stack);
     font-size: var(--cv-reading-font-size);
     line-height: var(--cv-reading-line-height);
   }
 
-  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]) :is(#cv-document, #cv-timeline) :is(.cv-entry, .cv-compact-entry) :is(.cv-entry-heading h3, .cv-organization, .cv-links) {
+  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]):not([data-cv-template="europass-minimal"]) :is(#cv-document, #cv-timeline) :is(.cv-entry, .cv-compact-entry) :is(.cv-entry-heading h3, .cv-organization, .cv-links) {
     margin: 0;
   }
 
   /* Consistent hierarchy by weight, without shrinking supporting rows. */
-  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]) :is(#cv-document, #cv-timeline) :is(.cv-entry, .cv-compact-entry) .cv-entry-heading h3 {
+  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]):not([data-cv-template="europass-minimal"]) :is(#cv-document, #cv-timeline) :is(.cv-entry, .cv-compact-entry) .cv-entry-heading h3 {
     font-weight: 750;
   }
-  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]) :is(#cv-document, #cv-timeline) :is(.cv-entry, .cv-compact-entry) .cv-organization {
+  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]):not([data-cv-template="europass-minimal"]) :is(#cv-document, #cv-timeline) :is(.cv-entry, .cv-compact-entry) .cv-organization {
     font-weight: 600;
   }
-  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]) :is(#cv-document, #cv-timeline) :is(.cv-entry, .cv-compact-entry) :is(.cv-links, .cv-highlights) {
+  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]):not([data-cv-template="europass-minimal"]) :is(#cv-document, #cv-timeline) :is(.cv-entry, .cv-compact-entry) :is(.cv-links, .cv-highlights) {
     font-weight: 400;
   }
 
   /* Multiple links retain lateral spacing; wrapped rows use the same gap. */
-  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]) :is(#cv-document, #cv-timeline) :is(.cv-entry, .cv-compact-entry) .cv-links {
+  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]):not([data-cv-template="europass-minimal"]) :is(#cv-document, #cv-timeline) :is(.cv-entry, .cv-compact-entry) .cv-links {
     gap: var(--cv-reading-row-gap) 0.7rem;
   }
 
   /* The heading-to-description interval equals title-to-institution and
      institution-to-links; successive highlights follow the same cadence. */
-  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]) :is(#cv-document, #cv-timeline) :is(.cv-entry, .cv-compact-entry) .cv-highlights {
+  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]):not([data-cv-template="europass-minimal"]) :is(#cv-document, #cv-timeline) :is(.cv-entry, .cv-compact-entry) .cv-highlights {
     margin: var(--cv-reading-row-gap) 0 0;
     color: var(--cv-description, var(--global-text-color-light));
   }
-  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]) :is(#cv-document, #cv-timeline) :is(.cv-entry, .cv-compact-entry) .cv-highlights li + li {
+  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]):not([data-cv-template="europass-minimal"]) :is(#cv-document, #cv-timeline) :is(.cv-entry, .cv-compact-entry) .cv-highlights li + li {
     margin-top: var(--cv-reading-row-gap);
   }
 }
@@ -3207,4 +3207,139 @@
   .cv-page[data-cv-preview="paper"] .cv-preview-sheet {
     padding: var(--cv-print-margin, 7mm);
   }
+}
+
+
+/* Europass Minimal — independent academic layout inspired by a date-gutter
+   CV. Keep paper size, vertical margins, native pagination and all content
+   controls unchanged; the central text measure is narrower in both media. */
+.cv-page[data-cv-template="europass-minimal"][data-cv-font="site"] {
+  --cv-font-stack: "EB Garamond", Garamond, Georgia, serif;
+}
+.cv-page[data-cv-font="dm-serif-display"] { --cv-font-stack: "DM Serif Display", Georgia, "Times New Roman", serif; }
+.cv-page[data-cv-font="eb-garamond"] { --cv-font-stack: "EB Garamond", Georgia, "Times New Roman", serif; }
+.cv-page[data-cv-font="fraunces"] { --cv-font-stack: "Fraunces", Georgia, "Times New Roman", serif; }
+.cv-page[data-cv-font="libre-baskerville"] { --cv-font-stack: "Libre Baskerville", Georgia, "Times New Roman", serif; }
+.cv-page[data-cv-font="newsreader"] { --cv-font-stack: "Newsreader", Georgia, "Times New Roman", serif; }
+.cv-page[data-cv-font="pt-serif"] { --cv-font-stack: "PT Serif", Georgia, "Times New Roman", serif; }
+
+/* Webfont choices apply to every template, including paper clones. Do not
+   override icon fonts or the site's navigation. */
+.cv-page:is([data-cv-template="europass-minimal"], [data-cv-font="dm-serif-display"], [data-cv-font="eb-garamond"], [data-cv-font="fraunces"], [data-cv-font="libre-baskerville"], [data-cv-font="newsreader"], [data-cv-font="pt-serif"]) :is(#cv-document, .cv-preview-paper-body) :is(h1, h2, h3, summary, p, li, dt, dd, table, caption) {
+  font-family: var(--cv-font-stack);
+  font-optical-sizing: auto;
+}
+
+.cv-page[data-cv-template="europass-minimal"] {
+  --cv-date-column: 23%;
+  --cv-column-gap: 1rem;
+}
+@media screen {
+  .cv-page[data-cv-template="europass-minimal"][data-cv-preview="reading"] #cv-document {
+    width: 92%;
+    max-width: 940px;
+    margin-inline: auto;
+  }
+}
+.cv-page[data-cv-template="europass-minimal"] .cv-preview-paper-body {
+  width: 90%;
+  margin-inline: auto;
+  --cv-column-gap: 9pt;
+}
+.cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-intro {
+  text-align: center;
+  border: 0 !important;
+  padding-bottom: 0;
+  box-shadow: none;
+}
+.cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-intro h1.post-title {
+  font-weight: 400 !important;
+  letter-spacing: 0;
+  color: inherit;
+}
+.cv-page[data-cv-template="europass-minimal"] .cv-contact {
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+}
+.cv-page[data-cv-template="europass-minimal"] .cv-research-profile {
+  margin-inline: auto;
+  text-align: left;
+}
+.cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) :is(.cv-section > h2, .cv-details > summary, .cv-timeline > h2) {
+  border: 0 !important;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  font-weight: 400 !important;
+  font-variant: normal;
+  text-transform: none;
+  letter-spacing: 0;
+  color: inherit;
+  margin-left: calc(var(--cv-date-column) + var(--cv-column-gap));
+}
+.cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) :is(.cv-entry, .cv-compact-entry) {
+  display: grid !important;
+  grid-template-columns: minmax(0, var(--cv-date-column)) minmax(0, 1fr);
+  gap: 0.12em var(--cv-column-gap);
+  align-items: start;
+  border: 0 !important;
+  box-shadow: none;
+  background: transparent;
+}
+.cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-entry-heading {
+  display: contents !important;
+}
+.cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-entry-heading > div {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  display: block;
+}
+.cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-entry-heading .cv-meta {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left !important;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  overflow-wrap: anywhere;
+  font-weight: 400;
+  color: var(--cv-muted);
+}
+.cv-page[data-cv-template="europass-minimal"] .cv-date { order: -2; }
+.cv-page[data-cv-template="europass-minimal"] .cv-location { order: -1; }
+.cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) :is(.cv-highlights, .cv-timeline-category) {
+  grid-column: 2;
+  min-width: 0;
+}
+.cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) :is(h3, .cv-entry-role, .cv-entry-name, .cv-organization, .cv-organization a, .cv-date, .cv-credential, .cv-skills dt, .cv-inline-list strong) {
+  font-weight: 400 !important;
+  color: inherit;
+}
+.cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) :is(.cv-skills > div, .cv-inline-list li) {
+  border: 0 !important;
+  background: transparent;
+}
+.cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-highlights li {
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+.cv-page[data-cv-template="europass-minimal"] .cv-preview-paper-body .cv-section {
+  break-inside: auto;
+}
+@media screen and (max-width: 590px) {
+  .cv-page[data-cv-template="europass-minimal"][data-cv-preview="reading"] #cv-document {
+    width: 100%;
+    --cv-date-column: 25%;
+    --cv-column-gap: 0.45rem;
+  }
+}
+/* Keep original vertical margin settings; width is the same in print and
+   screen measurement. A modest section gap replaces horizontal rules. */
+.cv-page[data-cv-template="europass-minimal"] .cv-preview-paper-body .cv-section > h2 {
+  break-after: avoid;
 }

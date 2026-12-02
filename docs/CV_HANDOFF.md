@@ -1850,3 +1850,33 @@ relocation prescribed in the previous November 24 publication handoff.
 ## CV Manuscripts reorder — 2026-11-24
 
 The owner requested one more layout adjustment after PR #85: **put the published Stepping-Stone journal paper before Unit-Region Factorization**, with all other records in the existing `Manuscripts` section unchanged. This is a pure reorder of two complete YAML blocks in `_data/cv.yml`, not a new source record, status change, link change, or Papers archive reclassification. The intended default grouped order is: (1) Stepping-Stone (Elsevier, Published; DOI `10.1016/j.comgeo.2026.102287`; Zenodo `10.5281/zenodo.21291269`), (2) Unit-Region Factorization (Elsevier, Under Review), (3) activation-patching CNNs (Springer, Under Review), (4) WTI Average Price Options (Wiley, Submitted). The user-selectable chronological CV view may order records differently by date; the normal grouped view must follow the explicit YAML order. Source-contract and Playwright regression assertions enforce the first two positions.
+
+
+## Europass Minimal and Google Fonts
+
+The owner supplied a minimal academic date-gutter CV reference and a Google
+Fonts collection. The new **Europass Minimal** template is independent of
+the existing Europass: it uses its section ordering and labels, but omits
+the redundant category banners, uses the compact existing language list,
+centers the name/contact header and document measure, retains dates on the
+left, and substitutes regular-weight text and whitespace for horizontal
+rules. It never alters the canonical CV YAML, existing templates, or the
+selected paper margin/density/entry controls. Long descriptions may wrap
+rather than overflow the narrower measure. The uploaded example and font
+binaries are not stored in the public repository.
+
+Font dropdown: DM Serif Display, EB Garamond, Fraunces, Libre Baskerville,
+Newsreader, PT Serif. The Google Fonts CSS2 API serves the selected family
+on demand; the minimal template's default is EB Garamond. The legacy
+choices and reset remain intact. Fallbacks are Georgia/Times; an external
+network failure must not prevent PDF export. Google receives a request
+only when one of these families is selected (including the new default).
+Recalculate paper pages after fonts load; the menu Print action waits up
+to 2.5 seconds for a pending selected font before falling back. Native
+Ctrl+P can still use the fallback if a font has not loaded yet.
+
+Validation: the CV Playwright suite checks the date-left geometry, heading
+weight, lack of rules, all six font selections, paper preview and simulated
+native print. The font test stubs remote CSS; actual glyph appearance and
+PDF embedding require a browser with access to Google Fonts. Run the
+existing CV browser workflow for Chromium desktop and mobile WebKit.
