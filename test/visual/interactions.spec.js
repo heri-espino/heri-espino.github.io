@@ -1477,7 +1477,7 @@ test("CV print geometry has tight margins and matched compact preview typography
 });
 
 
-test("CV Europass Minimal uses a rule-free date gutter and selectable Google Fonts", async ({ page }) => {
+test("CV Europass Minimal uses a rule-free date gutter and selectable Google Fonts", async ({ page }, testInfo) => {
   // No external network is necessary to test the selection and layout contract.
   const fontRequests = [];
   await page.route("https://fonts.googleapis.com/css2?**", async (route) => {
@@ -1515,6 +1515,11 @@ test("CV Europass Minimal uses a rule-free date gutter and selectable Google Fon
   await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
   expect(await layout(".cv-preview-paper-body .cv-entry")).toEqual({display: "grid", headingDisplay: "contents", dateLeft: true, border: "0px"});
   await expect(page.locator(".cv-preview-paper-body h1").first()).toHaveCSS("font-weight", "400");
+  if (testInfo.project.name === "desktop") {
+    const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
+    expect(pdf.subarray(0, 4).toString()).toBe("%PDF");
+    expect(pdf.byteLength).toBeGreaterThan(1000);
+  }
   await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
   await page.emulateMedia({ media: "screen" });
   await template.selectOption("europass");
