@@ -91,9 +91,13 @@
         <input type="color" id="cv-custom-accent" value="#00104c" disabled aria-label="Choose a custom CV accent color">
       </label>
     </div>
+    <div class="cv-skills-view-control">
+      <button type="button" id="cv-short-skills" class="cv-secondary-action" aria-pressed="false" aria-controls="technical-skills-heading">Short skills</button>
+      <p class="cv-tools-help">Show only programming languages, software, libraries and technical tools in Skills. Your full inventory remains available.</p>
+    </div>
     <details class="cv-graduation-editor" id="cv-graduation-editor">
       <summary>Edit degree start and graduation dates</summary>
-      <p class="cv-tools-help">Edit both dates for each degree. Changes appear immediately in the CV, paper preview, and PDF, and are saved only in this browser. Reset options restores the published defaults.</p>
+      <p class="cv-tools-help">Edit both dates for each degree. Each scholarship keeps its Aug 2021 start and follows the corresponding graduation date. Changes appear immediately in the CV, paper preview, and PDF, and are saved only in this browser. Reset options restores the published defaults.</p>
       <div class="cv-graduation-fields">
         {% for degree in cv.sections.Education %}
           <fieldset class="cv-graduation-degree">
@@ -235,7 +239,7 @@
         {% if title == 'Technical Skills' %}
           <dl class="cv-skills">
             {% for entry in entries %}
-              <div>
+              <div data-cv-short-values="{{ entry.short_values | escape }}">
                 <dt>{{ entry.name }}</dt>
                 <dd>{{ entry.values }}</dd>
               </div>
@@ -253,6 +257,7 @@
                 data-cv-record
                 data-cv-date="{{ entry.date | default: '' | escape }}"
                 {% if title == 'Education' %}data-cv-graduation-key="{{ entry.subtitle | slugify }}"{% endif %}
+                {% if title == 'Awards' and entry.role == 'Academic Scholarship' %}data-cv-scholarship-key="{{ entry.name | slugify }}"{% endif %}
               >
                 <div class="cv-entry-heading">
                   <div>

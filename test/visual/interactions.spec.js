@@ -1594,6 +1594,7 @@ test("CV honours separate both scholarships and the inaugural Mexican Putnam sel
   await expect(awards.locator("[data-cv-record]")).toHaveCount(7);
   const scholarships = awards.locator("[data-cv-record]").filter({ hasText: "Academic Scholarship" });
   await expect(scholarships).toHaveCount(2);
+  await expect(scholarships.locator(".cv-date")).toHaveText(["Aug 2021 — Dec 2026", "Aug 2021 — Dec 2026"]);
   await expect(scholarships.filter({ hasText: "Actuarial Science" })).toContainText("40%");
   await expect(scholarships.filter({ hasText: "Data Science" })).toContainText("40%");
   const putnam = awards.locator("[data-cv-record]").filter({ hasText: "Inaugural Mexican Cohort" });
@@ -1657,4 +1658,50 @@ test("CV complete Skills inventory survives multi-page preview and native printi
   expect(await rows("#cv-paged-preview .cv-skills > div")).toEqual(expected);
   await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
   await page.emulateMedia({ media: "screen" });
+});
+
+
+test("CV scholarship end dates follow degree editor and Short Skills is reversible in reading and print", async ({ page }) => {
+  await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
+  const source = page.locator("#cv-document");
+  const skills = source.locator(".cv-skills");
+  const rows = (selector) => page.locator(selector).evaluateAll(nodes => nodes.map(node => [
+    node.querySelector("dt").textContent.trim(),
+    node.querySelector("dd").textContent.trim(),
+  ]));
+  const full = await rows("#cv-document .cv-skills > div");
+  expect(full).toHaveLength(19);
+  await page.locator("#cv-panel-toggle").click();
+  await page.locator("#cv-graduation-editor > summary").click();
+  await page.locator("#cv-graduation-data-science").fill("Jun 2027");
+  await page.locator("#cv-graduation-actuarial-science").fill("Dec 2028");
+  const awardDate = (container, key) => container.locator('[data-cv-scholarship-key="' + key + '"] .cv-date');
+  await expect(awardDate(source, "data-science")).toHaveText("Aug 2021 — Jun 2027");
+  await expect(awardDate(source, "actuarial-science")).toHaveText("Aug 2021 — Dec 2028");
+  const short = page.locator("#cv-short-skills");
+  await short.click();
+  await expect(short).toHaveAttribute("aria-pressed", "true");
+  await expect(skills.locator('> div:not([hidden])')).toHaveCount(15);
+  const filtered = await rows("#cv-document .cv-skills > div:not([hidden])");
+  expect(filtered.flat().join(" ")).not.toContain("Stochastic Calculus");
+  expect(filtered.flat().join(" ")).not.toContain("Predictive Modeling");
+  expect(filtered.flat().join(" ")).toContain("Python");
+  expect(filtered.flat().join(" ")).toContain("pytest");
+  expect(filtered[filtered.length - 1][0]).toBe("Languages");
+  await page.locator("#cv-preview").click();
+  const paper = page.locator("#cv-paged-preview");
+  expect(await rows("#cv-paged-preview .cv-skills > div")).toEqual(filtered);
+  await expect(awardDate(paper, "data-science")).toHaveText("Aug 2021 — Jun 2027");
+  await page.emulateMedia({ media: "print" });
+  await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+  expect(await rows("#cv-paged-preview .cv-skills > div")).toEqual(filtered);
+  await expect(awardDate(paper, "actuarial-science")).toHaveText("Aug 2021 — Dec 2028");
+  await page.emulateMedia({ media: "screen" });
+  await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+  await short.click();
+  expect(await rows("#cv-paged-preview .cv-skills > div")).toEqual(full);
+  await page.locator("#cv-reset").click();
+  await expect(short).toHaveAttribute("aria-pressed", "false");
+  await expect(awardDate(source, "data-science")).toHaveText("Aug 2021 — Dec 2026");
+  expect(await rows("#cv-document .cv-skills > div")).toEqual(full);
 });
