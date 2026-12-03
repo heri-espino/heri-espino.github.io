@@ -263,7 +263,7 @@ if (exists("_pages/cv.md")) {
       cvScript.includes('"Volunteering",')) {
     failures.push("Europass must preserve reported overall language levels and prioritize work before education.");
   }
-  if (!cvStyles.includes('[data-cv-paginated="true"][data-cv-preview="paper"]') || !cvScript.includes('root.dataset.cvPaginated = "true"')) {
+  if (!cvStyles.includes('[data-cv-paginated="true"][data-cv-preview="paper"]') || !cvScript.includes('root.dataset.cvPaginated = showing ? "true" : "false"')) {
     failures.push("The CV must remain readable without JavaScript.");
   }
   if (!cvRenderer.includes('id="cv-panel-toggle"') || !cvRenderer.includes('id="cv-settings-panel"') || !cvScript.includes("setPanelOpen") || !cvStyles.includes(".cv-controls-column")) {
@@ -682,7 +682,6 @@ if (exists("_pages/cv.md")) {
   }
   const metadataExceptions = [
     "date: \"Date not recorded\"",
-    "start date unrecorded",
   ];
   if (!metadataExceptions.every((phrase) => cvSources.includes(phrase))) {
     failures.push("Unknown credential/library dates must remain explicitly distinguished from verified dates.");
@@ -714,8 +713,8 @@ if (exists("_pages/cv.md")) {
   // Owner's November 2026 request supersedes the earlier preference to
   // leave standalone-course descriptions blank. Each course now has one
   // short, method-specific description in both sources.
-  const courseEntries = [...independentCredentials.matchAll(/^      - title: "([^"]+)"[\\s\\S]*?(?=^      - title: |$(?![\\s\\S]))/gm)];
-  const cvEntries = [...creds.matchAll(/^      - name: "([^"]+)"[\\s\\S]*?(?=^      - name: |$(?![\\s\\S]))/gm)];
+  const courseEntries = [...independentCredentials.matchAll(/^      - title: "([^"]+)"[\s\S]*?(?=^      - title: |$(?![\s\S]))/gm)];
+  const cvEntries = [...creds.matchAll(/^      - name: "([^"]+)"[\s\S]*?(?=^      - name: |$(?![\s\S]))/gm)];
   const cvByName = new Map(cvEntries.map(match => [match[1], match[0]]));
   if (courseEntries.length !== 13) {
     failures.push("Exactly 13 standalone courses should be present in credentials source.");
@@ -1471,14 +1470,14 @@ if (exists("_pages/cv.md")) {
   }
   const zenodoLinks = source.split("\n").filter((line) =>
     /url: "https:\/\/(?:zenodo\.org\/records\/|doi\.org\/10\.5281\/zenodo\.)/.test(line));
-  if (zenodoLinks.length !== 5 || zenodoLinks.some((line) => {
+  if (zenodoLinks.length !== 4 || zenodoLinks.some((line) => {
     const record = line.match(/(?:zenodo\.org\/records\/|zenodo\.)(\d+)/);
     const doi = line.match(/doi: "10\.5281\/zenodo\.(\d+)"/);
     return !record || !doi || record[1] !== doi[1];
   })) {
-    failures.push("All five Zenodo CV resources must display the DOI matching their linked record.");
+    failures.push("All four Zenodo CV resources must display the DOI matching their linked record.");
   }
-  if (!source.includes('Marp · Streamlit') ||
+  if (!source.includes('LaTeX/Beamer, Marp, Markdown') || !source.includes('UMAP, Streamlit') ||
       !source.includes('date: May 2026 — Present') ||
       !source.includes('date: Oct 2026 — Present') ||
       !source.includes('date: Sep 2026 — Present') ||

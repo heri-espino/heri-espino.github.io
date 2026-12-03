@@ -428,7 +428,7 @@ cv:
         links:
           - { label: "MAA · Mexico pilot (2024)", url: "https://maa.org/news/results-of-the-85th-william-lowell-putnam-mathematical-competition/" }
         highlights:
-          - "University selection: selected as one of UDLAP's top 10 students to represent the university in the inaugural Mexican Putnam cohort."
+          - "University selection: one of UDLAP's top 10 students in the inaugural Mexican Putnam cohort."
       - name: "Audio Classification with LSTM–Transformer Fusion Models"
         role: "2nd Place"
         date: "Oct 2025"
@@ -641,7 +641,7 @@ cv:
         links:
           - { label: "MAA · Mexico pilot (2024)", url: "https://maa.org/news/results-of-the-85th-william-lowell-putnam-mathematical-competition/" }
         highlights:
-          - "University representation: competed in 2024 and was selected again as one of 10 UDLAP representatives in 2025."
+          - "University selection: one of 10 UDLAP representatives in both 2024 and 2025."
       - name: "Olimpiada Mexicana Universitaria de Matemáticas"
         role: "Competitor"
         subtitle: "Proof-Based University Mathematics"
