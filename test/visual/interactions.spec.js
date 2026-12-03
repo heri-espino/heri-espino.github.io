@@ -1545,8 +1545,8 @@ test("CV Skills uses plain comma-separated categories and includes languages in 
   for (const template of ["personal", "harvard", "europass", "europass-minimal", "minimal", "editorial", "professional"]) {
     await page.locator("#cv-template").selectOption(template);
     await expect(skills.locator("summary [role=heading]")).toHaveText("Skills");
-    await expect(skills.locator(".cv-skills > div")).toHaveCount(13);
-    for (const keyword of ["Microsoft 365 (Excel, Word, PowerPoint, Outlook, Teams, Access), Microsoft Office", "Amazon Web Services (AWS)", "Microsoft Azure", "Software as a Service (SaaS)", "Semidefinite Programming (SDP)", "Credit Scoring", "GitHub Actions", "Power BI"]) {
+    await expect(skills.locator(".cv-skills > div")).toHaveCount(19);
+    for (const keyword of ["Microsoft 365 (Excel, Word, PowerPoint, Outlook, Teams, Access)", "Amazon Web Services (AWS)", "Microsoft Azure", "Software as a Service (SaaS)", "Semidefinite Programming (SDP)", "Credit Scoring", "GitHub Actions", "Power BI"]) {
       await expect(skills.locator(".cv-skills")).toContainText(keyword);
     }
     await expect(skills.locator(".cv-skills dd").first()).toHaveText("Python, Julia, C++, C, R, Java, SQL, VBA, Mosel");
@@ -1631,6 +1631,28 @@ test("CV Europass Minimal aligns Skills values and headings with the entry conte
   await page.emulateMedia({ media: "print" });
   await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
   await assertAligned(".cv-preview-paper-body .cv-skills");
+  await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+  await page.emulateMedia({ media: "screen" });
+});
+
+
+test("CV complete Skills inventory survives multi-page preview and native printing", async ({ page }) => {
+  await page.route("https://fonts.googleapis.com/css2?**", (route) => route.fulfill({ contentType: "text/css", body: "" }));
+  await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
+  await page.locator("#cv-panel-toggle").click();
+  await page.locator("#cv-template").selectOption("europass-minimal");
+  const rows = (selector) => page.locator(selector).evaluateAll(nodes => nodes.map(node => [
+    node.querySelector("dt").textContent.trim(),
+    node.querySelector("dd").textContent.trim()
+  ]));
+  const expected = await rows("#cv-document .cv-skills > div");
+  expect(expected).toHaveLength(19);
+  expect(expected[expected.length - 1][0]).toBe("Languages");
+  await page.locator("#cv-preview").click();
+  expect(await rows("#cv-paged-preview .cv-skills > div")).toEqual(expected);
+  await page.emulateMedia({ media: "print" });
+  await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+  expect(await rows("#cv-paged-preview .cv-skills > div")).toEqual(expected);
   await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
   await page.emulateMedia({ media: "screen" });
 });

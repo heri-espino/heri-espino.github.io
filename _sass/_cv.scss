@@ -3416,3 +3416,29 @@
     gap: 0.25rem;
   }
 }
+
+
+/* Let a comprehensive Skills inventory flow across pages, keeping each
+   category/value row together and retaining the same column alignment.
+   The outer list is normal block flow; only individual rows are grids. */
+.cv-page :is(#cv-document, .cv-preview-paper-body) .cv-skills {
+  display: block;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+.cv-page .cv-preview-paper-body .cv-skills > div {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+@media print {
+  .cv-page[data-cv-printing="true"] .cv-preview-paper-body .cv-section:has(> .cv-skills),
+  .cv-page[data-cv-printing="true"] .cv-preview-paper-body .cv-skills {
+    display: block;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+}

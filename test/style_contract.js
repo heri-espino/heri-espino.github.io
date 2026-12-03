@@ -1587,8 +1587,20 @@ if (exists("_pages/cv.md")) {
       !awards.includes("Inaugural Mexican Cohort") || !awards.includes("top 10 students")) {
     failures.push("Education scholarships must be separate honours, with the Putnam selection also under Awards.");
   }
-  if (!source.includes("Microsoft 365 (Excel, Word, PowerPoint, Outlook, Teams, Access), Microsoft Office")) {
+  if (!source.includes("Microsoft 365 (Excel, Word, PowerPoint, Outlook, Teams, Access)")) {
     failures.push("Use a compact Microsoft productivity skills row.");
+  }
+}
+
+// Master CV skills must never silently disappear during layout revisions.
+{
+  const source = read("_data/cv.yml");
+  const skills = source.match(/^    Technical Skills:\n(?:      - .*\n)+/m)?.[0] || "";
+  if ((skills.match(/name: /g) || []).length !== 18 ||
+      !["Mapper", "Bloomberg Terminal", "Cloud Composer", "Docker Compose", "Microsoft Office",
+        "Google Workspace", "Power BI", "SAS", "SHAP", "Semidefinite Programming (SDP)",
+        "Financial Forecasting", "Software Package Development"].every(keyword => skills.includes(keyword))) {
+    failures.push("Master CV must retain the complete Skills inventory and historical keywords.");
   }
 }
 
