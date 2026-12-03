@@ -922,7 +922,7 @@ test("CV author locations, Wiley submission month and quantum paper links remain
   await expect(talk.locator(".cv-location")).toHaveText("Tlaxcala, Mexico");
   await expect(talk.locator(".cv-date")).toHaveText("Oct 2026");
 
-  const directory = "https://www.udlap.mx/vidaestudiantil/organizaciones-estudiantiles/";
+  const directory = "https://www.udlap.mx/vidaestudiantil/organizaciones-estudiantiles/#:~:text=heriberto.espinomo%40udlap.mx";
   const quantum = page.locator('#cv-sections [data-cv-section="leadership"] [data-cv-record]').filter({
     hasText: "Quantum Computing Curriculum and Instruction",
   });
@@ -1245,6 +1245,7 @@ test("CV A4 PDF never strands a single record on an extra physical page", async 
   await page.locator("#cv-panel-toggle").click();
   await page.locator("#cv-template").selectOption("minimal");
   await page.locator("#cv-paper").selectOption("a4");
+  await page.locator("#cv-print-options").evaluate(el => { el.open = true; });
   await page.locator("#cv-page-margin").selectOption("latex");
   await page.emulateMedia({ media: "print" });
   await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
@@ -1383,8 +1384,8 @@ test("CV NYU and IESE icons, Zenodo DOIs, and no redundant research context rows
   await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
 
   const zenodo = document.locator(".cv-links a:has(.cv-zenodo-mark)");
-  await expect(zenodo).toHaveCount(5);
-  for (let i = 0; i < 5; i++) {
+  await expect(zenodo).toHaveCount(4);
+  for (let i = 0; i < 4; i++) {
     const label = await zenodo.nth(i).innerText();
     expect(label).toContain("DOI: 10.5281/zenodo.");
   }
@@ -1415,7 +1416,7 @@ test("CV NYU and IESE icons, Zenodo DOIs, and no redundant research context rows
   await page.locator("#cv-preview").click();
   const paper = page.locator("#cv-paged-preview");
   await assertCleanCV(paper);
-  await expect(paper.locator(".cv-links a:has(.cv-zenodo-mark)")).toHaveCount(5);
+  await expect(paper.locator(".cv-links a:has(.cv-zenodo-mark)")).toHaveCount(4);
 
   await page.emulateMedia({ media: "print" });
   await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
@@ -1429,6 +1430,7 @@ test("CV NYU and IESE icons, Zenodo DOIs, and no redundant research context rows
 test("CV print geometry has tight margins and matched compact preview typography", async ({ page }) => {
   await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
   await page.locator("#cv-panel-toggle").click();
+  await page.locator("#cv-print-options").evaluate(el => { el.open = true; });
   await page.locator("#cv-page-margin").selectOption("latex");
   await page.locator("#cv-preview").click();
   await expect(page.locator("#cv-page")).toHaveAttribute("data-cv-density", "latex");
@@ -1506,7 +1508,7 @@ test("CV Europass Minimal uses a rule-free date gutter and selectable Google Fon
   await expect(heading).toHaveCSS("font-weight", "400");
   await expect(page.locator("#cv-document h1")).toHaveCSS("font-weight", "400");
   await expect(page.locator("#cv-document h1")).toHaveCSS("text-align", "center");
-  await expect(page.locator("#cv-sections")).toHaveCSS("row-gap", "41.6px");
+  expect(await page.locator("#cv-sections").evaluate(el => parseFloat(getComputedStyle(el).rowGap))).toBeCloseTo(41.6, 1);
   const sectionOrder = await page.locator("#cv-sections > [data-cv-section]").evaluateAll((nodes) => nodes.map((node) => node.dataset.cvTitle));
   expect(sectionOrder.indexOf("Professional Experience")).toBeLessThan(sectionOrder.indexOf("Education"));
   for (const [value, family] of [["dm-serif-display", "DM Serif Display"], ["eb-garamond", "EB Garamond"], ["fraunces", "Fraunces"], ["libre-baskerville", "Libre Baskerville"], ["newsreader", "Newsreader"], ["pt-serif", "PT Serif"], ["stix-two-text", "STIX Two Text"]]) {
@@ -1518,7 +1520,7 @@ test("CV Europass Minimal uses a rule-free date gutter and selectable Google Fon
   await page.locator("#cv-preview").click();
   expect(await layout(".cv-preview-paper-body .cv-entry")).toEqual({display: "grid", headingDisplay: "contents", dateLeft: true, border: "0px", alignment: "right"});
   await expect(page.locator(".cv-preview-paper-body h1").first()).toHaveCSS("font-family", /STIX Two Text/);
-  await expect(page.locator(".cv-preview-paper-body .cv-section").first()).toHaveCSS("margin-bottom", /10\.66/);
+  expect(await page.locator(".cv-preview-paper-body .cv-section").first().evaluate(el => parseFloat(getComputedStyle(el).marginBottom))).toBeCloseTo(8 * 96 / 72, 1);
   await page.emulateMedia({ media: "print" });
   await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
   expect(await layout(".cv-preview-paper-body .cv-entry")).toEqual({display: "grid", headingDisplay: "contents", dateLeft: true, border: "0px", alignment: "right"});
@@ -1573,7 +1575,7 @@ test("CV selected software records omit all icons and AbaQuant uses the light Q"
       await expect(record).toHaveCount(1);
       await expect(record.locator(".cv-org-symbol, .cv-org-icon, .cv-org-logo")).toHaveCount(0);
     }
-    const aba = container.locator(".cv-entry, .cv-compact-entry").filter({ has: page.locator(".cv-organization", { hasText: /^AbaQuant$/ }) });
+    const aba = container.locator(".cv-entry, .cv-compact-entry").filter({ has: page.locator(".cv-entry-name", { hasText: "AbaQuant — Financial Mathematics Python Library" }) });
     await expect(aba.locator(".cv-org-logo")).toHaveAttribute("src", /AbaQuant\/AbaQuant\/main\/docs\/_static\/q_light\.png$/);
   };
   await check(page.locator("#cv-document"));

@@ -100,6 +100,14 @@ const cvSection = (name) => {
   assert(end > start, "CV section markup not closed: " + name);
   return cvRecord.slice(start, end);
 };
+const awards = cvSection("awards");
+assert.equal((awards.match(/>Academic Scholarship<\/span>/g) || []).length, 2, "Both degree scholarships must appear under Honours and Awards");
+assert(awards.includes("Inaugural Mexican Cohort") && awards.includes("top 10 students"), "Putnam inaugural cohort selection honour missing");
+assert(!cvSection("education").includes("Scholarship: 40%"), "Scholarships must not be repeated under Education");
+const skills = cvSection("technical-skills");
+for (const keyword of ["Cloud Composer", "Microsoft Office", "Mapper", "Financial Forecasting", "Languages"]) {
+  assert(skills.includes(keyword), "Complete master Skills keyword missing: " + keyword);
+}
 assert(cvSection("leadership").includes("IMEF Universitario Membership"), "IMEF must appear under Leadership");
 assert(!cvSection("selected-extracurricular-activities").includes("IMEF Universitario Membership"), "IMEF must not remain extracurricular");
 // Independent research has source links, not a fictitious affiliation or
@@ -110,7 +118,7 @@ assert(cvRecord.includes("Stepping-Stone Volume Validation"), "Keep independent 
 assert(cvRecord.includes('href="https://github.com/heri-espino/Stepping-Stone-Volume-Constants"'), "Stepping-Stone GitHub source link must survive context removal");
 assert(riskRecord.includes("Jan–Mar 2026"), "Latent-risk project date not synchronized");
 
-assert(cvRecord.includes("First Author · Published Technical Article"), "AbaQuant must indicate first author");
+assert(cvRecord.replace(/<[^>]+>/g, "").includes("First Author · Published Technical Article"), "AbaQuant must indicate first author");
 assert(!cvRecord.includes("Technical writing: coauthored an AbaQuant article with Owen Paredes Conde."),
   "Remove redundant coauthoring bullet from the CV");
 console.log("Verified profile HTML/JSON-LD, biography, identity aliases, llms.txt, catalog, and sitemap.");
