@@ -103,6 +103,11 @@ const cvSection = (name) => {
 const awards = cvSection("awards");
 assert.equal((awards.match(/>Academic Scholarship<\/span>/g) || []).length, 2, "Both degree scholarships must appear under Honours and Awards");
 assert(awards.includes("Inaugural Mexican Cohort") && awards.includes("top 10 students"), "Putnam inaugural cohort selection honour missing");
+assert.equal((awards.match(/data-cv-scholarship-key="/g) || []).length, 2, "Scholarships must be linked to degree editor");
+assert.equal((awards.match(/class="cv-date">Aug 2021 — Dec 2026<\/span>/g) || []).length, 2, "Both default scholarship dates must match");
+assert(cvSection("selected-extracurricular-activities").includes("solved undergraduate problems using rigorous proof techniques"), "Putnam activity must describe problem solving");
+assert(cvRecord.includes("enable retrieval-augmented generation over organized research papers"), "Docling Math RAG objective missing");
+assert(cvRecord.includes('id="cv-short-skills"'), "Short Skills control missing");
 assert(!cvSection("education").includes("Scholarship: 40%"), "Scholarships must not be repeated under Education");
 const skills = cvSection("technical-skills");
 for (const keyword of ["Cloud Composer", "Microsoft Office", "Mapper", "Financial Forecasting", "Languages"]) {
