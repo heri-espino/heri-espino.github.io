@@ -1599,7 +1599,13 @@ test("CV honours separate both scholarships and the inaugural Mexican Putnam sel
   await expect(scholarships.filter({ hasText: "Data Science" })).toContainText("40%");
   const putnam = awards.locator("[data-cv-record]").filter({ hasText: "Inaugural Mexican Cohort" });
   await expect(putnam).toContainText("top 10 students");
-  await expect(putnam).toContainText("Dec 2024");
+  await expect(putnam.locator(".cv-date")).toHaveText("Dec 2024, Dec 2025");
+  await expect(putnam.locator(".cv-location")).toHaveText("Puebla, Mexico");
+  await expect(scholarships.locator(".cv-location")).toHaveText(["Puebla, Mexico", "Puebla, Mexico"]);
+  const leading = awards.locator("[data-cv-record]");
+  await expect(leading.nth(0)).toContainText("Inaugural Mexican Cohort");
+  await expect(leading.nth(1)).toContainText("Actuarial Science");
+  await expect(leading.nth(2)).toContainText("Data Science");
   await expect(cv.locator('[data-cv-section="selected-extracurricular-activities"]')).toContainText("2025");
   await page.locator("#cv-panel-toggle").click();
   await page.locator("#cv-preview").click();

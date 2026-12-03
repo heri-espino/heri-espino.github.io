@@ -409,10 +409,21 @@ cv:
           - "Technical presentation: explained proximity graphs for TDA and ML."
 
     Awards:
+      - name: "William Lowell Putnam Mathematical Competition — Inaugural Mexican Cohort"
+        role: "Selected Representative"
+        date: "Dec 2024, Dec 2025"
+        organization: "Universidad de las Américas Puebla · Mathematical Association of America"
+        location: "Puebla, Mexico"
+        links:
+          - { label: "MAA · Mexico pilot (2024)", url: "https://maa.org/news/results-of-the-85th-william-lowell-putnam-mathematical-competition/" }
+        highlights:
+          - "University selection: one of UDLAP's top 10 students in the inaugural Mexican Putnam cohort."
+          - "Repeat selection: one of 10 UDLAP representatives in both 2024 and 2025."
       - name: "Actuarial Science"
         role: "Academic Scholarship"
         date: "Aug 2021 — Dec 2026"
         organization: "Universidad de las Américas Puebla"
+        location: "Puebla, Mexico"
         organization_url: https://www.udlap.mx/
         highlights:
           - "Tuition scholarship: 40%."
@@ -420,18 +431,10 @@ cv:
         role: "Academic Scholarship"
         date: "Aug 2021 — Dec 2026"
         organization: "Universidad de las Américas Puebla"
+        location: "Puebla, Mexico"
         organization_url: https://www.udlap.mx/
         highlights:
           - "Tuition scholarship: 40%."
-      - name: "William Lowell Putnam Mathematical Competition — Inaugural Mexican Cohort"
-        role: "Selected Representative"
-        date: "Dec 2024"
-        organization: "Universidad de las Américas Puebla · Mathematical Association of America"
-        links:
-          - { label: "MAA · Mexico pilot (2024)", url: "https://maa.org/news/results-of-the-85th-william-lowell-putnam-mathematical-competition/" }
-        highlights:
-          - "University selection: one of UDLAP's top 10 students in the inaugural Mexican Putnam cohort."
-          - "Repeat selection: one of 10 UDLAP representatives in both 2024 and 2025."
       - name: "Audio Classification with LSTM–Transformer Fusion Models"
         role: "2nd Place"
         date: "Oct 2025"
