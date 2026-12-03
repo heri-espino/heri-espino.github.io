@@ -1583,7 +1583,7 @@ if (exists("_pages/cv.md")) {
   if (education.includes("Scholarship: 40%") ||
       (awards.match(/role: "Academic Scholarship"/g) || []).length !== 2 ||
       (awards.match(/Tuition scholarship: 40%\./g) || []).length !== 2 ||
-      !awards.includes("Inaugural Mexican Cohort") || !awards.includes("top 10 students")) {
+      !awards.includes("Inaugural Mexican Cohort") || !awards.includes("top 10 Putnam representatives in 2024 and 2025")) {
     failures.push("Education scholarships must be separate honours, with the Putnam selection also under Awards.");
   }
   if (!source.includes("Microsoft 365 (Excel, Word, PowerPoint, Outlook, Teams, Access)")) {

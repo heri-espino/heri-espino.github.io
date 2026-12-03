@@ -1916,3 +1916,7 @@ Owner requests both scholarship starts Aug 2021 and ends controlled by the corre
 ## Honours order and locations
 
 The owner requests the Putnam selection first with both December participation years, followed by the Actuarial Science and Data Science scholarships. All three display Puebla, Mexico. The scholarship dates remain linked to the degree editor; no other CV entries or ordering controls change. Rendered profile and browser checks enforce order, date and location.
+
+## Concise Putnam honour
+
+Combine the two selection bullets into one: University selection: among UDLAP's top 10 Putnam representatives in 2024 and 2025. The existing title identifies the inaugural Mexican cohort. Preserve dates, location, links and award order; update all text assertions and deploy after merge.
