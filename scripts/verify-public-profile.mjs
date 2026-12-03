@@ -84,7 +84,7 @@ for (const required of [
   "Topics: vector spaces, linear transformations, eigenvalues, and complex numbers.",
   "Teaching: presented the slides, incorporated feedback, and revised materials.",
   "Jan 2026 — Mar 2026",
-  "one of 10 UDLAP representatives in both 2024 and 2025",
+  "top 10 Putnam representatives in 2024 and 2025",
   "https://maa.org/news/results-of-the-85th-william-lowell-putnam-mathematical-competition/",
 ]) {
   assert(cvRecord.includes(required), "Owner-corrected CV record missing: " + required);
@@ -102,7 +102,7 @@ const cvSection = (name) => {
 };
 const awards = cvSection("awards");
 assert.equal((awards.match(/>Academic Scholarship<\/span>/g) || []).length, 2, "Both degree scholarships must appear under Honours and Awards");
-assert(awards.includes("Inaugural Mexican Cohort") && awards.includes("top 10 students"), "Putnam inaugural cohort selection honour missing");
+assert(awards.includes("Inaugural Mexican Cohort") && awards.includes("top 10 Putnam representatives in 2024 and 2025"), "Putnam inaugural cohort selection honour missing");
 const firstHonours = [...awards.matchAll(/<article\b[\s\S]*?<\/article>/g)].slice(0, 3).map((match) => match[0]);
 assert.equal(firstHonours.length, 3, "Expected three leading honours");
 assert(firstHonours[0].includes("Inaugural Mexican Cohort") && firstHonours[0].includes("Dec 2024, Dec 2025"), "Putnam selection must lead the honours and show both years");
