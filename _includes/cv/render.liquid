@@ -127,7 +127,7 @@
             <span class="cv-section-drag-indicator" aria-hidden="true">⋮⋮</span>
             <label>
               <input type="checkbox" data-cv-section-toggle="{{ title | slugify }}" checked>
-              <span>{% if title == "Technical Skills" %}Skills{% else %}{{ title }}{% endif %}</span>
+              <span>{% if title == "Technical Skills" %}Skills{% elsif title == "Awards" %}Honours and Awards{% else %}{{ title }}{% endif %}</span>
             </label>
             <div class="cv-section-order-actions">
               <button type="button" data-cv-move="up" aria-label="Move {{ title | escape }} up" title="Move up">↑</button>
@@ -227,7 +227,7 @@
       <section class="cv-section" data-cv-section="{{ title | slugify }}" data-cv-title="{{ title | escape }}" aria-labelledby="{{ title | slugify }}-heading">
         <details class="cv-details" open>
           <summary>
-            <span id="{{ title | slugify }}-heading" role="heading" aria-level="2">{% if title == "Technical Skills" %}Skills{% else %}{{ title }}{% endif %}</span>
+            <span id="{{ title | slugify }}-heading" role="heading" aria-level="2">{% if title == "Technical Skills" %}Skills{% elsif title == "Awards" %}Honours and Awards{% else %}{{ title }}{% endif %}</span>
             <span class="cv-details-count">{% if title == "Technical Skills" %}{{ entries.size | plus: 1 }} categories{% else %}{{ entries.size }} entries{% endif %}</span>
           </summary>
           <div class="cv-details-body">
