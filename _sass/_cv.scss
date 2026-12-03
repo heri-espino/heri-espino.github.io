@@ -3442,3 +3442,7 @@
     overflow: visible;
   }
 }
+
+/* Hide filtered-out skill rows even where a template sets display:grid. */
+.cv-page .cv-skills > div[hidden] { display: none !important; }
+.cv-page .cv-skills-view-control { margin-block: 0.75rem; }

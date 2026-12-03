@@ -365,7 +365,9 @@ cv:
           - { label: Documentation, url: "https://heri-espino.github.io/docling-math/docs/" }
           - { label: GitHub, url: "https://github.com/heri-espino/docling-math" }
         highlights:
-          - "Document AI: extracted equations and tables from PDFs into Markdown."
+          - "Document AI: extracted equations and tables from research PDFs into Markdown."
+          - "Research library: aims to organize downloaded papers in a Zotero-style workflow."
+          - "RAG objective: enable retrieval-augmented generation over organized research papers."
           - "Data provenance: retained PDF source pages and bibliographic metadata."
 
     Academic Experience:
@@ -409,14 +411,14 @@ cv:
     Awards:
       - name: "Actuarial Science"
         role: "Academic Scholarship"
-        date: "Aug 2021 — Dec 2026 (expected)"
+        date: "Aug 2021 — Dec 2026"
         organization: "Universidad de las Américas Puebla"
         organization_url: https://www.udlap.mx/
         highlights:
           - "Tuition scholarship: 40%."
       - name: "Data Science"
         role: "Academic Scholarship"
-        date: "Aug 2023 — Dec 2026 (expected)"
+        date: "Aug 2021 — Dec 2026"
         organization: "Universidad de las Américas Puebla"
         organization_url: https://www.udlap.mx/
         highlights:
@@ -429,6 +431,7 @@ cv:
           - { label: "MAA · Mexico pilot (2024)", url: "https://maa.org/news/results-of-the-85th-william-lowell-putnam-mathematical-competition/" }
         highlights:
           - "University selection: one of UDLAP's top 10 students in the inaugural Mexican Putnam cohort."
+          - "Repeat selection: one of 10 UDLAP representatives in both 2024 and 2025."
       - name: "Audio Classification with LSTM–Transformer Fusion Models"
         role: "2nd Place"
         date: "Oct 2025"
@@ -641,7 +644,7 @@ cv:
         links:
           - { label: "MAA · Mexico pilot (2024)", url: "https://maa.org/news/results-of-the-85th-william-lowell-putnam-mathematical-competition/" }
         highlights:
-          - "University selection: one of 10 UDLAP representatives in both 2024 and 2025."
+          - "Mathematical problem solving: solved undergraduate problems using rigorous proof techniques."
       - name: "Olimpiada Mexicana Universitaria de Matemáticas"
         role: "Competitor"
         subtitle: "Proof-Based University Mathematics"
@@ -723,24 +726,24 @@ cv:
           - "Retail optimization: designed a method to improve in-store sales."
 
     Technical Skills:
-      - { name: "Programming Languages", values: "Python, Julia, C++, C, R, Java, SQL, VBA, Mosel" }
-      - { name: "Office & Productivity", values: "Microsoft Office, Microsoft 365 (Excel, Word, PowerPoint, Outlook, Teams, Access), Microsoft SharePoint, Google Workspace, Google Sheets, Google Docs, Google Slides" }
-      - { name: "Business Intelligence", values: "Power BI, Power Query, DAX (Data Analysis Expressions), Excel PivotTables, Tableau, Looker Studio, Alteryx, Google Analytics, Dashboard Development, Business Intelligence (BI), Data Analytics, Business Analytics" }
-      - { name: "Statistical Software", values: "SPSS (IBM SPSS Statistics), SAS, Stata, MATLAB, EViews" }
-      - { name: "AI & Machine Learning", values: "Artificial Intelligence (AI), Machine Learning, Deep Learning, Generative AI, Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), Natural Language Processing (NLP), Computer Vision, Reinforcement Learning, Explainable AI (XAI), Feature Engineering, Predictive Modeling, Hyperparameter Optimization, Model Validation, Ensemble Learning, Dimensionality Reduction, Time Series Forecasting, Anomaly Detection, Supervised Learning, Unsupervised Learning" }
-      - { name: "AI Libraries & Platforms", values: "PyTorch, TensorFlow, scikit-learn, Statsmodels, CatBoost, XGBoost, Vertex AI, LangChain, Ollama, Docling, Hugging Face, OpenAI API, Optuna, MLflow, SHAP" }
-      - { name: "Scientific Computing", values: "NumPy, SciPy, Numba, pandas, Polars, RAPIDS" }
-      - { name: "Cloud Computing", values: "Google Cloud Platform (GCP), Amazon Web Services (AWS), Microsoft Azure, Software as a Service (SaaS), Platform as a Service (PaaS), Infrastructure as a Service (IaaS), Cloud Computing, Google BigQuery, Databricks, Snowflake, Kubernetes" }
-      - { name: "Data Engineering", values: "Apache Spark, PySpark, Apache Hadoop, Apache Kafka, Apache Airflow (Cloud Composer), PostgreSQL, MySQL, MongoDB, Neo4j, Microsoft SQL Server, SQLite, dbt, REST APIs, REST ingestion, ETL pipelines, Version-controlled ETL, Data Warehousing, Data Modeling" }
-      - { name: "Development & Systems", values: "Git, GitHub, GitHub Actions, GitLab, Bitbucket, Docker, Docker Compose, Jupyter, Google Colab, RStudio, uv, Conda, Visual Studio Code, Vim, WSL2, Linux (Arch/Ubuntu), macOS, Windows 11, Bash, Zsh, PowerShell" }
-      - { name: "Software Engineering", values: "CI/CD, DevOps, MLOps, Software Development Life Cycle (SDLC), Object-Oriented Programming (OOP), Unit Testing, pytest, API Integration, Technical Documentation, Software Package Development" }
-      - { name: "Project Management", values: "Jira, Confluence, Notion, Agile Methodologies, Scrum, Kanban" }
-      - { name: "Visualization", values: "Matplotlib, Plotly, Seaborn, UMAP, Streamlit" }
-      - { name: "Writing & Documents", values: "LaTeX/Beamer, Marp, Markdown, HTML, Quarto, GeoGebra, Desmos" }
-      - { name: "Statistics & Econometrics", values: "Statistical Modeling, Statistical Inference, Bayesian Statistics, Econometrics, Multivariate Statistics, Hypothesis Testing, Experimental Design, Time Series Analysis, Spatial Statistics, Regression Analysis" }
-      - { name: "Applied Mathematics", values: "Probability Theory, Stochastic Processes, Stochastic Calculus, Monte Carlo Simulation, Numerical Analysis, Linear Algebra, Mathematical Optimization, Convex Optimization, Semidefinite Programming (SDP), Computational Geometry, Graph Theory, Topological Data Analysis (TDA), Operations Research, Network Analysis, Mathematical Modeling" }
-      - { name: "Finance, Risk & Actuarial", values: "Quantitative Finance, Financial Modeling, Financial Analysis, Corporate Finance, Risk Management, Credit Risk, Market Risk, Operational Risk, Liquidity Risk, Portfolio Optimization, Derivatives Pricing, Fixed Income, Value at Risk (VaR), Expected Shortfall (ES), Stress Testing, Backtesting, Algorithmic Trading, Actuarial Modeling, Fraud Detection, Credit Scoring, Portfolio Management, Scenario Analysis, Insurance Analytics, Financial Econometrics, Asset Pricing, Financial Forecasting" }
-      - { name: "Research & Specialized Tools", values: "NetworkX, GeoPandas, Mesa, Solara, Qiskit, NetLogo, QGIS, Mapper, Bloomberg Terminal, IBKR Trader Workstation" }
+      - { name: "Programming Languages", values: "Python, Julia, C++, C, R, Java, SQL, VBA, Mosel", short_values: "Python, Julia, C++, C, R, Java, SQL, VBA, Mosel" }
+      - { name: "Office & Productivity", values: "Microsoft Office, Microsoft 365 (Excel, Word, PowerPoint, Outlook, Teams, Access), Microsoft SharePoint, Google Workspace, Google Sheets, Google Docs, Google Slides", short_values: "Microsoft Office, Microsoft 365 (Excel, Word, PowerPoint, Outlook, Teams, Access), Microsoft SharePoint, Google Workspace, Google Sheets, Google Docs, Google Slides" }
+      - { name: "Business Intelligence", values: "Power BI, Power Query, DAX (Data Analysis Expressions), Excel PivotTables, Tableau, Looker Studio, Alteryx, Google Analytics, Dashboard Development, Business Intelligence (BI), Data Analytics, Business Analytics", short_values: "Power BI, Power Query, DAX (Data Analysis Expressions), Excel PivotTables, Tableau, Looker Studio, Alteryx, Google Analytics" }
+      - { name: "Statistical Software", values: "SPSS (IBM SPSS Statistics), SAS, Stata, MATLAB, EViews", short_values: "SPSS (IBM SPSS Statistics), SAS, Stata, MATLAB, EViews" }
+      - { name: "AI & Machine Learning", values: "Artificial Intelligence (AI), Machine Learning, Deep Learning, Generative AI, Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), Natural Language Processing (NLP), Computer Vision, Reinforcement Learning, Explainable AI (XAI), Feature Engineering, Predictive Modeling, Hyperparameter Optimization, Model Validation, Ensemble Learning, Dimensionality Reduction, Time Series Forecasting, Anomaly Detection, Supervised Learning, Unsupervised Learning", short_values: "" }
+      - { name: "AI Libraries & Platforms", values: "PyTorch, TensorFlow, scikit-learn, Statsmodels, CatBoost, XGBoost, Vertex AI, LangChain, Ollama, Docling, Hugging Face, OpenAI API, Optuna, MLflow, SHAP", short_values: "PyTorch, TensorFlow, scikit-learn, Statsmodels, CatBoost, XGBoost, Vertex AI, LangChain, Ollama, Docling, Hugging Face, OpenAI API, Optuna, MLflow, SHAP" }
+      - { name: "Scientific Computing", values: "NumPy, SciPy, Numba, pandas, Polars, RAPIDS", short_values: "NumPy, SciPy, Numba, pandas, Polars, RAPIDS" }
+      - { name: "Cloud Computing", values: "Google Cloud Platform (GCP), Amazon Web Services (AWS), Microsoft Azure, Software as a Service (SaaS), Platform as a Service (PaaS), Infrastructure as a Service (IaaS), Cloud Computing, Google BigQuery, Databricks, Snowflake, Kubernetes", short_values: "Google Cloud Platform (GCP), Amazon Web Services (AWS), Microsoft Azure, Google BigQuery, Databricks, Snowflake, Kubernetes" }
+      - { name: "Data Engineering", values: "Apache Spark, PySpark, Apache Hadoop, Apache Kafka, Apache Airflow (Cloud Composer), PostgreSQL, MySQL, MongoDB, Neo4j, Microsoft SQL Server, SQLite, dbt, REST APIs, REST ingestion, ETL pipelines, Version-controlled ETL, Data Warehousing, Data Modeling", short_values: "Apache Spark, PySpark, Apache Hadoop, Apache Kafka, Apache Airflow (Cloud Composer), PostgreSQL, MySQL, MongoDB, Neo4j, Microsoft SQL Server, SQLite, dbt" }
+      - { name: "Development & Systems", values: "Git, GitHub, GitHub Actions, GitLab, Bitbucket, Docker, Docker Compose, Jupyter, Google Colab, RStudio, uv, Conda, Visual Studio Code, Vim, WSL2, Linux (Arch/Ubuntu), macOS, Windows 11, Bash, Zsh, PowerShell", short_values: "Git, GitHub, GitHub Actions, GitLab, Bitbucket, Docker, Docker Compose, Jupyter, Google Colab, RStudio, uv, Conda, Visual Studio Code, Vim, WSL2, Linux (Arch/Ubuntu), macOS, Windows 11, Bash, Zsh, PowerShell" }
+      - { name: "Software Engineering", values: "CI/CD, DevOps, MLOps, Software Development Life Cycle (SDLC), Object-Oriented Programming (OOP), Unit Testing, pytest, API Integration, Technical Documentation, Software Package Development", short_values: "pytest" }
+      - { name: "Project Management", values: "Jira, Confluence, Notion, Agile Methodologies, Scrum, Kanban", short_values: "Jira, Confluence, Notion" }
+      - { name: "Visualization", values: "Matplotlib, Plotly, Seaborn, UMAP, Streamlit", short_values: "Matplotlib, Plotly, Seaborn, UMAP, Streamlit" }
+      - { name: "Writing & Documents", values: "LaTeX/Beamer, Marp, Markdown, HTML, Quarto, GeoGebra, Desmos", short_values: "LaTeX/Beamer, Marp, Markdown, HTML, Quarto, GeoGebra, Desmos" }
+      - { name: "Statistics & Econometrics", values: "Statistical Modeling, Statistical Inference, Bayesian Statistics, Econometrics, Multivariate Statistics, Hypothesis Testing, Experimental Design, Time Series Analysis, Spatial Statistics, Regression Analysis", short_values: "" }
+      - { name: "Applied Mathematics", values: "Probability Theory, Stochastic Processes, Stochastic Calculus, Monte Carlo Simulation, Numerical Analysis, Linear Algebra, Mathematical Optimization, Convex Optimization, Semidefinite Programming (SDP), Computational Geometry, Graph Theory, Topological Data Analysis (TDA), Operations Research, Network Analysis, Mathematical Modeling", short_values: "" }
+      - { name: "Finance, Risk & Actuarial", values: "Quantitative Finance, Financial Modeling, Financial Analysis, Corporate Finance, Risk Management, Credit Risk, Market Risk, Operational Risk, Liquidity Risk, Portfolio Optimization, Derivatives Pricing, Fixed Income, Value at Risk (VaR), Expected Shortfall (ES), Stress Testing, Backtesting, Algorithmic Trading, Actuarial Modeling, Fraud Detection, Credit Scoring, Portfolio Management, Scenario Analysis, Insurance Analytics, Financial Econometrics, Asset Pricing, Financial Forecasting", short_values: "" }
+      - { name: "Research & Specialized Tools", values: "NetworkX, GeoPandas, Mesa, Solara, Qiskit, NetLogo, QGIS, Mapper, Bloomberg Terminal, IBKR Trader Workstation", short_values: "NetworkX, GeoPandas, Mesa, Solara, Qiskit, NetLogo, QGIS, Mapper, Bloomberg Terminal, IBKR Trader Workstation" }
 
     Credentials:
       - name: "AI in Financial Services: Foundations through Future Trends"

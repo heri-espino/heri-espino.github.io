@@ -1603,6 +1603,20 @@ if (exists("_pages/cv.md")) {
   }
 }
 
+// Short Skills must be a non-destructive view of the complete inventory.
+{
+  const source = read("_data/cv.yml");
+  const skills = source.match(/^    Technical Skills:\n(?:      - .*\n)+/m)?.[0] || "";
+  const renderer = read("_includes/cv/render.liquid");
+  const js = read("assets/js/cv-customize.js");
+  if ((skills.match(/short_values:/g) || []).length !== 18 ||
+      !renderer.includes('id="cv-short-skills"') ||
+      !renderer.includes("data-cv-scholarship-key") ||
+      !js.includes("syncSkillView()") || !js.includes("scholarshipRecords")) {
+    failures.push("Preserve full Skills inventory, reversible short view and linked scholarship dates.");
+  }
+}
+
 if (failures.length > 0) {
   console.error("Starter style contract check failed:");
   failures.forEach((message) => console.error(`- ${message}`));

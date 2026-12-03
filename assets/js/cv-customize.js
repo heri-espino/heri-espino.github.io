@@ -37,6 +37,7 @@
   const resetButton = document.getElementById("cv-reset");
   const printButton = document.getElementById("cv-print");
   const previewButton = document.getElementById("cv-preview");
+  const shortSkillsButton = document.getElementById("cv-short-skills");
   const previewHelp = document.getElementById("cv-preview-help");
   const sourceDocument = document.getElementById("cv-document");
   const pagedPreview = document.getElementById("cv-paged-preview");
@@ -64,6 +65,7 @@
     !resetButton ||
     !printButton ||
     !previewButton ||
+    !shortSkillsButton ||
     !previewHelp ||
     !sourceDocument ||
     !pagedPreview ||
@@ -209,6 +211,10 @@
     Array.from(sourceDocument.querySelectorAll('[data-cv-section="education"] [data-cv-graduation-key]'))
       .map((entry) => [entry.dataset.cvGraduationKey, entry])
   );
+  const scholarshipRecords = new Map(
+    Array.from(sourceDocument.querySelectorAll("[data-cv-scholarship-key]"))
+      .map((entry) => [entry.dataset.cvScholarshipKey, entry])
+  );
   const syncGraduationDates = () => {
     for (const input of graduationInputs) {
       const record = graduationRecords.get(input.dataset.cvGraduationInput);
@@ -216,6 +222,15 @@
       if (!span) continue;
       const startDate = graduationStartFields.get(input.dataset.cvGraduationInput)?.value || "";
       span.textContent = [startDate, input.value].filter((value) => value.length > 0).join(" — ");
+      const scholarship = scholarshipRecords.get(input.dataset.cvGraduationInput);
+      const scholarshipDate = scholarship?.querySelector(".cv-date");
+      if (scholarshipDate) {
+        // Both awards started Aug 2021. Keep published degree enrollment
+        // dates independent. Only the default expected suffix is suppressed.
+        const endDate = input.value === input.defaultValue
+          ? input.defaultValue.replace(/\s*\(expected\)$/, "") : input.value;
+        scholarshipDate.textContent = ["Aug 2021", endDate].filter(Boolean).join(" — ");
+      }
     }
   };
   const restoreDegreeDates = (inputs, storageKey, datasetKey) => {
@@ -713,7 +728,32 @@
       (overlongBlocks ? " Some long entries may span a printed page." : "");
   }
 
+  // Short Skills is a view filter, never a destructive data edit.
+  const skillSection = sourceDocument.querySelector('[data-cv-section="technical-skills"]');
+  const skillRows = Array.from(skillSection?.querySelectorAll(".cv-skills > div[data-cv-short-values]") || []).map((row) => ({
+    row,
+    value: row.querySelector("dd"),
+    full: row.querySelector("dd").textContent,
+    short: row.dataset.cvShortValues,
+  }));
+  let shortSkills = false;
+  const syncSkillView = () => {
+    shortSkillsButton.setAttribute("aria-pressed", String(shortSkills));
+    shortSkillsButton.textContent = shortSkills ? "Full skills" : "Short skills";
+    let visible = 0;
+    for (const item of skillRows) {
+      const text = shortSkills ? item.short : item.full;
+      item.row.hidden = !text.trim();
+      item.row.dataset.cvIncluded = text.trim() ? "true" : "false";
+      item.value.textContent = text;
+      if (text.trim()) visible += 1;
+    }
+    const count = skillSection?.querySelector(".cv-details-count");
+    if (count) count.textContent = (visible + (skillSection.querySelector(".cv-language-skills") ? 1 : 0)) + " categories";
+  };
+
   const render = () => {
+    syncSkillView();
     const order = controls.order.value;
     root.dataset.cvTemplate = controls.template.value;
     syncSectionOrder();
@@ -837,6 +877,10 @@
   allEntriesButton.addEventListener("click", () => setAllEntries(true));
   noEntriesButton.addEventListener("click", () => setAllEntries(false));
   controls.accent.addEventListener("input", render);
+  shortSkillsButton.addEventListener("click", () => {
+    shortSkills = !shortSkills;
+    render();
+  });
   previewButton.addEventListener("click", () => {
     setPreview(root.dataset.cvPreview === "paper" ? "reading" : "paper");
     render();
@@ -860,6 +904,7 @@
   panelToggle.addEventListener("click", () => setPanelOpen(settingsPanel.hidden));
 
   resetButton.addEventListener("click", () => {
+    shortSkills = false;
     controls.order.value = "sections";
     customSectionIds = null;
     try { window.localStorage.removeItem(sectionOrderStorageKey); } catch (_error) { /* Storage disabled. */ }
