@@ -103,6 +103,11 @@ const cvSection = (name) => {
 const awards = cvSection("awards");
 assert.equal((awards.match(/>Academic Scholarship<\/span>/g) || []).length, 2, "Both degree scholarships must appear under Honours and Awards");
 assert(awards.includes("Inaugural Mexican Cohort") && awards.includes("top 10 students"), "Putnam inaugural cohort selection honour missing");
+const firstHonours = [...awards.matchAll(/<article\b[\s\S]*?<\/article>/g)].slice(0, 3).map((match) => match[0]);
+assert.equal(firstHonours.length, 3, "Expected three leading honours");
+assert(firstHonours[0].includes("Inaugural Mexican Cohort") && firstHonours[0].includes("Dec 2024, Dec 2025"), "Putnam selection must lead the honours and show both years");
+assert(firstHonours[1].includes("Actuarial Science") && firstHonours[2].includes("Data Science"), "Scholarship order must follow Putnam");
+assert(firstHonours.every((record) => record.includes('class="cv-location">Puebla, Mexico</span>')), "All three leading honours must show Puebla, Mexico");
 assert.equal((awards.match(/data-cv-scholarship-key="/g) || []).length, 2, "Scholarships must be linked to degree editor");
 assert.equal((awards.match(/class="cv-date">Aug 2021 — Dec 2026<\/span>/g) || []).length, 2, "Both default scholarship dates must match");
 assert(cvSection("selected-extracurricular-activities").includes("solved undergraduate problems using rigorous proof techniques"), "Putnam activity must describe problem solving");
