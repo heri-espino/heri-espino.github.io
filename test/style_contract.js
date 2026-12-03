@@ -1574,6 +1574,24 @@ if (exists("_pages/cv.md")) {
   }
 }
 
+
+
+// Owner-directed scholarship, Putnam and compact skills source contract.
+{
+  const source = read("_data/cv.yml");
+  const education = source.split("    Education:")[1]?.split("    Professional Experience:")[0] || "";
+  const awards = source.match(/^    Awards:\n[\s\S]*?(?=^    \S[^\n]*:\s*$)/m)?.[0] || "";
+  if (education.includes("Scholarship: 40%") ||
+      (awards.match(/role: "Academic Scholarship"/g) || []).length !== 2 ||
+      (awards.match(/Tuition scholarship: 40%\./g) || []).length !== 2 ||
+      !awards.includes("Inaugural Mexican Cohort") || !awards.includes("top 10 students")) {
+    failures.push("Education scholarships must be separate honours, with the Putnam selection also under Awards.");
+  }
+  if (!source.includes("Microsoft 365 (Excel, Word, PowerPoint, Outlook, Teams, Access), Microsoft Office")) {
+    failures.push("Use a compact Microsoft productivity skills row.");
+  }
+}
+
 if (failures.length > 0) {
   console.error("Starter style contract check failed:");
   failures.forEach((message) => console.error(`- ${message}`));

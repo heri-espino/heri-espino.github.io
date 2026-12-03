@@ -27,7 +27,6 @@ cv:
         date: Aug 2023 — Dec 2026 (expected)
         highlights:
           - "GPA: 9.6/10"
-          - "Scholarship: 40%"
           - "Coursework: networks, TDA, optimization, deep learning, ML, big data and ABM."
       - degree: Bachelor of Science in Actuarial Science
         role: "Bachelor of Science"
@@ -38,7 +37,6 @@ cv:
         date: Aug 2021 — Dec 2026 (expected)
         highlights:
           - "GPA: 9.5/10"
-          - "Scholarship: 40%"
           - "Coursework: stochastic processes, measure theory, ruin theory, derivatives and risk."
 
     Professional Experience:
@@ -409,6 +407,28 @@ cv:
           - "Technical presentation: explained proximity graphs for TDA and ML."
 
     Awards:
+      - name: "Actuarial Science"
+        role: "Academic Scholarship"
+        date: "Aug 2021 — Dec 2026 (expected)"
+        organization: "Universidad de las Américas Puebla"
+        organization_url: https://www.udlap.mx/
+        highlights:
+          - "Tuition scholarship: 40%."
+      - name: "Data Science"
+        role: "Academic Scholarship"
+        date: "Aug 2023 — Dec 2026 (expected)"
+        organization: "Universidad de las Américas Puebla"
+        organization_url: https://www.udlap.mx/
+        highlights:
+          - "Tuition scholarship: 40%."
+      - name: "William Lowell Putnam Mathematical Competition — Inaugural Mexican Cohort"
+        role: "Selected Representative"
+        date: "Dec 2024"
+        organization: "Universidad de las Américas Puebla · Mathematical Association of America"
+        links:
+          - { label: "MAA · Mexico pilot (2024)", url: "https://maa.org/news/results-of-the-85th-william-lowell-putnam-mathematical-competition/" }
+        highlights:
+          - "University selection: selected as one of UDLAP's top 10 students to represent the university in the inaugural Mexican Putnam cohort."
       - name: "Audio Classification with LSTM–Transformer Fusion Models"
         role: "2nd Place"
         date: "Oct 2025"
@@ -621,8 +641,7 @@ cv:
         links:
           - { label: "MAA · Mexico pilot (2024)", url: "https://maa.org/news/results-of-the-85th-william-lowell-putnam-mathematical-competition/" }
         highlights:
-          - "University selection: one of 10 UDLAP representatives in both 2024 and 2025."
-          - "Historic cohort: joined the 2024 pilot when Putnam first included Mexican universities."
+          - "University representation: competed in 2024 and was selected again as one of 10 UDLAP representatives in 2025."
       - name: "Olimpiada Mexicana Universitaria de Matemáticas"
         role: "Competitor"
         subtitle: "Proof-Based University Mathematics"
@@ -704,17 +723,17 @@ cv:
           - "Retail optimization: designed a method to improve in-store sales."
 
     Technical Skills:
-      - { name: "Programming Languages", values: "Python, Julia, C++, C, R, Java, Mosel, VBA, SQL" }
-      - { name: "Office & Productivity", values: "Microsoft Office, Microsoft 365, Microsoft Excel, Microsoft Word, Microsoft PowerPoint, Microsoft Outlook, Microsoft Teams, Microsoft Access" }
-      - { name: "Business Intelligence & Visualization", values: "Power BI, Tableau, SPSS (IBM SPSS Statistics), Matplotlib, Plotly, Seaborn, UMAP, Streamlit" }
+      - { name: "Programming Languages", values: "Python, Julia, C++, C, R, Java, SQL, VBA, Mosel" }
+      - { name: "Office & Productivity", values: "Microsoft 365 (Excel, Word, PowerPoint, Outlook, Teams, Access), Microsoft Office" }
+      - { name: "Analytics & Visualization", values: "Power BI, Tableau, SPSS (IBM SPSS Statistics), Matplotlib, Plotly, Seaborn, UMAP, Streamlit" }
       - { name: "AI & Machine Learning", values: "Artificial Intelligence (AI), Machine Learning, Deep Learning, Generative AI, Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), Natural Language Processing (NLP), Computer Vision, Reinforcement Learning, Explainable AI (XAI), Feature Engineering, Predictive Modeling, PyTorch, TensorFlow, scikit-learn, Statsmodels, CatBoost, XGBoost, Vertex AI, LangChain, Ollama, Docling, Hugging Face, OpenAI API" }
       - { name: "Scientific Computing", values: "NumPy, SciPy, Numba, pandas, Polars, RAPIDS" }
       - { name: "Data Engineering & Cloud", values: "Google Cloud Platform (GCP), Amazon Web Services (AWS), Microsoft Azure, Software as a Service (SaaS), Google BigQuery, Apache Spark, PySpark, Databricks, Snowflake, Apache Airflow, PostgreSQL, MySQL, MongoDB, Neo4j, REST APIs, ETL pipelines, Kubernetes" }
-      - { name: "Development & Systems", values: "Git, Docker, Jupyter, Google Colab, RStudio, uv, Conda, Vim, WSL2, Linux, macOS, Windows 11, Bash, Zsh, PowerShell, GitHub, GitHub Actions, Visual Studio Code, CI/CD, MLOps, Agile Methodologies, Scrum" }
-      - { name: "Scientific Writing & Documents", values: "LaTeX/Beamer, Marp, Markdown, HTML, Quarto, GeoGebra, Desmos" }
+      - { name: "Development & Systems", values: "Git, GitHub, GitHub Actions, Docker, Jupyter, Google Colab, RStudio, uv, Conda, Visual Studio Code, Vim, WSL2, Linux, macOS, Windows 11, Bash, Zsh, PowerShell, CI/CD, MLOps, Agile Methodologies, Scrum" }
+      - { name: "Writing & Documents", values: "LaTeX/Beamer, Marp, Markdown, HTML, Quarto, GeoGebra, Desmos" }
       - { name: "Statistics & Econometrics", values: "Statistical Modeling, Statistical Inference, Bayesian Statistics, Econometrics, Multivariate Statistics, Hypothesis Testing, Experimental Design, Time Series Analysis, Spatial Statistics" }
-      - { name: "Applied Mathematics & Optimization", values: "Probability Theory, Stochastic Processes, Stochastic Calculus, Monte Carlo Simulation, Numerical Analysis, Linear Algebra, Mathematical Optimization, Convex Optimization, Semidefinite Programming (SDP), Computational Geometry, Graph Theory, Topological Data Analysis (TDA), Operations Research" }
-      - { name: "Finance, Risk & Actuarial Science", values: "Quantitative Finance, Financial Modeling, Financial Analysis, Corporate Finance, Risk Management, Credit Risk, Market Risk, Operational Risk, Liquidity Risk, Portfolio Optimization, Derivatives Pricing, Fixed Income, Value at Risk (VaR), Expected Shortfall (ES), Stress Testing, Backtesting, Algorithmic Trading, Actuarial Modeling, Fraud Detection, Credit Scoring" }
+      - { name: "Applied Mathematics", values: "Probability Theory, Stochastic Processes, Stochastic Calculus, Monte Carlo Simulation, Numerical Analysis, Linear Algebra, Mathematical Optimization, Convex Optimization, Semidefinite Programming (SDP), Computational Geometry, Graph Theory, Topological Data Analysis (TDA), Operations Research" }
+      - { name: "Finance, Risk & Actuarial", values: "Quantitative Finance, Financial Modeling, Financial Analysis, Corporate Finance, Risk Management, Credit Risk, Market Risk, Operational Risk, Liquidity Risk, Portfolio Optimization, Derivatives Pricing, Fixed Income, Value at Risk (VaR), Expected Shortfall (ES), Stress Testing, Backtesting, Algorithmic Trading, Actuarial Modeling, Fraud Detection, Credit Scoring" }
       - { name: "Research & Specialized Tools", values: "NetworkX, GeoPandas, Mesa, Solara, Qiskit, NetLogo, QGIS, Mapper, Bloomberg Terminal, IBKR Trader Workstation" }
 
     Credentials:

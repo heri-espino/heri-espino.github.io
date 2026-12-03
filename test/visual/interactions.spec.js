@@ -1546,10 +1546,10 @@ test("CV Skills uses plain comma-separated categories and includes languages in 
     await page.locator("#cv-template").selectOption(template);
     await expect(skills.locator("summary [role=heading]")).toHaveText("Skills");
     await expect(skills.locator(".cv-skills > div")).toHaveCount(13);
-    for (const keyword of ["Microsoft Excel", "Amazon Web Services (AWS)", "Microsoft Azure", "Software as a Service (SaaS)", "Semidefinite Programming (SDP)", "Credit Scoring", "GitHub Actions", "Power BI"]) {
+    for (const keyword of ["Microsoft 365 (Excel, Word, PowerPoint, Outlook, Teams, Access), Microsoft Office", "Amazon Web Services (AWS)", "Microsoft Azure", "Software as a Service (SaaS)", "Semidefinite Programming (SDP)", "Credit Scoring", "GitHub Actions", "Power BI"]) {
       await expect(skills.locator(".cv-skills")).toContainText(keyword);
     }
-    await expect(skills.locator(".cv-skills dd").first()).toHaveText("Python, Julia, C++, C, R, Java, Mosel, VBA, SQL");
+    await expect(skills.locator(".cv-skills dd").first()).toHaveText("Python, Julia, C++, C, R, Java, SQL, VBA, Mosel");
     await expect(skills.locator(".cv-skills")).not.toContainText(" · ");
     await expect(skills.locator(".cv-language-skills dd")).toHaveText(languageText);
     await expect(page.locator('#cv-sections [data-cv-section="languages"]')).toHaveCount(0);
@@ -1580,4 +1580,57 @@ test("CV selected software records omit all icons and AbaQuant uses the light Q"
   await page.locator("#cv-panel-toggle").click();
   await page.locator("#cv-preview").click();
   await check(page.locator("#cv-paged-preview"));
+});
+
+
+test("CV honours separate both scholarships and the inaugural Mexican Putnam selection", async ({ page }) => {
+  await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
+  const cv = page.locator("#cv-document");
+  await expect(cv.locator('[data-cv-section="education"]')).not.toContainText("Scholarship");
+  const awards = cv.locator('[data-cv-section="awards"]');
+  await expect(awards.locator("summary [role=heading]")).toHaveText("Honours and Awards");
+  await expect(awards.locator("[data-cv-record]")).toHaveCount(7);
+  const scholarships = awards.locator("[data-cv-record]").filter({ hasText: "Academic Scholarship" });
+  await expect(scholarships).toHaveCount(2);
+  await expect(scholarships.filter({ hasText: "Actuarial Science" })).toContainText("40%");
+  await expect(scholarships.filter({ hasText: "Data Science" })).toContainText("40%");
+  const putnam = awards.locator("[data-cv-record]").filter({ hasText: "Inaugural Mexican Cohort" });
+  await expect(putnam).toContainText("top 10 students");
+  await expect(putnam).toContainText("Dec 2024");
+  await expect(cv.locator('[data-cv-section="selected-extracurricular-activities"]')).toContainText("2025");
+  await page.locator("#cv-panel-toggle").click();
+  await page.locator("#cv-preview").click();
+  await expect(page.locator("#cv-paged-preview")).toContainText("Inaugural Mexican Cohort");
+  await expect(page.locator("#cv-paged-preview .cv-entry-role").filter({ hasText: "Academic Scholarship" })).toHaveCount(2);
+});
+
+test("CV Europass Minimal aligns Skills values and headings with the entry content gutter", async ({ page }) => {
+  await page.route("https://fonts.googleapis.com/css2?**", (route) => route.fulfill({ contentType: "text/css", body: "" }));
+  await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
+  await page.locator("#cv-panel-toggle").click();
+  await page.locator("#cv-template").selectOption("europass-minimal");
+  const assertAligned = async (selector) => {
+    const metrics = await page.locator(selector).first().evaluate((skills) => {
+      const rows = [...skills.querySelectorAll(":scope > div")];
+      const first = rows[0].querySelector("dd").getBoundingClientRect().left;
+      const section = skills.closest(".cv-section");
+      const heading = section.querySelector("summary, h2");
+      return {
+        drift: Math.max(...rows.map(row => Math.abs(row.querySelector("dd").getBoundingClientRect().left - first))),
+        labelAlignment: getComputedStyle(rows[0].querySelector("dt")).textAlign,
+        headingDrift: Math.abs(heading.getBoundingClientRect().left - first)
+      };
+    });
+    expect(metrics.drift).toBeLessThan(1);
+    expect(metrics.labelAlignment).toBe("right");
+    expect(metrics.headingDrift).toBeLessThan(2);
+  };
+  await assertAligned("#cv-document .cv-skills");
+  await page.locator("#cv-preview").click();
+  await assertAligned(".cv-preview-paper-body .cv-skills");
+  await page.emulateMedia({ media: "print" });
+  await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+  await assertAligned(".cv-preview-paper-body .cv-skills");
+  await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+  await page.emulateMedia({ media: "screen" });
 });

@@ -531,7 +531,8 @@
     }
   };
 
-  const displayTitle = (section) => section.dataset.cvTitle === "Technical Skills" ? "Skills" : usesEuropeanOrder()
+  const displayTitle = (section) => section.dataset.cvTitle === "Technical Skills" ? "Skills" :
+    section.dataset.cvTitle === "Awards" ? "Honours and Awards" : usesEuropeanOrder()
     ? (europassLabels[section.dataset.cvTitle] || section.dataset.cvTitle)
     : section.dataset.cvTitle;
   const updateSectionTitles = () => {
