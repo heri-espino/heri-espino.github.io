@@ -100,6 +100,8 @@ const cvSection = (name) => {
   assert(end > start, "CV section markup not closed: " + name);
   return cvRecord.slice(start, end);
 };
+const manuscripts = cvSection("manuscripts");
+assert(manuscripts.includes("Spectral algorithms for smoothness-indexed penalized least-squares selection") && manuscripts.includes("Computational Statistics") && manuscripts.includes("Dec 2026") && manuscripts.includes("espino_2026_spectral-algorithms-pls-selection.pdf"), "CSDA manuscript missing from CV");
 const awards = cvSection("awards");
 assert.equal((awards.match(/>Academic Scholarship<\/span>/g) || []).length, 2, "Both degree scholarships must appear under Honours and Awards");
 assert(awards.includes("Inaugural Mexican Cohort") && awards.includes("top 10 Putnam representatives in 2024 and 2025"), "Putnam inaugural cohort selection honour missing");

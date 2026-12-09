@@ -50,7 +50,7 @@ cv:
           - { label: Open-source projects, url: "https://github.com/heri-espino" }
         highlights:
           - "Areas: Stochastic/computational geometry, ML interpretability, quant finance."
-          - "Publication: Elsevier Computational Geometry; three other journal submissions."
+          - "Publication: Elsevier Computational Geometry; four other journal submissions."
           - "Ongoing: TrendEstimation (penalized least squares) and Max-Cut/Max-k-Cut SDP."
           - "Software: Built AbaQuant; co-maintained ProximityGraphs and SDP workflows."
           - "Tooling: Docling Math (PDF processing) and AwesomeFigures (visualization)."
@@ -159,6 +159,19 @@ cv:
         highlights:
           - "Bayesian option pricing: studied posterior integration in WTI Average Price Options."
           - "Simulation: analyzed 10 million histories and a curvature–variance approximation."
+      - name: "Spectral algorithms for smoothness-indexed penalized least-squares selection"
+        role: "First Author"
+        organization: "Elsevier · Computational Statistics & Data Analysis · Under Review"
+        date: "Dec 2026"
+        location: Puebla, Mexico
+        links:
+          - { label: Portfolio, url: "https://heri-espino.github.io/papers/spectral-algorithms-pls-selection.html" }
+          - { label: PDF, url: "https://heri-espino.github.io/papers/espino_2026_spectral-algorithms-pls-selection.pdf" }
+          - { label: GitHub, url: "https://github.com/heri-espino/trendestimation/tree/main/paper/csda-numerical-methods-for-cv-I" }
+        highlights:
+          - "Spectral methods: derived exact SVD-based penalized least-squares selection."
+          - "Statistical computing: derived CV derivatives and characterized nonconvexity."
+
     Completed Research:
       - name: Stepping-Stone Volume Validation
         role: "Research Software Developer"

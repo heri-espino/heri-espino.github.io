@@ -98,7 +98,7 @@ test("CV uses the same eight concise research bullets in reading, paper and prin
   await expect(independent).toContainText("Scientific Software Developer");
   const expected = [
     "Areas: Stochastic/computational geometry, ML interpretability, quant finance.",
-    "Publication: Elsevier Computational Geometry; three other journal submissions.",
+    "Publication: Elsevier Computational Geometry; four other journal submissions.",
     "Ongoing: TrendEstimation (penalized least squares) and Max-Cut/Max-k-Cut SDP.",
     "Software: Built AbaQuant; co-maintained ProximityGraphs and SDP workflows.",
     "Tooling: Docling Math (PDF processing) and AwesomeFigures (visualization).",
@@ -158,7 +158,7 @@ test("Papers separates unsubmitted research notes from internal research studies
     await expect(internal.locator(`a[href="${href}"]`).first()).toHaveCount(1);
     await expect(drafts.locator(`a[href="${href}"]`)).toHaveCount(0);
   }
-  await expect(page.locator("#submitted-manuscripts .portfolio-card")).toHaveCount(3);
+  await expect(page.locator("#submitted-manuscripts .portfolio-card")).toHaveCount(4);
   await expect(page.locator("#published-technical-articles .portfolio-card")).toHaveCount(3);
 });
 
@@ -197,7 +197,7 @@ test("Elsevier journal publication remains in CV Manuscripts with concise DOI an
   await expect(cvJournal.locator(".cv-links a")).toHaveCount(2);
   await expect(cvJournal.locator('.cv-links a[href="' + doiUrl + '"]')).toHaveText("DOI: " + doi);
   await expect(cvJournal.locator('.cv-links a[href="https://heri-espino.github.io/papers/stepping-stone.html"]')).toHaveText("Portfolio");
-  await expect(source.locator("[data-cv-record]")).toHaveCount(4);
+  await expect(source.locator("[data-cv-record]")).toHaveCount(5);
   await expect(page.locator('#cv-document [data-cv-section="published-articles-technical-writing"]'))
     .not.toContainText("Stepping–Stone diversion neighborhoods");
   await page.locator("#cv-panel-toggle").click();
@@ -758,7 +758,7 @@ test("CV preserves legacy saved manuscript-section order after renaming", async 
   expect(restored).toEqual(reversed);
   expect(restored).not.toContain("submitted-manuscripts");
   const manuscripts = page.locator('#cv-sections [data-cv-section="manuscripts"]');
-  await expect(manuscripts.locator("[data-cv-record]")).toHaveCount(4);
+  await expect(manuscripts.locator("[data-cv-record]")).toHaveCount(5);
 });
 
 test("CV section order can be changed, survives reload, and resets to source order", async ({ page }) => {
@@ -804,7 +804,7 @@ test("CV defaults to Modern Minimal with right-hand settings and the requested r
   const submitted = page.locator('#cv-sections [data-cv-section="manuscripts"]');
   const completed = page.locator('#cv-sections [data-cv-section="completed-research"]');
   const working = page.locator('#cv-sections [data-cv-section="working-drafts-notes"]');
-  await expect(submitted.locator("[data-cv-record]")).toHaveCount(4);
+  await expect(submitted.locator("[data-cv-record]")).toHaveCount(5);
   const manuscriptOrder = await submitted.locator("[data-cv-record] .cv-entry-name").allTextContents();
   expect(manuscriptOrder[0]).toContain("Stepping–Stone diversion neighborhoods");
   expect(manuscriptOrder[1]).toContain("Unit-Region Factorization");
@@ -1729,4 +1729,20 @@ test("CV OIMU 2026 participation is visible in reading and print", async ({ page
   await expect(record(page.locator("#cv-paged-preview"))).toHaveCount(1);
   await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
   await page.emulateMedia({ media: "screen" });
+});
+
+
+test("CSDA spectral PLS manuscript appears in Papers and CV", async ({ page }) => {
+  await page.goto("/al-folio/papers/", { waitUntil: "networkidle" });
+  const card = page.locator("#submitted-manuscripts .portfolio-card").filter({ hasText: "Spectral algorithms for smoothness-indexed penalized least-squares selection" });
+  await expect(card).toHaveCount(1);
+  await expect(card).toContainText("Under Review");
+  await card.locator("h3 a").click();
+  await expect(page.locator(".portfolio-detail")).toContainText("Daniela Cortés-Toto");
+  await expect(page.locator('.portfolio-actions a[href="/al-folio/papers/espino_2026_spectral-algorithms-pls-selection.pdf"]')).toHaveCount(1);
+  await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
+  const entry = page.locator('#cv-document [data-cv-section="manuscripts"] [data-cv-record]').filter({ hasText: "Spectral algorithms for smoothness-indexed penalized least-squares selection" });
+  await expect(entry).toHaveCount(1);
+  await expect(entry.locator(".cv-date")).toHaveText("Dec 2026");
+  await expect(entry).toContainText("Under Review");
 });
