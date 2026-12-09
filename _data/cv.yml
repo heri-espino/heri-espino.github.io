@@ -658,20 +658,22 @@ cv:
         url: "https://oimu.eventos.cimat.mx/"
         highlights:
           - "Mathematical reasoning: tackled proof-based problems in an international university contest."
-      - name: "William Lowell Putnam Math Competition"
+      - name: "William Lowell Putnam Mathematical Competition"
         role: "Competitor"
-        subtitle: "Proof-Based Undergraduate Mathematics"
         date: "Dec 2024, Dec 2025"
         organization: "Mathematical Association of America"
         links:
           - { label: "MAA · Mexico pilot (2024)", url: "https://maa.org/news/results-of-the-85th-william-lowell-putnam-mathematical-competition/" }
+          - { label: "MAA · 2025 edition", url: "https://maa.org/news/results-of-the-86th-william-lowell-putnam-mathematical-competition/" }
         highlights:
           - "Mathematical problem solving: solved undergraduate problems using rigorous proof techniques."
-      - name: "Olimpiada Mexicana Universitaria de Matemáticas"
+      - name: "Olimpiada Mexicana Universitaria de Matemáticas (OMUM)"
         role: "Competitor"
-        subtitle: "Proof-Based University Mathematics"
         date: "Jun 2025, May 2026"
         organization: "Centro de Investigación en Matemáticas"
+        links:
+          - { label: "II OMUM (2025)", url: "https://sites.google.com/cimat.mx/omum-2025" }
+          - { label: "III OMUM (2026)", url: "https://sites.google.com/cimat.mx/omum-2026" }
         highlights:
           - "Proof-writing: solved national university mathematics problems."
       - name: "Stevens High Frequency Trading Competition"

@@ -1747,3 +1747,25 @@ test("CSDA spectral PLS manuscript appears in Papers and CV", async ({ page }) =
   await expect(entry.locator(".cv-date")).toHaveText("Dec 2026");
   await expect(entry).toContainText("Under Review");
 });
+
+
+test("CV mathematics competitions display official titles instead of generic subtitles", async ({ page }) => {
+  await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
+  const records = [
+    ["XXIX Olimpiada Iberoamericana de Matemática Universitaria (OIMU)", "Dec 2026"],
+    ["William Lowell Putnam Mathematical Competition", "Dec 2024, Dec 2025"],
+    ["Olimpiada Mexicana Universitaria de Matemáticas (OMUM)", "Jun 2025, May 2026"],
+  ];
+  const check = async (container) => {
+    for (const [title, date] of records) {
+      const record = container.locator("[data-cv-record]").filter({ has: page.locator(".cv-entry-name", { hasText: title }) });
+      await expect(record).toHaveCount(1);
+      await expect(record.locator(".cv-entry-name")).toHaveText(title);
+      await expect(record.locator(".cv-date")).toHaveText(date);
+    }
+  };
+  await check(page.locator('#cv-document [data-cv-section="selected-extracurricular-activities"]'));
+  await page.locator("#cv-panel-toggle").click();
+  await page.locator("#cv-preview").click();
+  await check(page.locator('#cv-paged-preview [data-cv-section="selected-extracurricular-activities"]'));
+});

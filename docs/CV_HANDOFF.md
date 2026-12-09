@@ -1932,3 +1932,7 @@ Added "Spectral algorithms for smoothness-indexed penalized least-squares select
 ## Mathematics Learning Center role title
 
 Owner requested Lead Research Data Scientist instead of Research Data Scientist. Changed both canonical name and displayed role only; source-derived profile and CV views inherit the title. Updated rendered profile and browser assertions. Preserve dates and responsibilities.
+
+## Official mathematics competition names
+
+Removed generic subtitles from Putnam and OMUM so the shared renderer displays William Lowell Putnam Mathematical Competition and Olimpiada Mexicana Universitaria de Matemáticas (OMUM). Verified MAA official name and CIMAT II/III OMUM announcements. Added official edition links for both years. OIMU and all participation dates, descriptions, organizations and honours are unchanged. Rendered-profile checks enforce visible titles; browser regression covers reading and preview.
