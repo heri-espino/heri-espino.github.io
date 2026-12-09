@@ -111,6 +111,8 @@ assert(firstHonours.every((record) => record.includes('class="cv-location">Puebl
 assert.equal((awards.match(/data-cv-scholarship-key="/g) || []).length, 2, "Scholarships must be linked to degree editor");
 assert.equal((awards.match(/class="cv-date">Aug 2021 — Dec 2026<\/span>/g) || []).length, 2, "Both default scholarship dates must match");
 assert(cvSection("selected-extracurricular-activities").includes("solved undergraduate problems using rigorous proof techniques"), "Putnam activity must describe problem solving");
+const oimu = [...cvSection("selected-extracurricular-activities").matchAll(/<article\b[\s\S]*?<\/article>/g)].map(match => match[0]).find(record => record.includes("XXIX Olimpiada Iberoamericana de Matemática Universitaria (OIMU)"));
+assert(oimu && oimu.includes("Dec 2026") && oimu.includes("Competitor") && oimu.includes("https://oimu.eventos.cimat.mx/"), "OIMU December 2026 participation must appear in extracurricular activities");
 assert(cvRecord.includes("enable retrieval-augmented generation over organized research papers"), "Docling Math RAG objective missing");
 assert(cvRecord.includes('id="cv-short-skills"'), "Short Skills control missing");
 assert(!cvSection("education").includes("Scholarship: 40%"), "Scholarships must not be repeated under Education");

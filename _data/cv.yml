@@ -638,6 +638,13 @@ cv:
           - "Topology: studied geometric structure in complex datasets."
 
     Selected Extracurricular Activities:
+      - name: "XXIX Olimpiada Iberoamericana de Matemática Universitaria (OIMU)"
+        role: "Competitor"
+        date: "Dec 2026"
+        organization: "Sociedad Matemática Mexicana · Real Sociedad Matemática Española"
+        url: "https://oimu.eventos.cimat.mx/"
+        highlights:
+          - "Mathematical reasoning: tackled proof-based problems in an international university contest."
       - name: "William Lowell Putnam Math Competition"
         role: "Competitor"
         subtitle: "Proof-Based Undergraduate Mathematics"

@@ -1712,3 +1712,21 @@ test("CV scholarship end dates follow degree editor and Short Skills is reversib
   await expect(awardDate(source, "data-science")).toHaveText("Aug 2021 — Dec 2026");
   expect(await rows("#cv-document .cv-skills > div")).toEqual(full);
 });
+
+
+test("CV OIMU 2026 participation is visible in reading and print", async ({ page }) => {
+  await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
+  const record = (container) => container.locator("[data-cv-record]").filter({ hasText: "XXIX Olimpiada Iberoamericana de Matemática Universitaria (OIMU)" });
+  const entry = record(page.locator('#cv-sections [data-cv-section="selected-extracurricular-activities"]'));
+  await expect(entry).toHaveCount(1);
+  await expect(entry.locator(".cv-date")).toHaveText("Dec 2026");
+  await expect(entry.locator(".cv-entry-role")).toHaveText("Competitor");
+  await page.locator("#cv-panel-toggle").click();
+  await page.locator("#cv-preview").click();
+  await expect(record(page.locator("#cv-paged-preview"))).toHaveCount(1);
+  await page.emulateMedia({ media: "print" });
+  await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+  await expect(record(page.locator("#cv-paged-preview"))).toHaveCount(1);
+  await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+  await page.emulateMedia({ media: "screen" });
+});
