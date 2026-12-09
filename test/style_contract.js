@@ -1240,7 +1240,7 @@ if (exists("_pages/cv.md")) {
   const social = read("_data/socials.yml");
   const contacts = source.split("  social_networks:")[1]?.split("\n\n  sections:")[0] || "";
   const requiredProfiles = [
-    ["LinkedIn", "https://www.linkedin.com/in/" + social.match(/linkedin_username: (.+)/)?.[1]?.trim()],
+    ["LinkedIn", "https://www.linkedin.com/in/" + social.match(/linkedin_username: (.+)/)?.[1]?.trim() + "/"],
     ["GitHub", "https://github.com/" + social.match(/github_username: (.+)/)?.[1]?.trim()],
     ["ORCID", "https://orcid.org/" + social.match(/orcid_id: "([^"]+)"/)?.[1]],
   ];
