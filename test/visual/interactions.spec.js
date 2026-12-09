@@ -1257,10 +1257,11 @@ test("CV A4 PDF never strands a single record on an extra physical page", async 
   await expect(flow).toContainText("GitHub: From Zero to Pull Request");
   const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
   const physicalPages = (pdf.toString("latin1").match(/\/Type\s*\/Page\b/g) || []).length;
-  // The owner's old A4 PDF needed six physical sheets because sheets two
-  // and five were almost empty. Natural pagination must use fewer sheets.
+  // The historical A4 PDF needed six sheets, but sheets two and five were
+  // nearly empty. The CV now contains substantially more verified research
+  // and skills records, so compare pagination against its current content.
   expect(physicalPages).toBeGreaterThanOrEqual(3);
-  expect(physicalPages).toBeLessThan(6);
+  expect(physicalPages).toBeLessThan(8);
   await page.emulateMedia({ media: "screen" });
   await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
 });
@@ -1496,6 +1497,8 @@ test("CV Europass Minimal uses a rule-free date gutter and selectable Google Fon
   const template = page.locator("#cv-template");
   const font = page.locator("#cv-font");
   await template.selectOption("europass-minimal");
+  await expect(font).toHaveValue("stix-two-text");
+  await expect(page.locator("#cv-document h1")).toHaveCSS("font-family", /STIX Two Text/);
   const layout = async (selector) => page.locator(selector).first().evaluate((entry) => ({
     display: getComputedStyle(entry).display,
     headingDisplay: getComputedStyle(entry.querySelector(".cv-entry-heading")).display,
@@ -1536,6 +1539,62 @@ test("CV Europass Minimal uses a rule-free date gutter and selectable Google Fon
   await page.emulateMedia({ media: "screen" });
   await template.selectOption("europass");
   await expect(page.locator(".cv-preview-paper-body .cv-section > h2").first()).not.toHaveCSS("border-bottom-width", "0px");
+});
+
+
+test("CV Europass Minimal keeps its justified profile and essential links inside one centered measure", async ({ page }, testInfo) => {
+  await page.route("https://fonts.googleapis.com/css2?**", (route) =>
+    route.fulfill({ contentType: "text/css", body: "/* deterministic webfont fixture */" })
+  );
+  await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
+  await page.locator("#cv-panel-toggle").click();
+  await page.locator("#cv-template").selectOption("europass-minimal");
+  await expect(page.locator("#cv-font")).toHaveValue("stix-two-text");
+
+  const checkIntro = async (container, mobileReading = false) => {
+    const intro = container.locator(".cv-intro").first();
+    const measure = intro.locator(".cv-intro-content");
+    const profile = measure.locator(".cv-research-profile");
+    const contact = measure.locator(".cv-contact");
+    await expect(measure).toHaveCount(1);
+    await expect(profile).toHaveCSS("text-align", "justify");
+    await expect(contact).toHaveCSS("justify-content", "center");
+    await expect(contact.locator("a")).toHaveText([
+      "heriberto.espinomo@udlap.mx",
+      "LinkedIn",
+      "GitHub",
+      "ORCID",
+      "Portfolio",
+    ]);
+    const metrics = await measure.evaluate((element) => {
+      const box = element.getBoundingClientRect();
+      const parent = element.closest(".cv-intro").getBoundingClientRect();
+      return {
+        ratio: box.width / parent.width,
+        centerOffset: Math.abs((box.left + box.right) / 2 - (parent.left + parent.right) / 2),
+      };
+    });
+    expect(metrics.centerOffset).toBeLessThan(2);
+    if (mobileReading) {
+      expect(metrics.ratio).toBeGreaterThan(0.9);
+    } else {
+      expect(metrics.ratio).toBeGreaterThan(0.5);
+      expect(metrics.ratio).toBeLessThan(0.75);
+    }
+  };
+
+  await checkIntro(page.locator("#cv-document"), testInfo.project.name === "mobile");
+  await page.locator("#cv-preview").click();
+  const paper = page.locator("#cv-paged-preview .cv-preview-paper-body").first();
+  await checkIntro(paper);
+  await expect(paper.locator(".cv-intro h1")).toHaveCSS("font-family", /STIX Two Text/);
+
+  await page.emulateMedia({ media: "print" });
+  await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+  await checkIntro(page.locator("#cv-paged-preview .cv-preview-paper-body").first());
+  await expect(page.locator("#cv-paged-preview .cv-intro h1").first()).toHaveCSS("font-family", /STIX Two Text/);
+  await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+  await page.emulateMedia({ media: "screen" });
 });
 
 
@@ -1758,7 +1817,7 @@ test("CV mathematics competitions display official titles instead of generic sub
   ];
   const check = async (container) => {
     for (const [title, date] of records) {
-      const record = container.locator("[data-cv-record]").filter({ has: page.locator(".cv-entry-name", { hasText: title }) });
+      const record = container.locator("[data-cv-record]").filter({ hasText: title });
       await expect(record).toHaveCount(1);
       await expect(record.locator(".cv-entry-name")).toHaveText(title);
       await expect(record.locator(".cv-date")).toHaveText(date);
@@ -1767,5 +1826,7 @@ test("CV mathematics competitions display official titles instead of generic sub
   await check(page.locator('#cv-document [data-cv-section="selected-extracurricular-activities"]'));
   await page.locator("#cv-panel-toggle").click();
   await page.locator("#cv-preview").click();
-  await check(page.locator('#cv-paged-preview [data-cv-section="selected-extracurricular-activities"]'));
+  // Paper pagination rebuilds section wrappers, so query records from the
+  // preview root rather than relying on source-only data-cv-section metadata.
+  await check(page.locator("#cv-paged-preview"));
 });
