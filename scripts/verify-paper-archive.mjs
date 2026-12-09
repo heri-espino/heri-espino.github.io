@@ -24,7 +24,7 @@ const pdfs = {
   "componentwise-knn-isomap-lecture": "EspinoMontelongo-2026-Componentwise_Isomap.pdf",
   "maxcut-sdp-eva-clustering-tutorial": "EspinoMontelongo-2026-MaxCut_SDP_EVA.pdf",
 };
-const expectedSubmitted = 3;
+const expectedSubmitted = 4;
 const expectedPublished = 3;
 const expectedDrafts = 4;
 const expectedInternalResearch = 4;
@@ -143,6 +143,25 @@ if (!published.includes("Author-hosted preview")) {
   errors.push("Interactive technical writing must not be mistaken for a published SIAM News article");
 }
 
+// The owner-supplied CSDA PDF must be published byte-for-byte unchanged.
+const csdaRoute = "/papers/spectral-algorithms-pls-selection.html";
+const csdaPdf = "papers/espino_2026_spectral-algorithms-pls-selection.pdf";
+const csdaImage = "assets/img/portfolio/csda-spectral-pls-noisy-sine.png";
+const csdaDetail = path.join(site, csdaRoute.slice(1));
+if (!submitted.includes(csdaRoute) || !submitted.includes("Computational Statistics") || !submitted.includes("Under Review") || !submitted.includes("/" + csdaImage) || drafts.includes(csdaRoute) || published.includes(csdaRoute)) {
+  errors.push("CSDA paper must appear only among submitted manuscripts with its figure preview.");
+}
+if (!fs.existsSync(csdaDetail) || !read(csdaDetail).includes(csdaPdf) || !read(csdaDetail).includes("Daniela Cortés-Toto")) {
+  errors.push("CSDA detail page must preserve PDF and author credit.");
+}
+for (const loc of [path.resolve(csdaPdf), path.join(site, csdaPdf)]) {
+  if (!fs.existsSync(loc) || createHash("sha256").update(fs.readFileSync(loc)).digest("hex") !== "abe207ca4cd70b858868f88590e3f20536ac2062eeca8661b6359eb846bf8c58") {
+    errors.push("CSDA original PDF missing or checksum changed: " + loc);
+  }
+}
+for (const loc of [path.resolve(csdaImage), path.join(site, csdaImage)]) {
+  if (!fs.existsSync(loc)) errors.push("CSDA figure preview missing: " + loc);
+}
 if (actualSubmitted !== expectedSubmitted) {
   errors.push(`Expected ${expectedSubmitted} submitted cards, rendered ${actualSubmitted}`);
 }

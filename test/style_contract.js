@@ -316,7 +316,7 @@ if (exists("_pages/cv.md")) {
         !independent.includes("https://heri-espino.github.io/papers/") ||
         !independent.includes("https://github.com/heri-espino") ||
         !independent.includes("Areas: Stochastic/computational geometry, ML interpretability, quant finance.") ||
-        !independent.includes("Publication: Elsevier Computational Geometry; three other journal submissions.") ||
+        !independent.includes("Publication: Elsevier Computational Geometry; four other journal submissions.") ||
         !independent.includes("Ongoing: TrendEstimation (penalized least squares) and Max-Cut/Max-k-Cut SDP.") ||
         !independent.includes("Software: Built AbaQuant; co-maintained ProximityGraphs and SDP workflows.") ||
         !independent.includes("Tooling: Docling Math (PDF processing) and AwesomeFigures (visualization).") ||
@@ -328,7 +328,7 @@ if (exists("_pages/cv.md")) {
         independent.includes("\n        organization:") ||
         independent.includes("\n        institution:") ||
         independent.includes("\n        context:")) {
-      failures.push("Independent research must lead Professional Experience, credit five software libraries, one journal publication and three pending submissions.");
+      failures.push("Independent research must lead Professional Experience, credit five software libraries, one journal publication and four pending submissions.");
     }
     const bulletStrings = [...independent.matchAll(/^          - "([^"]+)"$/gm)].map((match) => match[1]);
     const expectedLabels = ["Areas:", "Publication:", "Ongoing:", "Software:", "Tooling:",
@@ -938,13 +938,13 @@ if (exists("_pages/cv.md")) {
     }
   }
   const archiveCheck = read("scripts/verify-paper-archive.mjs");
-  if (!archiveCheck.includes("const expectedSubmitted = 3;") ||
+  if (!archiveCheck.includes("const expectedSubmitted = 4;") ||
       !archiveCheck.includes("const expectedPublished = 3;") ||
       !archiveCheck.includes("const expectedDrafts = 4;") ||
       !archiveCheck.includes("const expectedInternalResearch = 4;") ||
       !archiveCheck.includes("hiddenRoutes") ||
       !archiveCheck.includes("Hidden paper detail URL was deleted rather than merely unlisted")) {
-    failures.push("Rendered Papers archive checks must preserve three pending submissions, three published/writing records, four research notes, four internal studies and six hidden detail pages.");
+    failures.push("Rendered Papers archive checks must preserve four pending submissions, three published/writing records, four research notes, four internal studies and six hidden detail pages.");
   }
   const manuscriptResearchGroup = cvSources.split("    Manuscripts:")[1]?.split("    Completed Research:")[0] || "";
   const completedResearchGroup = cvSources.split("    Completed Research:")[1]?.split("    Working Drafts & Notes:")[0] || "";
@@ -953,8 +953,8 @@ if (exists("_pages/cv.md")) {
   const researchCount = [...manuscriptResearchGroup.matchAll(/^      - name: /gm)].length;
   const completedCount = [...completedResearchGroup.matchAll(/^      - name: /gm)].length;
   const draftCount = [...researchDraftGroup.matchAll(/^      - name: /gm)].length;
-  if (researchCount !== 4 || completedCount !== 6 || draftCount !== 7) {
-    failures.push("CV Manuscripts must contain one published Elsevier journal article and three pending manuscripts, alongside six completed outputs and seven working drafts.");
+  if (researchCount !== 5 || completedCount !== 6 || draftCount !== 7) {
+    failures.push("CV Manuscripts must contain one published Elsevier journal article and four pending manuscripts, alongside six completed outputs and seven working drafts.");
   }
   const completedTitles = [
     "Stepping-Stone Volume Validation",

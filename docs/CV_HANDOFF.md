@@ -1924,3 +1924,7 @@ Combine the two selection bullets into one: University selection: among UDLAP's 
 ## OIMU 2026
 
 Added owner-reported participation in the XXIX Olimpiada Iberoamericana de Matemática Universitaria, Dec 2026, as Competitor under Selected Extracurricular Activities. The UANL announcement confirms the December 7 event and coordinating societies; the CV links to the competition website, not a personal result. No medal, ranking or venue is asserted. Rendered-profile validation and browser coverage preserve the entry in reading and print. Deploy after merge.
+
+## December 2026 CSDA manuscript
+
+Added "Spectral algorithms for smoothness-indexed penalized least-squares selection" as owner-reported Under Review at Computational Statistics & Data Analysis (Elsevier), Dec 2026. Canonical detail /papers/spectral-algorithms-pls-selection.html, original PDF /papers/espino_2026_spectral-algorithms-pls-selection.pdf, SHA-256 abe207ca4cd70b858868f88590e3f20536ac2062eeca8661b6359eb846bf8c58. Authors and methods are derived from the supplied PDF; its funding, CRediT and competing-interest declarations remain pending in this version. Figure preview uses the matching noisy-sine figure from trendestimation at b1c53b48505dc412ae0f78c8fb1af5c3afa906e6. Archive has four pending manuscripts and CV Manuscripts has five including published Stepping-Stone. Preserve earlier hidden drafts and all other records. Deployment checks enforce the new archive count, PDF checksum and CV presence.
