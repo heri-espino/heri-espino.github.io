@@ -1542,7 +1542,7 @@ test("CV Europass Minimal uses a rule-free date gutter and selectable Google Fon
 });
 
 
-test("CV Europass Minimal keeps its justified profile and essential links inside one centered measure", async ({ page }, testInfo) => {
+test("CV Europass Minimal aligns its justified profile and essential links with the main column beside the date gutter", async ({ page }, testInfo) => {
   await page.route("https://fonts.googleapis.com/css2?**", (route) =>
     route.fulfill({ contentType: "text/css", body: "/* deterministic webfont fixture */" })
   );
@@ -1568,19 +1568,19 @@ test("CV Europass Minimal keeps its justified profile and essential links inside
     ]);
     const metrics = await measure.evaluate((element) => {
       const box = element.getBoundingClientRect();
-      const parent = element.closest(".cv-intro").getBoundingClientRect();
+      const parent = element.closest("#cv-document, .cv-preview-paper-body");
+      const mainColumn = parent.querySelector(".cv-entry .cv-entry-heading > div").getBoundingClientRect();
       return {
-        ratio: box.width / parent.width,
-        centerOffset: Math.abs((box.left + box.right) / 2 - (parent.left + parent.right) / 2),
+        ratio: box.width / parent.getBoundingClientRect().width,
+        leftOffset: Math.abs(box.left - mainColumn.left),
+        rightOffset: Math.abs(box.right - mainColumn.right),
       };
     });
-    expect(metrics.centerOffset).toBeLessThan(2);
-    if (mobileReading) {
-      expect(metrics.ratio).toBeGreaterThan(0.9);
-    } else {
-      expect(metrics.ratio).toBeGreaterThan(0.5);
-      expect(metrics.ratio).toBeLessThan(0.75);
-    }
+    expect(metrics.leftOffset).toBeLessThan(2);
+    expect(metrics.rightOffset).toBeLessThan(2);
+    expect(metrics.ratio).toBeGreaterThan(0.68);
+    expect(metrics.ratio).toBeLessThan(0.82);
+    if (mobileReading) expect(metrics.ratio).toBeLessThan(0.8);
   };
 
   await checkIntro(page.locator("#cv-document"), testInfo.project.name === "mobile");
