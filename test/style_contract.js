@@ -1627,8 +1627,8 @@ if (exists("_pages/cv.md")) {
 }
 
 
-// Academic Europass Minimal keeps STIX Two Text and a shared centered intro
-// measure in reading, paper preview and native print.
+// Academic Europass Minimal keeps STIX Two Text and aligns its intro to the
+// main entry column beside the date gutter.
 {
   const renderer = read("_includes/cv/render.liquid");
   const script = read("assets/js/cv-customize.js");
@@ -1640,11 +1640,13 @@ if (exists("_pages/cv.md")) {
       !script.includes('? "stix-two-text" : controls.font.value;') ||
       !script.includes('controls.font.value = "stix-two-text";') ||
       !css.includes('--cv-font-stack: "STIX Two Text", Georgia, "Times New Roman", serif;') ||
-      !css.includes("width: 62%;") ||
+      !css.includes("width: calc(100% - var(--cv-date-column) - var(--cv-column-gap));") ||
+      !css.includes("margin-left: calc(var(--cv-date-column) + var(--cv-column-gap));") ||
+      !css.includes("margin-right: 0;") ||
       !css.includes("text-align: justify;") ||
       !css.includes("text-align-last: left;") ||
       !css.includes("justify-content: center;")) {
-    failures.push("Academic Europass Minimal must use STIX Two Text and a centered, justified contact/profile measure.");
+    failures.push("Academic Europass Minimal must use STIX Two Text and align its justified contact/profile measure with the main entry column.");
   }
 }
 

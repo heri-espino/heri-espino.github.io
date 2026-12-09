@@ -3448,13 +3448,14 @@
 .cv-page .cv-skills-view-control { margin-block: 0.75rem; }
 
 
-/* Academic Europass Minimal: keep the contacts and research statement in one
-   centered text measure. The highlighted desktop region is about 62% of the
-   page width; paper preview and native print use the same geometry. */
+/* Academic Europass Minimal: align contacts and the research statement with
+   the main entry column, immediately to the right of the date gutter. Reuse
+   the exact date-column and gap variables used by every CV entry. */
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-intro-content {
-  width: 62%;
-  max-width: 78ch;
-  margin-inline: auto;
+  width: calc(100% - var(--cv-date-column) - var(--cv-column-gap));
+  max-width: none;
+  margin-left: calc(var(--cv-date-column) + var(--cv-column-gap));
+  margin-right: 0;
   box-sizing: border-box;
 }
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-contact {
@@ -3474,8 +3475,5 @@
   text-justify: inter-word;
   text-align-last: left;
 }
-@media screen and (max-width: 590px) {
-  .cv-page[data-cv-template="europass-minimal"][data-cv-preview="reading"] #cv-document .cv-intro-content {
-    width: 100%;
-  }
-}
+/* Narrow screens keep the same date-gutter relationship; the responsive
+   date-column and gap variables determine the remaining content measure. */
