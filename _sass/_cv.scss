@@ -3214,7 +3214,7 @@
    CV. Keep paper size, vertical margins, native pagination and all content
    controls unchanged; the central text measure is narrower in both media. */
 .cv-page[data-cv-template="europass-minimal"][data-cv-font="site"] {
-  --cv-font-stack: "STIX Two Text", Georgia, "Times New Roman", serif;
+  --cv-font-stack: "EB Garamond", Garamond, Georgia, serif;
 }
 .cv-page[data-cv-font="dm-serif-display"] { --cv-font-stack: "DM Serif Display", Georgia, "Times New Roman", serif; }
 .cv-page[data-cv-font="eb-garamond"] { --cv-font-stack: "EB Garamond", Georgia, "Times New Roman", serif; }
@@ -3446,36 +3446,3 @@
 /* Hide filtered-out skill rows even where a template sets display:grid. */
 .cv-page .cv-skills > div[hidden] { display: none !important; }
 .cv-page .cv-skills-view-control { margin-block: 0.75rem; }
-
-
-/* Academic Europass Minimal: keep the contacts and research statement in one
-   centered text measure. The highlighted desktop region is about 62% of the
-   page width; paper preview and native print use the same geometry. */
-.cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-intro-content {
-  width: 62%;
-  max-width: 78ch;
-  margin-inline: auto;
-  box-sizing: border-box;
-}
-.cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-contact {
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  justify-content: center;
-  align-items: center;
-  flex-direction: row;
-  text-align: center;
-}
-.cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-research-profile {
-  width: 100%;
-  max-width: none;
-  margin: 0.65rem 0 0;
-  text-align: justify;
-  text-justify: inter-word;
-  text-align-last: left;
-}
-@media screen and (max-width: 590px) {
-  .cv-page[data-cv-template="europass-minimal"][data-cv-preview="reading"] #cv-document .cv-intro-content {
-    width: 100%;
-  }
-}

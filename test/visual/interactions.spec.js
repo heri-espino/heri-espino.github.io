@@ -1257,12 +1257,10 @@ test("CV A4 PDF never strands a single record on an extra physical page", async 
   await expect(flow).toContainText("GitHub: From Zero to Pull Request");
   const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
   const physicalPages = (pdf.toString("latin1").match(/\/Type\s*\/Page\b/g) || []).length;
-  // The owner's old A4 PDF needed six physical sheets because sheets two
-  // and five were almost empty. Natural pagination must use fewer sheets.
+  // The historical A4 PDF needed six sheets, but sheets two and five were
+  // nearly empty. The CV now contains substantially more verified research
+  // and skills records, so compare pagination against its current content.
   expect(physicalPages).toBeGreaterThanOrEqual(3);
-  // The expanded CV now includes four submitted manuscripts, completed
-  // research, working drafts and the full skills inventory. Seven A4 pages
-  // are a legitimate content-driven result; an eighth indicates fragmentation.
   expect(physicalPages).toBeLessThan(8);
   await page.emulateMedia({ media: "screen" });
   await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));

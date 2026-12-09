@@ -325,7 +325,7 @@
   let pendingFont = Promise.resolve();
   const loadSelectedGoogleFont = () => {
     const selected = controls.font.value === "site" && controls.template.value === "europass-minimal"
-      ? "stix-two-text" : controls.font.value;
+      ? "eb-garamond" : controls.font.value;
     if (!Object.hasOwn(googleFonts, selected)) {
       pendingFont = Promise.resolve();
       return;
@@ -837,13 +837,8 @@
   Object.entries(controls).filter(([key]) => key !== "template").forEach(([, control]) => control.addEventListener("change", render));
   controls.template.addEventListener("change", () => {
     // Europass uses grouped sections by default, while users remain free to
-    // choose the chronological timeline afterwards. STIX Two Text is the
-    // explicit default when Academic Europass Minimal is selected; a font
-    // the user has already chosen is preserved.
+    // choose the chronological timeline afterwards.
     if (controls.template.value === "europass" || controls.template.value === "europass-minimal") controls.order.value = "sections";
-    if (controls.template.value === "europass-minimal" && controls.font.value === "site") {
-      controls.font.value = "stix-two-text";
-    }
     render();
   });
   profileInput.addEventListener("input", () => {

@@ -207,18 +207,16 @@
     <p class="cv-europass-personal-heading">Personal information</p>
     <h1 class="post-title">{{ cv.name }}</h1>
     <p class="post-description">{{ page.description }}</p>
-    <div class="cv-intro-content">
-      <nav class="cv-contact" aria-label="CV contact links">
-        <a href="mailto:{{ cv.email }}">{{ cv.email }}</a>
-        {% for social in cv.social_networks %}
-          <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer">{{ social.network }}</a>
-        {% endfor %}
-        <a href="{{ cv.website }}" target="_blank" rel="noopener noreferrer">Portfolio</a>
-      </nav>
-      {% if cv.profile %}
-        <p class="cv-research-profile">{{ cv.profile | escape }}</p>
-      {% endif %}
-    </div>
+    <nav class="cv-contact" aria-label="CV contact links">
+      <a href="mailto:{{ cv.email }}">{{ cv.email }}</a>
+      {% for social in cv.social_networks %}
+        <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer">{{ social.network }}</a>
+      {% endfor %}
+      <a href="{{ cv.website }}" target="_blank" rel="noopener noreferrer">Portfolio</a>
+    </nav>
+    {% if cv.profile %}
+      <p class="cv-research-profile">{{ cv.profile | escape }}</p>
+    {% endif %}
   </header>
   <section id="cv-timeline" class="cv-timeline" aria-label="Chronological CV" hidden>
     <h2>Chronological record</h2>

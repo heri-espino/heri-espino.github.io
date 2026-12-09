@@ -12,6 +12,9 @@ cv:
     - { network: LinkedIn, username: heri-espino, url: "https://www.linkedin.com/in/heri-espino/" }
     - { network: GitHub, username: heri-espino, url: "https://github.com/heri-espino" }
     - { network: ORCID, username: "0009-0009-1230-2931", url: "https://orcid.org/0009-0009-1230-2931" }
+    - { network: Google Scholar, url: "https://scholar.google.com/citations?user=ma-4jpEAAAAJ" }
+    - { network: ResearchGate, url: "https://www.researchgate.net/profile/Heriberto-Espino-Montelongo" }
+    - { network: SSRN, url: "https://ssrn.com/author=13723349" }
 
   sections:
     Education:
