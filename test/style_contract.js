@@ -1233,19 +1233,28 @@ if (exists("_pages/cv.md")) {
   }
 }
 
-// Added profile links and concrete specialist evidence must remain verifiable.
+// The CV header keeps only direct professional contact links. Academic
+// discovery profiles remain available in the site's shared identity metadata.
 {
   const source = read("_data/cv.yml");
   const social = read("_data/socials.yml");
+  const contacts = source.split("  social_networks:")[1]?.split("\n\n  sections:")[0] || "";
   const requiredProfiles = [
+    ["LinkedIn", "https://www.linkedin.com/in/" + social.match(/linkedin_username: (.+)/)?.[1]?.trim()],
+    ["GitHub", "https://github.com/" + social.match(/github_username: (.+)/)?.[1]?.trim()],
     ["ORCID", "https://orcid.org/" + social.match(/orcid_id: "([^"]+)"/)?.[1]],
-    ["Google Scholar", social.match(/google_scholar_profile_url: "([^"]+)"/)?.[1]],
-    ["ResearchGate", social.match(/researchgate_profile_url: "([^"]+)"/)?.[1]],
-    ["SSRN", social.match(/ssrn_author_url: "([^"]+)"/)?.[1]],
   ];
   for (const [name, url] of requiredProfiles) {
-    if (!url || !source.includes('network: ' + name) || !source.includes('url: "' + url + '"')) {
-      failures.push("CV academic contact missing or out of sync: " + name);
+    if (!url || !contacts.includes("network: " + name) || !contacts.includes('url: "' + url + '"')) {
+      failures.push("CV header contact missing or out of sync: " + name);
+    }
+  }
+  for (const name of ["Google Scholar", "ResearchGate", "SSRN"]) {
+    if (contacts.includes("network: " + name)) failures.push("CV header should omit academic discovery link: " + name);
+  }
+  for (const key of ["google_scholar_profile_url", "researchgate_profile_url", "ssrn_author_url"]) {
+    if (!social.match(new RegExp("^" + key + ": \\S+", "m"))) {
+      failures.push("Public academic identity metadata must retain " + key);
     }
   }
   for (const evidence of [
@@ -1614,6 +1623,28 @@ if (exists("_pages/cv.md")) {
       !renderer.includes("data-cv-scholarship-key") ||
       !js.includes("syncSkillView()") || !js.includes("scholarshipRecords")) {
     failures.push("Preserve full Skills inventory, reversible short view and linked scholarship dates.");
+  }
+}
+
+
+// Academic Europass Minimal keeps STIX Two Text and a shared centered intro
+// measure in reading, paper preview and native print.
+{
+  const renderer = read("_includes/cv/render.liquid");
+  const script = read("assets/js/cv-customize.js");
+  const css = read("_sass/_cv.scss");
+  const intro = renderer.split('<header class="post-header cv-intro">')[1]?.split("</header>")[0] || "";
+  if (!intro.includes('<div class="cv-intro-content">') ||
+      !intro.includes('<nav class="cv-contact"') ||
+      !intro.includes('class="cv-research-profile"') ||
+      !script.includes('? "stix-two-text" : controls.font.value;') ||
+      !script.includes('controls.font.value = "stix-two-text";') ||
+      !css.includes('--cv-font-stack: "STIX Two Text", Georgia, "Times New Roman", serif;') ||
+      !css.includes("width: 62%;") ||
+      !css.includes("text-align: justify;") ||
+      !css.includes("text-align-last: left;") ||
+      !css.includes("justify-content: center;")) {
+    failures.push("Academic Europass Minimal must use STIX Two Text and a centered, justified contact/profile measure.");
   }
 }
 
