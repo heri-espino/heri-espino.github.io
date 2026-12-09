@@ -93,6 +93,7 @@ test("CV uses the same eight concise research bullets in reading, paper and prin
   const professional = page.locator('#cv-document [data-cv-section="professional-experience"]');
   const experiences = professional.locator("[data-cv-record]");
   await expect(experiences).toHaveCount(5);
+  await expect(experiences.filter({ hasText: "Mathematics Learning Center" }).locator(".cv-entry-role")).toHaveText("Lead Research Data Scientist");
   const independent = experiences.first();
   await expect(independent).toContainText("Independent Researcher");
   await expect(independent).toContainText("Scientific Software Developer");

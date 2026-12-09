@@ -1928,3 +1928,7 @@ Added owner-reported participation in the XXIX Olimpiada Iberoamericana de Matem
 ## December 2026 CSDA manuscript
 
 Added "Spectral algorithms for smoothness-indexed penalized least-squares selection" as owner-reported Under Review at Computational Statistics & Data Analysis (Elsevier), Dec 2026. Canonical detail /papers/spectral-algorithms-pls-selection.html, original PDF /papers/espino_2026_spectral-algorithms-pls-selection.pdf, SHA-256 abe207ca4cd70b858868f88590e3f20536ac2062eeca8661b6359eb846bf8c58. Authors and methods are derived from the supplied PDF; its funding, CRediT and competing-interest declarations remain pending in this version. Figure preview uses the matching noisy-sine figure from trendestimation at b1c53b48505dc412ae0f78c8fb1af5c3afa906e6. Archive has four pending manuscripts and CV Manuscripts has five including published Stepping-Stone. Preserve earlier hidden drafts and all other records. Deployment checks enforce the new archive count, PDF checksum and CV presence.
+
+## Mathematics Learning Center role title
+
+Owner requested Lead Research Data Scientist instead of Research Data Scientist. Changed both canonical name and displayed role only; source-derived profile and CV views inherit the title. Updated rendered profile and browser assertions. Preserve dates and responsibilities.

@@ -100,6 +100,7 @@ const cvSection = (name) => {
   assert(end > start, "CV section markup not closed: " + name);
   return cvRecord.slice(start, end);
 };
+assert(cvSection("professional-experience").includes("Lead Research Data Scientist"), "Updated Mathematics Learning Center role missing");
 const manuscripts = cvSection("manuscripts");
 assert(manuscripts.includes("Spectral algorithms for smoothness-indexed penalized least-squares selection") && manuscripts.includes("Computational Statistics") && manuscripts.includes("Dec 2026") && manuscripts.includes("espino_2026_spectral-algorithms-pls-selection.pdf"), "CSDA manuscript missing from CV");
 const awards = cvSection("awards");

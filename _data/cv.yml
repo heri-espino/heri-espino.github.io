@@ -57,8 +57,8 @@ cv:
           - "Writing: La Catarina publication and interactive ProximityGraphs author draft."
           - "Reproducibility: Python, Git, tests, CI; selected PyPI and Zenodo DOI releases."
           - "Coordination: Convened meetings, reports, presentations, progress and feedback."
-      - name: Research Data Scientist — Mathematics Learning Center
-        role: "Research Data Scientist"
+      - name: Lead Research Data Scientist — Mathematics Learning Center
+        role: "Lead Research Data Scientist"
         subtitle: "Mathematics Learning Center"
         organization: Universidad de las Américas Puebla
         organization_url: https://www.udlap.mx/
