@@ -641,3 +641,5 @@ The owner has **explicitly corrected and superseded** the older handoff's assert
 - **Honours order and locations:** Putnam selection leads Honours and Awards, dated Dec 2024, Dec 2025, followed by Actuarial Science and Data Science scholarships. All three show Puebla, Mexico. Preserve linked editable scholarship end dates and the other four honours. Verify deployment after merging.
 
 - **Putnam honour wording:** Use one concise university-selection bullet covering both 2024 and 2025; the title already identifies the inaugural Mexican cohort. Preserve both dates, Puebla location, and scholarship order. Synchronize validation and deploy.
+
+- **OIMU participation:** Include the owner-reported December 2026 XXIX Olimpiada Iberoamericana de Matemática Universitaria under Selected Extracurricular Activities as Competitor, not an award or placement. The December 7 edition and coordinating societies are confirmed by https://www.fcfm.uanl.mx/noticias/la-facultad-es-sede-de-la-xxix-olimpiada-iberoamericana-de-matematica-universitaria/. Do not infer the owner's venue or result. Preserve all other entries, merge authorized changes and verify deployment.

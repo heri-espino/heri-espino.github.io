@@ -1920,3 +1920,7 @@ The owner requests the Putnam selection first with both December participation y
 ## Concise Putnam honour
 
 Combine the two selection bullets into one: University selection: among UDLAP's top 10 Putnam representatives in 2024 and 2025. The existing title identifies the inaugural Mexican cohort. Preserve dates, location, links and award order; update all text assertions and deploy after merge.
+
+## OIMU 2026
+
+Added owner-reported participation in the XXIX Olimpiada Iberoamericana de Matemática Universitaria, Dec 2026, as Competitor under Selected Extracurricular Activities. The UANL announcement confirms the December 7 event and coordinating societies; the CV links to the competition website, not a personal result. No medal, ranking or venue is asserted. Rendered-profile validation and browser coverage preserve the entry in reading and print. Deploy after merge.
