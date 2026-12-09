@@ -3212,7 +3212,7 @@
 
 /* Europass Minimal — independent academic layout inspired by a date-gutter
    CV. Keep paper size, vertical margins, native pagination and all content
-   controls unchanged; the central text measure is narrower in both media. */
+   controls unchanged; the introduction uses a symmetric inset in both media. */
 .cv-page[data-cv-template="europass-minimal"][data-cv-font="site"] {
   --cv-font-stack: "STIX Two Text", Georgia, "Times New Roman", serif;
 }
@@ -3448,14 +3448,14 @@
 .cv-page .cv-skills-view-control { margin-block: 0.75rem; }
 
 
-/* Academic Europass Minimal: align contacts and the research statement with
-   the main entry column, immediately to the right of the date gutter. Reuse
-   the exact date-column and gap variables used by every CV entry. */
+/* Academic Europass Minimal: start the introduction at the main entry column
+   after the date gutter, and mirror that inset on the right for equal margins. */
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-intro-content {
-  width: calc(100% - var(--cv-date-column) - var(--cv-column-gap));
+  --cv-intro-inset: calc(var(--cv-date-column) + var(--cv-column-gap));
+  width: calc(100% - var(--cv-intro-inset) - var(--cv-intro-inset));
   max-width: none;
-  margin-left: calc(var(--cv-date-column) + var(--cv-column-gap));
-  margin-right: 0;
+  margin-left: var(--cv-intro-inset);
+  margin-right: var(--cv-intro-inset);
   box-sizing: border-box;
 }
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-contact {

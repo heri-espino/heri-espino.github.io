@@ -1542,7 +1542,7 @@ test("CV Europass Minimal uses a rule-free date gutter and selectable Google Fon
 });
 
 
-test("CV Europass Minimal aligns its justified profile and essential links with the main column beside the date gutter", async ({ page }, testInfo) => {
+test("CV Europass Minimal aligns its intro beside the date gutter with equal left and right margins", async ({ page }, testInfo) => {
   await page.route("https://fonts.googleapis.com/css2?**", (route) =>
     route.fulfill({ contentType: "text/css", body: "/* deterministic webfont fixture */" })
   );
@@ -1568,19 +1568,24 @@ test("CV Europass Minimal aligns its justified profile and essential links with 
     ]);
     const metrics = await measure.evaluate((element) => {
       const box = element.getBoundingClientRect();
-      const parent = element.closest("#cv-document, .cv-preview-paper-body");
-      const mainColumn = parent.querySelector(".cv-entry .cv-entry-heading > div").getBoundingClientRect();
+      const parent = element.closest("#cv-document, .cv-preview-paper-body").getBoundingClientRect();
+      const mainColumn = element
+        .closest("#cv-document, .cv-preview-paper-body")
+        .querySelector(".cv-entry .cv-entry-heading > div")
+        .getBoundingClientRect();
+      const leftInset = box.left - parent.left;
+      const rightInset = parent.right - box.right;
       return {
-        ratio: box.width / parent.getBoundingClientRect().width,
+        ratio: box.width / parent.width,
         leftOffset: Math.abs(box.left - mainColumn.left),
-        rightOffset: Math.abs(box.right - mainColumn.right),
+        marginDifference: Math.abs(leftInset - rightInset),
       };
     });
     expect(metrics.leftOffset).toBeLessThan(2);
-    expect(metrics.rightOffset).toBeLessThan(2);
-    expect(metrics.ratio).toBeGreaterThan(0.68);
-    expect(metrics.ratio).toBeLessThan(0.82);
-    if (mobileReading) expect(metrics.ratio).toBeLessThan(0.8);
+    expect(metrics.marginDifference).toBeLessThan(2);
+    expect(metrics.ratio).toBeGreaterThan(0.42);
+    expect(metrics.ratio).toBeLessThan(0.56);
+    if (mobileReading) expect(metrics.ratio).toBeLessThan(0.56);
   };
 
   await checkIntro(page.locator("#cv-document"), testInfo.project.name === "mobile");
