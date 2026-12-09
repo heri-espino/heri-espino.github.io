@@ -113,6 +113,15 @@ assert(firstHonours[1].includes("Actuarial Science") && firstHonours[2].includes
 assert(firstHonours.every((record) => record.includes('class="cv-location">Puebla, Mexico</span>')), "All three leading honours must show Puebla, Mexico");
 assert.equal((awards.match(/data-cv-scholarship-key="/g) || []).length, 2, "Scholarships must be linked to degree editor");
 assert.equal((awards.match(/class="cv-date">Aug 2021 — Dec 2026<\/span>/g) || []).length, 2, "Both default scholarship dates must match");
+const competitionRecords = [...cvSection("selected-extracurricular-activities").matchAll(/<article\b[\s\S]*?<\/article>/g)].map(match => match[0]);
+for (const [title, date] of [
+  ["William Lowell Putnam Mathematical Competition", "Dec 2024, Dec 2025"],
+  ["Olimpiada Mexicana Universitaria de Matemáticas (OMUM)", "Jun 2025, May 2026"],
+]) {
+  const record = competitionRecords.find(item => item.includes(title));
+  assert(record && record.includes(date) && record.includes("Competitor"), "Missing official competition name or dates: " + title);
+  assert(record.includes('>' + title + '</span>'), "Official competition name must be visible, not only in metadata: " + title);
+}
 assert(cvSection("selected-extracurricular-activities").includes("solved undergraduate problems using rigorous proof techniques"), "Putnam activity must describe problem solving");
 const oimu = [...cvSection("selected-extracurricular-activities").matchAll(/<article\b[\s\S]*?<\/article>/g)].map(match => match[0]).find(record => record.includes("XXIX Olimpiada Iberoamericana de Matemática Universitaria (OIMU)"));
 assert(oimu && oimu.includes("Dec 2026") && oimu.includes("Competitor") && oimu.includes("https://oimu.eventos.cimat.mx/"), "OIMU December 2026 participation must appear in extracurricular activities");
