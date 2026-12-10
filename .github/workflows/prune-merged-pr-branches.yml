@@ -35,7 +35,7 @@ jobs:
               gh api --paginate "repos/${REPOSITORY}/pulls?state=closed&per_page=100" \
                 --jq '.[] | select(.merged_at != null) | .head.ref'
               # These closed, unmerged branches were reviewed and superseded.
-              printf '%s\\n' \
+              printf '%s\n' \
                 "feat/smoothness-integrated-trend-distances-draft" \
                 "feat/research-discoverability-and-agent-index" \
                 "feat/handwritten-trend-pdf-previews"
@@ -55,7 +55,7 @@ jobs:
                 ;;
             esac
 
-            if printf '%s\\n' "${open_branches[@]}" | grep -Fqx -- "${branch}"; then
+            if printf '%s\n' "${open_branches[@]}" | grep -Fqx -- "${branch}"; then
               echo "Preserving branch with an open pull request: ${branch}"
               skipped=$((skipped + 1))
               continue
