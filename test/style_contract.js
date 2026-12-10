@@ -525,8 +525,8 @@ if (exists("_pages/cv.md")) {
     failures.push("CV disclosures require animated open/close plus reduced-motion and print fallbacks.");
   }
   const degreeSource = read("_data/cv.yml");
-  if (!degreeSource.includes("date: Aug 2023 — Dec 2026") || !degreeSource.includes("date: Aug 2021 — Dec 2026")) {
-    failures.push("Both bachelor's degrees must indicate December 2026 completion.");
+  if ((degreeSource.match(/date: Aug 2021 — Dec 2026/g) || []).length !== 2) {
+    failures.push("Both bachelor's degrees must default to Aug 2021 — Dec 2026.");
   }
   // Closing settings must free the entire CV width, with no reserved rail.
   const nameAnchored = cvStyles.split("/* CV controls belong to the name/header, NOT the viewport.")[1] || "";
