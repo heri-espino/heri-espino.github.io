@@ -1542,7 +1542,7 @@ test("CV Europass Minimal uses a rule-free date gutter and selectable Google Fon
 });
 
 
-test("CV Europass Minimal aligns its intro beside the date gutter with equal left and right margins", async ({ page }, testInfo) => {
+test("CV Europass Minimal centers its intro with narrower, symmetric margins", async ({ page }) => {
   await page.route("https://fonts.googleapis.com/css2?**", (route) =>
     route.fulfill({ contentType: "text/css", body: "/* deterministic webfont fixture */" })
   );
@@ -1551,7 +1551,7 @@ test("CV Europass Minimal aligns its intro beside the date gutter with equal lef
   await page.locator("#cv-template").selectOption("europass-minimal");
   await expect(page.locator("#cv-font")).toHaveValue("stix-two-text");
 
-  const checkIntro = async (container, mobileReading = false) => {
+  const checkIntro = async (container) => {
     const intro = container.locator(".cv-intro").first();
     const measure = intro.locator(".cv-intro-content");
     const profile = measure.locator(".cv-research-profile");
@@ -1569,26 +1569,24 @@ test("CV Europass Minimal aligns its intro beside the date gutter with equal lef
     const metrics = await measure.evaluate((element) => {
       const box = element.getBoundingClientRect();
       const parent = element.closest("#cv-document, .cv-preview-paper-body").getBoundingClientRect();
-      const mainColumn = element
-        .closest("#cv-document, .cv-preview-paper-body")
-        .querySelector(".cv-entry .cv-entry-heading > div")
-        .getBoundingClientRect();
       const leftInset = box.left - parent.left;
       const rightInset = parent.right - box.right;
       return {
         ratio: box.width / parent.width,
-        leftOffset: Math.abs(box.left - mainColumn.left),
+        centerOffset: Math.abs((box.left + box.right - parent.left - parent.right) / 2),
         marginDifference: Math.abs(leftInset - rightInset),
+        leftInsetRatio: leftInset / parent.width,
       };
     });
-    expect(metrics.leftOffset).toBeLessThan(2);
+    expect(metrics.centerOffset).toBeLessThan(2);
     expect(metrics.marginDifference).toBeLessThan(2);
-    expect(metrics.ratio).toBeGreaterThan(0.42);
-    expect(metrics.ratio).toBeLessThan(0.56);
-    if (mobileReading) expect(metrics.ratio).toBeLessThan(0.56);
+    expect(metrics.leftInsetRatio).toBeGreaterThan(0.18);
+    expect(metrics.leftInsetRatio).toBeLessThan(0.27);
+    expect(metrics.ratio).toBeGreaterThan(0.46);
+    expect(metrics.ratio).toBeLessThan(0.62);
   };
 
-  await checkIntro(page.locator("#cv-document"), testInfo.project.name === "mobile");
+  await checkIntro(page.locator("#cv-document"));
   await page.locator("#cv-preview").click();
   const paper = page.locator("#cv-paged-preview .cv-preview-paper-body").first();
   await checkIntro(paper);

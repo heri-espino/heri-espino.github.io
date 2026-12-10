@@ -3448,10 +3448,10 @@
 .cv-page .cv-skills-view-control { margin-block: 0.75rem; }
 
 
-/* Academic Europass Minimal: start the introduction at the main entry column
-   after the date gutter, and mirror that inset on the right for equal margins. */
+/* Academic Europass Minimal: center the introduction in a slightly wider
+   measure than the entry column, with equal insets on both sides. */
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-intro-content {
-  --cv-intro-inset: calc(var(--cv-date-column) + var(--cv-column-gap));
+  --cv-intro-inset: calc(var(--cv-date-column) - 2.5% + var(--cv-column-gap));
   width: calc(100% - var(--cv-intro-inset) - var(--cv-intro-inset));
   max-width: none;
   margin-left: var(--cv-intro-inset);

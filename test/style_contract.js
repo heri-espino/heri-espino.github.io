@@ -1627,8 +1627,8 @@ if (exists("_pages/cv.md")) {
 }
 
 
-// Academic Europass Minimal keeps STIX Two Text and aligns its intro beside
-// the date gutter with equal left and right insets.
+// Academic Europass Minimal keeps STIX Two Text and centers its intro with
+// slightly reduced, equal left and right insets.
 {
   const renderer = read("_includes/cv/render.liquid");
   const script = read("assets/js/cv-customize.js");
@@ -1640,14 +1640,14 @@ if (exists("_pages/cv.md")) {
       !script.includes('? "stix-two-text" : controls.font.value;') ||
       !script.includes('controls.font.value = "stix-two-text";') ||
       !css.includes('--cv-font-stack: "STIX Two Text", Georgia, "Times New Roman", serif;') ||
-      !css.includes("--cv-intro-inset: calc(var(--cv-date-column) + var(--cv-column-gap));") ||
+      !css.includes("--cv-intro-inset: calc(var(--cv-date-column) - 2.5% + var(--cv-column-gap));") ||
       !css.includes("width: calc(100% - var(--cv-intro-inset) - var(--cv-intro-inset));") ||
       !css.includes("margin-left: var(--cv-intro-inset);") ||
       !css.includes("margin-right: var(--cv-intro-inset);") ||
       !css.includes("text-align: justify;") ||
       !css.includes("text-align-last: left;") ||
       !css.includes("justify-content: center;")) {
-    failures.push("Academic Europass Minimal must use STIX Two Text and align its justified contact/profile measure beside the date gutter with equal left and right insets.");
+    failures.push("Academic Europass Minimal must use STIX Two Text and a centered, justified intro with equal, slightly reduced side margins.");
   }
 }
 
