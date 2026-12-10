@@ -1670,7 +1670,65 @@ test("CV date margin control moves the Europass gutter and persists through prev
   expect(await page.evaluate(() => localStorage.getItem("cv-date-horizontal-offset-v1"))).toBeNull();
 });
 
-test("CV Europass Minimal uses full paper margins for its intro and flush-left dates", async ({ page }) => {
+test("CV Europass Minimal left page margin slider controls paper preview and native print", async ({ page }) => {
+  await page.route("https://fonts.googleapis.com/css2?**", (route) =>
+    route.fulfill({ contentType: "text/css", body: "/* deterministic webfont fixture */" })
+  );
+  await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
+  await page.locator("#cv-panel-toggle").click();
+
+  const template = page.locator("#cv-template");
+  const slider = page.locator("#cv-left-page-margin");
+  const output = page.locator("#cv-left-page-margin-value");
+  const pageRule = () => page.locator("#cv-page-size").textContent();
+
+  await expect(slider).toBeDisabled();
+  await template.selectOption("europass-minimal");
+  await expect(slider).toBeEnabled();
+  await expect(slider).toHaveValue("5");
+  await expect(output).toHaveText("5 mm");
+  await expect.poll(pageRule).toContain("margin: 7mm 7mm 7mm 5mm");
+
+  await page.locator("#cv-preview").click();
+  const paper = page.locator("#cv-paged-preview .cv-preview-sheet").first();
+  await expect(paper).toBeVisible();
+  const paddingLeft = () => paper.evaluate((sheet) => parseFloat(getComputedStyle(sheet).paddingLeft));
+  expect(await paddingLeft()).toBeCloseTo((5 * 96) / 25.4, 1);
+
+  await slider.evaluate((element) => {
+    element.value = "3";
+    element.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  await expect(slider).toHaveValue("3");
+  await expect(output).toHaveText("3 mm");
+  await expect.poll(pageRule).toContain("margin: 7mm 7mm 7mm 3mm");
+  expect(await paddingLeft()).toBeCloseTo((3 * 96) / 25.4, 1);
+  expect(await page.evaluate(() => localStorage.getItem("cv-left-page-margin-v1"))).toBe("3");
+
+  await template.selectOption("minimal");
+  await expect(slider).toBeDisabled();
+  await expect.poll(pageRule).toContain("margin: 7mm 7mm 7mm 7mm");
+  await template.selectOption("europass-minimal");
+  await expect(slider).toHaveValue("3");
+
+  await page.reload({ waitUntil: "networkidle" });
+  await page.locator("#cv-panel-toggle").click();
+  await template.selectOption("europass-minimal");
+  await expect(slider).toHaveValue("3");
+  await page.locator("#cv-preview").click();
+  await page.emulateMedia({ media: "print" });
+  await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+  await expect.poll(pageRule).toContain("margin: 7mm 7mm 7mm 3mm");
+  await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+  await page.emulateMedia({ media: "screen" });
+
+  await page.locator("#cv-reset").click();
+  await expect(slider).toHaveValue("5");
+  expect(await page.evaluate(() => localStorage.getItem("cv-left-page-margin-v1"))).toBeNull();
+  await expect.poll(pageRule).toContain("margin: 7mm 7mm 7mm 7mm");
+});
+
+test("CV Europass Minimal aligns its header with the entry column and right-aligns dates", async ({ page }) => {
   await page.route("https://fonts.googleapis.com/css2?**", (route) =>
     route.fulfill({ contentType: "text/css", body: "/* deterministic webfont fixture */" })
   );
@@ -1717,11 +1775,12 @@ test("CV Europass Minimal uses full paper margins for its intro and flush-left d
       const profile = node.querySelector(".cv-research-profile").getBoundingClientRect();
       const metaNode = body.querySelector(".cv-entry .cv-meta");
       const meta = metaNode.getBoundingClientRect();
-      const metadataTextRight = Array.from(metaNode.querySelectorAll(".cv-date, .cv-location")).reduce((right, element) => {
+      const metadataTextRight = Array.from(metaNode.querySelectorAll(".cv-date, .cv-location, .cv-credential")).reduce((right, element) => {
         const range = document.createRange();
         range.selectNodeContents(element);
         return Math.max(right, range.getBoundingClientRect().right);
       }, meta.left);
+      const metaStyle = getComputedStyle(metaNode);
       const main = body.querySelector(".cv-entry .cv-entry-heading > div").getBoundingClientRect();
       const heading = body.querySelector(".cv-section > h2").getBoundingClientRect();
       const contact = node.querySelector(".cv-contact").getBoundingClientRect();
@@ -1729,16 +1788,21 @@ test("CV Europass Minimal uses full paper margins for its intro and flush-left d
       return {
         headerLeft: header.left - leftMargin,
         headerRight: rightMargin - header.right,
-        dateLeft: meta.left - leftMargin,
+        dateRightAlignment: meta.right - metadataTextRight,
+        dateTextAlign: metaStyle.textAlign,
+        dateItemsAlign: metaStyle.alignItems,
         contentAlignment: main.left - heading.left,
+        profileToMain: profile.left - main.left,
         nameToProfile: name.left - profile.left,
         contactToProfile: contact.left - profile.left,
         profileAfterDateText: profile.left - metadataTextRight,
       };
     });
-    for (const key of ["headerLeft", "headerRight", "dateLeft", "contentAlignment", "nameToProfile", "contactToProfile"]) {
+    for (const key of ["headerLeft", "headerRight", "dateRightAlignment", "contentAlignment", "profileToMain", "nameToProfile", "contactToProfile"]) {
       expect(Math.abs(geometry[key]), key).toBeLessThan(3);
     }
+    expect(geometry.dateTextAlign).toBe("right");
+    expect(geometry.dateItemsAlign).toBe("flex-end");
     expect(geometry.profileAfterDateText).toBeGreaterThan(0);
   };
 
