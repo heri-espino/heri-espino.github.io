@@ -27,7 +27,7 @@ contributions:
   - "Includes sensitivity, numerical-agreement, alternative-volatility and futures-correlation checks in a separate Supporting Information PDF."
 ---
 
-**Submission:** *The Journal of Futures Markets* (Wiley). This is a submitted manuscript, **not** a published or accepted article. The main PDF is anonymous for journal review.
+**Submission:** _The Journal of Futures Markets_ (Wiley). This is a submitted manuscript, **not** a published or accepted article. The main PDF is anonymous for journal review.
 
 **Files:** [Read the main manuscript (PDF, 10 pages)]({{ '/papers/when-does-posterior-integration-change-option-values.pdf' | relative_url }}) · [Read Supporting Information (PDF, 3 pages)]({{ '/papers/when-does-posterior-integration-change-option-values-supplement.pdf' | relative_url }}).
 

@@ -1470,8 +1470,6 @@ summary:focus-visible {
   }
 }
 
-
-
 /* Archive controls use the same labeled field layout as the credentials archive. */
 .portfolio-archive-tools .credentials-tool {
   flex: 1 1 11rem;
@@ -1730,8 +1728,14 @@ summary:focus-visible {
 }
 
 @keyframes portfolio-item-arrive {
-  from { opacity: 0.45; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0.45;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .portfolio-grid.is-reordering > .portfolio-card,
@@ -1805,7 +1809,6 @@ summary:focus-visible {
     animation: none;
   }
 }
-
 
 /* Homepage previews act as quiet, static links to their section archives. */
 body:has(.portfolio-hero) .portfolio-hero *,

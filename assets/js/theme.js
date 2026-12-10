@@ -1,6 +1,10 @@
 // al-folio-compatible theme behavior with light as the first-visit default.
 
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && window.location.pathname !== "/" && !window.location.pathname.endsWith("/index.html")) {
+if (
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+  window.location.pathname !== "/" &&
+  !window.location.pathname.endsWith("/index.html")
+) {
   document.documentElement.classList.add("portfolio-page-enter-motion");
 }
 

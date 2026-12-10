@@ -27,7 +27,7 @@ contributions:
   - "Distinguishes full-workload costs of spectral reuse and banded methods; illustrates broad-grid search and local refinement."
 ---
 
-**Journal:** *Computational Statistics & Data Analysis* (Elsevier). Under review, as reported by the author; not accepted or published.
+**Journal:** _Computational Statistics & Data Analysis_ (Elsevier). Under review, as reported by the author; not accepted or published.
 
 **Authors:** Heriberto Espino-Montelongo (first and corresponding author) and Daniela Cortés-Toto.
 

@@ -48,9 +48,9 @@ Given an observed vector \(z\in\mathbb R^N\), difference operator \(D\), and pen
 \widehat{\tau}_\lambda =
 (I+\lambda D^\mathsf{T}D)^{-1}z
 =H_\lambda z,
-\qquad H_\lambda=(I+\lambda D^\mathsf{T}D)^{-1}.
+\qquad H\_\lambda=(I+\lambda D^\mathsf{T}D)^{-1}.
 \]
 
-The notes connect the trace of \(H_\lambda\) to normalized smoothness, informally write out derivatives of \(H_\lambda\), and investigate numerical searches across smoothness values. Boundary conditions, difference order, reference drift, and the precise validation loss matter for interpreting these formulas.
+The notes connect the trace of \(H*\lambda\) to normalized smoothness, informally write out derivatives of \(H*\lambda\), and investigate numerical searches across smoothness values. Boundary conditions, difference order, reference drift, and the precise validation loss matter for interpreting these formulas.
 
 **Related work:** [Trend-Estimation on GitHub](https://github.com/heri-espino/Trend-Estimation) contains the related computational work. The notebook has been catalogued as **research notes**, not recast as an accepted or submitted scientific paper.

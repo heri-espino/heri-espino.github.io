@@ -28,11 +28,7 @@ const expectedSubmitted = 4;
 const expectedPublished = 3;
 const expectedDrafts = 4;
 const expectedInternalResearch = 4;
-const hiddenSlugs = new Set([
-  "smoothness-integrated-trend-distances",
-  "dynamic-forecast-optimal-smoothness",
-  "smoothness-indexed-pls-python",
-]);
+const hiddenSlugs = new Set(["smoothness-integrated-trend-distances", "dynamic-forecast-optimal-smoothness", "smoothness-indexed-pls-python"]);
 const hiddenRoutes = [
   ["/projects/cnn-primitive-bases.html", "_pages/papers/privileged-template-priors-cnns.md"],
   ["/papers/bayesian-parameter-uncertainty-wti.html", "_pages/papers/bayesian-parameter-uncertainty-wti.md"],
@@ -67,10 +63,12 @@ function countCards(markup) {
 const submitted = section("submitted-manuscripts");
 const sectionIds = ["submitted-manuscripts", "published-technical-articles", "working-drafts", "internal-research-papers"];
 const sectionPositions = sectionIds.map((id) => html.indexOf('id="' + id + '"'));
-if (sectionPositions.some((position) => position < 0) ||
-    sectionPositions[0] >= sectionPositions[1] ||
-    sectionPositions[1] >= sectionPositions[2] ||
-    sectionPositions[2] >= sectionPositions[3]) {
+if (
+  sectionPositions.some((position) => position < 0) ||
+  sectionPositions[0] >= sectionPositions[1] ||
+  sectionPositions[1] >= sectionPositions[2] ||
+  sectionPositions[2] >= sectionPositions[3]
+) {
   errors.push("Papers sections must be ordered Submitted → Published Articles → Research Notes → Internal Research");
 }
 const drafts = section("working-drafts");
@@ -90,19 +88,25 @@ const interactiveLink = "/articles/the-empty-space-that-makes-a-network.html";
 const authorPreview = "https://heri-espino.github.io/proximitygraphs-siam-figures/article.html";
 const steppingStoneLink = "/papers/stepping-stone.html";
 const steppingStoneDoi = "10.1016/j.comgeo.2026.102287";
-if (actualPublished !== expectedPublished ||
-    !published.includes(articleLink) ||
-    !published.includes(interactiveLink) ||
-    !published.includes(steppingStoneLink)) {
-  errors.push(`Expected ${expectedPublished} published/writing entries (Elsevier journal, La Catarina article, author-hosted draft), rendered ${actualPublished}`);
+if (
+  actualPublished !== expectedPublished ||
+  !published.includes(articleLink) ||
+  !published.includes(interactiveLink) ||
+  !published.includes(steppingStoneLink)
+) {
+  errors.push(
+    `Expected ${expectedPublished} published/writing entries (Elsevier journal, La Catarina article, author-hosted draft), rendered ${actualPublished}`
+  );
 }
 if (submitted.includes(steppingStoneLink) || !published.includes("Peer-reviewed journal article")) {
   errors.push("Published Elsevier Stepping-Stone article must not be listed as a pending submission");
 }
 const steppingStonePath = path.join(site, "papers", "stepping-stone.html");
-if (!fs.existsSync(steppingStonePath) ||
-    !read(steppingStonePath).includes(steppingStoneDoi) ||
-    !read(steppingStonePath).includes("https://www.sciencedirect.com/science/article/pii/S0925772126000453")) {
+if (
+  !fs.existsSync(steppingStonePath) ||
+  !read(steppingStonePath).includes(steppingStoneDoi) ||
+  !read(steppingStonePath).includes("https://www.sciencedirect.com/science/article/pii/S0925772126000453")
+) {
   errors.push("Stepping-Stone journal detail must include publisher link and official DOI");
 }
 if (!published.includes("/" + articleImg)) {
@@ -115,8 +119,7 @@ if (!fs.existsSync(articlePagePath)) {
   errors.push(`AbaQuant detail page not rendered: ${articlePagePath}`);
 } else {
   const detail = read(articlePagePath);
-  if (!detail.includes(officialArticle) || !detail.includes("/" + articleImg) ||
-      !detail.includes("Owen Paredes Conde")) {
+  if (!detail.includes(officialArticle) || !detail.includes("/" + articleImg) || !detail.includes("Owen Paredes Conde")) {
     errors.push("AbaQuant detail page lost its original publication, coauthor or image preview");
   }
 }
@@ -132,10 +135,12 @@ if (!fs.existsSync(interactivePagePath)) {
   errors.push(`Interactive feature detail page not rendered: ${interactivePagePath}`);
 } else {
   const detail = read(interactivePagePath);
-  if (!detail.includes(authorPreview) ||
-      !detail.includes("Héctor Maravillo") ||
-      !detail.includes("/" + interactiveImage) ||
-      !detail.includes("not been submitted")) {
+  if (
+    !detail.includes(authorPreview) ||
+    !detail.includes("Héctor Maravillo") ||
+    !detail.includes("/" + interactiveImage) ||
+    !detail.includes("not been submitted")
+  ) {
     errors.push("Interactive feature detail must preserve authors, actual preview and unsubmitted editorial status");
   }
 }
@@ -148,14 +153,24 @@ const csdaRoute = "/papers/spectral-algorithms-pls-selection.html";
 const csdaPdf = "papers/espino_2026_spectral-algorithms-pls-selection.pdf";
 const csdaImage = "assets/img/portfolio/csda-spectral-pls-noisy-sine.png";
 const csdaDetail = path.join(site, csdaRoute.slice(1));
-if (!submitted.includes(csdaRoute) || !submitted.includes("Computational Statistics") || !submitted.includes("Under Review") || !submitted.includes("/" + csdaImage) || drafts.includes(csdaRoute) || published.includes(csdaRoute)) {
+if (
+  !submitted.includes(csdaRoute) ||
+  !submitted.includes("Computational Statistics") ||
+  !submitted.includes("Under Review") ||
+  !submitted.includes("/" + csdaImage) ||
+  drafts.includes(csdaRoute) ||
+  published.includes(csdaRoute)
+) {
   errors.push("CSDA paper must appear only among submitted manuscripts with its figure preview.");
 }
 if (!fs.existsSync(csdaDetail) || !read(csdaDetail).includes(csdaPdf) || !read(csdaDetail).includes("Daniela Cortés-Toto")) {
   errors.push("CSDA detail page must preserve PDF and author credit.");
 }
 for (const loc of [path.resolve(csdaPdf), path.join(site, csdaPdf)]) {
-  if (!fs.existsSync(loc) || createHash("sha256").update(fs.readFileSync(loc)).digest("hex") !== "abe207ca4cd70b858868f88590e3f20536ac2062eeca8661b6359eb846bf8c58") {
+  if (
+    !fs.existsSync(loc) ||
+    createHash("sha256").update(fs.readFileSync(loc)).digest("hex") !== "abe207ca4cd70b858868f88590e3f20536ac2062eeca8661b6359eb846bf8c58"
+  ) {
     errors.push("CSDA original PDF missing or checksum changed: " + loc);
   }
 }
@@ -171,8 +186,7 @@ if (actualDrafts !== expectedDrafts) {
 if (!drafts.includes(`(${expectedDrafts})`)) {
   errors.push(`Research-notes heading does not report (${expectedDrafts})`);
 }
-if (actualInternalResearch !== expectedInternalResearch ||
-    !internalResearch.includes(`(${expectedInternalResearch})`)) {
+if (actualInternalResearch !== expectedInternalResearch || !internalResearch.includes(`(${expectedInternalResearch})`)) {
   errors.push(`Expected ${expectedInternalResearch} internal research paper cards, rendered ${actualInternalResearch}`);
 }
 if (html.includes('id="featured-working-draft"')) {
@@ -184,9 +198,7 @@ for (const slug of slugs) {
   const pagePath = path.join(site, "papers", `${slug}.html`);
   const sourcePath = path.resolve("_pages", "papers", `${slug}.md`);
   const isJfm = slug === "posterior-integration-volatility-wti-asian-options";
-  const imagePrefix = isJfm
-    ? "/assets/img/portfolio/jfm-posterior-integration"
-    : `/assets/img/portfolio/pdf-page-shots/${slug}`;
+  const imagePrefix = isJfm ? "/assets/img/portfolio/jfm-posterior-integration" : `/assets/img/portfolio/pdf-page-shots/${slug}`;
   const cardImage = imagePrefix + (isJfm ? "-figure.webp" : "-figure.avif");
   const detailImage = imagePrefix + (isJfm ? "-first-page.webp" : "-first.avif");
   const archiveSection = isJfm ? submitted : drafts;
@@ -220,8 +232,7 @@ for (const slug of slugs) {
   }
   const page = read(pagePath);
   if (!page.includes(pdfUrl)) errors.push(`Detail page lacks published PDF link: ${slug}`);
-  if (!page.includes("portfolio-detail") ||
-      !page.includes(detailImage)) {
+  if (!page.includes("portfolio-detail") || !page.includes(detailImage)) {
     errors.push(`Rendered detail page lacks the first-page preview: ${slug}`);
   }
   if (!hiddenSlugs.has(slug) && !archiveSection.includes(cardImage)) {
@@ -263,12 +274,17 @@ for (const slug of slugs) {
   if (!fs.existsSync(sourcePath)) {
     errors.push(`Markdown source missing: ${sourcePath}`);
   } else {
-    const frontMatter = read(sourcePath).split(/^---\s*$/m).slice(1, 2)[0] ?? "";
+    const frontMatter =
+      read(sourcePath)
+        .split(/^---\s*$/m)
+        .slice(1, 2)[0] ?? "";
     if (!frontMatter.includes(`pdf: ${pdfUrl}`)) errors.push(`Source page PDF mapping missing: ${slug}`);
-    if (!frontMatter.includes("portfolio_type: paper") ||
-        !frontMatter.includes(`permalink: ${url}`) ||
-        frontMatter.includes("\\ndetail_image:") ||
-        frontMatter.includes("\\ndetail_image_alt:")) {
+    if (
+      !frontMatter.includes("portfolio_type: paper") ||
+      !frontMatter.includes(`permalink: ${url}`) ||
+      frontMatter.includes("\\ndetail_image:") ||
+      frontMatter.includes("\\ndetail_image_alt:")
+    ) {
       errors.push(`Invalid paper front matter or literal escaped newlines: ${slug}`);
     }
   }
@@ -299,18 +315,17 @@ if (!fs.existsSync(trendNotebookDetails)) {
   errors.push("Handwritten trend-estimation detail page is missing.");
 } else {
   const details = read(trendNotebookDetails);
-  if (!details.includes("handwritten-trend-spectral-preview.webp") ||
-      !details.includes("notes%20on%20trend%20estimation.pdf") ||
-      !details.includes('target="_blank"') ||
-      !details.includes("Open PDF")) {
+  if (
+    !details.includes("handwritten-trend-spectral-preview.webp") ||
+    !details.includes("notes%20on%20trend%20estimation.pdf") ||
+    !details.includes('target="_blank"') ||
+    !details.includes("Open PDF")
+  ) {
     errors.push("Notebook detail page must show the spectral preview and a new-tab PDF button.");
   }
 }
 
-for (const url of [
-  "/papers/componentwise-knn-isomap-lecture.html",
-  "/papers/maxcut-sdp-eva-clustering-tutorial.html",
-]) {
+for (const url of ["/papers/componentwise-knn-isomap-lecture.html", "/papers/maxcut-sdp-eva-clustering-tutorial.html"]) {
   if (!drafts.includes(`href="${url}"`) || internalResearch.includes(`href="${url}"`)) {
     errors.push(`Mathematical lecture/tutorial must remain in Research Notes, not internal papers: ${url}`);
   }
@@ -322,9 +337,7 @@ for (const url of [
   "/papers/student-engagement-adaptation.html",
 ]) {
   const dest = path.join(site, url.replace(/^\//, ""));
-  if (!internalResearch.includes(`href="${url}"`) ||
-      drafts.includes(`href="${url}"`) ||
-      !fs.existsSync(dest)) {
+  if (!internalResearch.includes(`href="${url}"`) || drafts.includes(`href="${url}"`) || !fs.existsSync(dest)) {
     errors.push(`Internal research paper is missing from its own section: ${url}`);
   }
 }
@@ -369,4 +382,6 @@ if (errors.length) {
   for (const error of errors) console.error(`- ${error}`);
   process.exit(1);
 }
-console.log(`Rendered Papers archive passed: ${actualSubmitted} submitted + ${actualPublished} published/writing + ${actualDrafts} research notes/teaching drafts + ${actualInternalResearch} internal research papers; six unlisted paper records preserved.`);
+console.log(
+  `Rendered Papers archive passed: ${actualSubmitted} submitted + ${actualPublished} published/writing + ${actualDrafts} research notes/teaching drafts + ${actualInternalResearch} internal research papers; six unlisted paper records preserved.`
+);

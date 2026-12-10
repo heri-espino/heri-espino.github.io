@@ -53,32 +53,36 @@ I use **Heriberto Espino Montelongo** in my public academic profile and **Heribe
 ## Education
 
 {% for item in curriculum.sections.Education %}
+
 - **{{ item.degree }}**, {{ item.institution }} — {{ item.date }}.
-{% endfor %}
+  {% endfor %}
 
 These are undergraduate degree programs. An expected completion date is not a conferred degree.
 
 ## Current and previous work
 
 {% for item in curriculum.sections["Professional Experience"] limit: 3 %}
+
 - **{{ item.role }}**{% if item.subtitle %} ({{ item.subtitle }}){% endif %} — {{ item.organization }}, {{ item.date }}{% if item.location %}, {{ item.location }}{% endif %}.
-{% endfor %}
+  {% endfor %}
 
 My Mathematics Learning Center work includes statistical investigation of university learning-support records, reproducible analysis, and communication of results for academic decision-making. The [full CV]({{ '/cv/' | relative_url }}) preserves the precise role descriptions and verified dates.
 
 ## Research areas
 
 {% for topic in profile.research_interests %}
+
 - {{ topic }}
-{% endfor %}
+  {% endfor %}
 
 ### Published peer-reviewed journal articles
 
 {% for item in research_papers %}
 {% if item.publication_stage == 'published' %}
+
 - [**{{ item.title }}**]({{ item.url | relative_url }}) — **{{ item.label }}**{% if item.status %} ({{ item.status }}){% endif %}{% if item.doi %}; [DOI: {{ item.doi }}](https://doi.org/{{ item.doi }}){% endif %}{% if item.authors %}; authors: {{ item.authors }}{% endif %}.
-{% endif %}
-{% endfor %}
+  {% endif %}
+  {% endfor %}
 
 ### Submitted manuscripts
 
@@ -87,35 +91,40 @@ The following entries are still awaiting editorial decisions; their review stage
 {% for item in research_papers %}
 {% assign stage = item.label | downcase %}
 {% if stage contains 'review' or stage contains 'revision' %}
+
 - [**{{ item.title }}**]({{ item.url | relative_url }}) — **{{ item.label }}**{% if item.status %} ({{ item.status }}){% endif %}{% if item.authors %}; authors: {{ item.authors }}{% endif %}.
-{% endif %}
-{% endfor %}
+  {% endif %}
+  {% endfor %}
 
 Other [working drafts, research notes, and tutorials]({{ '/papers/' | relative_url }}) are separate from submitted work. See the [complete research index]({{ '/research-index/' | relative_url }}) for the current records and source materials.
 
 ### Published technical writing
 
 {% for item in published_writing %}
+
 - [**{{ item.title }}**]({{ item.url | relative_url }}) — {{ item.status }}{% if item.authors %}; authors: {{ item.authors }}{% endif %}. This is technical writing, not a peer-reviewed journal article.
-{% endfor %}
+  {% endfor %}
 
 ## Open-source scientific software
 
 {% for item in curriculum.sections["Programming Experience"] %}
+
 - **{{ item.organization }}** — {{ item.role }}{% if item.date %}; {{ item.date }}{% endif %}{% if item.links and item.links.size > 0 %}; [sources and documentation]({{ item.links[0].url }}){% endif %}.
-{% endfor %}
+  {% endfor %}
 
 The [projects archive]({{ '/projects/' | relative_url }}) contains software descriptions, documentation, source repositories, and selected citable releases. Collaboration and authorship are specified at the individual project level.
 
 ## Academic presentations, activities, and community involvement
 
 {% for item in curriculum.sections["Academic Experience"] limit: 4 %}
+
 - **{{ item.role }}** — {{ item.name }}, {{ item.organization }} ({{ item.date }}).
-{% endfor %}
+  {% endfor %}
 
 {% for item in curriculum.sections.Leadership limit: 2 %}
+
 - **{{ item.role }}** — {{ item.organization }} ({{ item.date }}).
-{% endfor %}
+  {% endfor %}
 
 - **Member, IMEF Universitario** — August 2026 to June 2027 (expected); student membership, not an elected leadership position.
 
@@ -133,4 +142,4 @@ Selected competition results, training, volunteering, certificates, and addition
 - [ResearchGate]({{ site.data.socials.researchgate_profile_url }})
 - [SSRN]({{ site.data.socials.ssrn_author_url }})
 
-**Source policy:** Research status and authorship come from the linked detail pages; professional dates, degree schedules, and affiliations come from the public CV. In particular, *published peer-reviewed journal articles*, *under review*, *under revision*, *working drafts*, and *published technical writing* are distinct. Only a publisher-linked final article is described as published; this page does not establish a completed degree or unverified award.
+**Source policy:** Research status and authorship come from the linked detail pages; professional dates, degree schedules, and affiliations come from the public CV. In particular, _published peer-reviewed journal articles_, _under review_, _under revision_, _working drafts_, and _published technical writing_ are distinct. Only a publisher-linked final article is described as published; this page does not establish a completed degree or unverified award.

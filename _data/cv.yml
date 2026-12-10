@@ -152,7 +152,10 @@ cv:
         links:
           - { label: Portfolio, url: "https://heri-espino.github.io/papers/posterior-integration-volatility-wti-asian-options.html" }
           - { label: Manuscript PDF, url: "https://heri-espino.github.io/papers/when-does-posterior-integration-change-option-values.pdf" }
-          - { label: Supporting Information, url: "https://heri-espino.github.io/papers/when-does-posterior-integration-change-option-values-supplement.pdf" }
+          - {
+              label: Supporting Information,
+              url: "https://heri-espino.github.io/papers/when-does-posterior-integration-change-option-values-supplement.pdf",
+            }
         highlights:
           - "Bayesian option pricing: studied posterior integration in WTI Average Price Options."
           - "Simulation: analyzed 10 million histories and a curvature–variance approximation."
@@ -388,9 +391,15 @@ cv:
         location: "Tlaxcala, Mexico"
         url: "https://www.smm.org.mx/congreso/areas/platicas#:~:text=Heriberto%20Espino%20Montelongo"
         links:
-          - { label: "Official SMM listing · Talk 8744", url: "https://www.smm.org.mx/congreso/areas/platicas#:~:text=Heriberto%20Espino%20Montelongo" }
+          - {
+              label: "Official SMM listing · Talk 8744",
+              url: "https://www.smm.org.mx/congreso/areas/platicas#:~:text=Heriberto%20Espino%20Montelongo",
+            }
           - { label: "Recorded talk · YouTube", url: "https://youtu.be/KjQFeBLJybw" }
-          - { label: "Slides and presentation details", url: "https://heri-espino.github.io/academic-projects/proximity-graphs-asymptotics-presentation.html" }
+          - {
+              label: "Slides and presentation details",
+              url: "https://heri-espino.github.io/academic-projects/proximity-graphs-asymptotics-presentation.html",
+            }
         highlights:
           - "Research communication: delivered SMM recorded talk 8744 on proximity graphs."
       - name: "ProximityGraphs Python Library"
@@ -480,7 +489,10 @@ cv:
         links:
           - { label: Interactive article, url: "https://heri-espino.github.io/proximitygraphs-siam-figures/article.html" }
           - { label: Portfolio, url: "https://heri-espino.github.io/articles/the-empty-space-that-makes-a-network.html" }
-          - { label: Author PDF, url: "https://github.com/heri-espino/proximitygraphs-siam-figures/blob/main/article/output/proximitygraphs-siam-news-draft.pdf" }
+          - {
+              label: Author PDF,
+              url: "https://github.com/heri-espino/proximitygraphs-siam-figures/blob/main/article/output/proximitygraphs-siam-news-draft.pdf",
+            }
           - { label: GitHub, url: "https://github.com/heri-espino/proximitygraphs-siam-figures" }
         highlights:
           - "Computational geometry: explained empty-region graphs with four live constructions."
@@ -496,7 +508,6 @@ cv:
           - { label: AbaQuant software, url: "https://github.com/AbaQuant/AbaQuant" }
         highlights:
           - "Science communication: explained open-source derivatives and risk analytics."
-
 
     Selected Academic Projects:
       - name: "Systemic Liquidity Crises in Crypto CFD"
@@ -599,7 +610,10 @@ cv:
         organization_url: "https://www.udlap.mx/vidaestudiantil/organizaciones-estudiantiles/#:~:text=heriberto.espinomo%40udlap.mx"
         paper_hide_redundant_links: true
         links:
-          - { label: UDLAP student organizations, url: "https://www.udlap.mx/vidaestudiantil/organizaciones-estudiantiles/#:~:text=heriberto.espinomo%40udlap.mx" }
+          - {
+              label: UDLAP student organizations,
+              url: "https://www.udlap.mx/vidaestudiantil/organizaciones-estudiantiles/#:~:text=heriberto.espinomo%40udlap.mx",
+            }
         highlights:
           - "Student outreach: organized quantum-computing classes at UDLAP."
           - "Curriculum: introduced quantum circuits, QFT and Grover with Python workshops."
@@ -747,24 +761,96 @@ cv:
           - "Retail optimization: designed a method to improve in-store sales."
 
     Technical Skills:
-      - { name: "Programming Languages", values: "Python, Julia, C++, C, R, Java, SQL, VBA, Mosel", short_values: "Python, Julia, C++, C, R, Java, SQL, VBA, Mosel" }
-      - { name: "Office & Productivity", values: "Microsoft Office, Microsoft 365 (Excel, Word, PowerPoint, Outlook, Teams, Access), Microsoft SharePoint, Google Workspace, Google Sheets, Google Docs, Google Slides", short_values: "Microsoft Office, Microsoft 365 (Excel, Word, PowerPoint, Outlook, Teams, Access), Microsoft SharePoint, Google Workspace, Google Sheets, Google Docs, Google Slides" }
-      - { name: "Business Intelligence", values: "Power BI, Power Query, DAX (Data Analysis Expressions), Excel PivotTables, Tableau, Looker Studio, Alteryx, Google Analytics, Dashboard Development, Business Intelligence (BI), Data Analytics, Business Analytics", short_values: "Power BI, Power Query, DAX (Data Analysis Expressions), Excel PivotTables, Tableau, Looker Studio, Alteryx, Google Analytics" }
-      - { name: "Statistical Software", values: "SPSS (IBM SPSS Statistics), SAS, Stata, MATLAB, EViews", short_values: "SPSS (IBM SPSS Statistics), SAS, Stata, MATLAB, EViews" }
-      - { name: "AI & Machine Learning", values: "Artificial Intelligence (AI), Machine Learning, Deep Learning, Generative AI, Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), Natural Language Processing (NLP), Computer Vision, Reinforcement Learning, Explainable AI (XAI), Feature Engineering, Predictive Modeling, Hyperparameter Optimization, Model Validation, Ensemble Learning, Dimensionality Reduction, Time Series Forecasting, Anomaly Detection, Supervised Learning, Unsupervised Learning", short_values: "" }
-      - { name: "AI Libraries & Platforms", values: "PyTorch, TensorFlow, scikit-learn, Statsmodels, CatBoost, XGBoost, Vertex AI, LangChain, Ollama, Docling, Hugging Face, OpenAI API, Optuna, MLflow, SHAP", short_values: "PyTorch, TensorFlow, scikit-learn, Statsmodels, CatBoost, XGBoost, Vertex AI, LangChain, Ollama, Docling, Hugging Face, OpenAI API, Optuna, MLflow, SHAP" }
-      - { name: "Scientific Computing", values: "NumPy, SciPy, Numba, pandas, Polars, RAPIDS", short_values: "NumPy, SciPy, Numba, pandas, Polars, RAPIDS" }
-      - { name: "Cloud Computing", values: "Google Cloud Platform (GCP), Amazon Web Services (AWS), Microsoft Azure, Software as a Service (SaaS), Platform as a Service (PaaS), Infrastructure as a Service (IaaS), Cloud Computing, Google BigQuery, Databricks, Snowflake, Kubernetes", short_values: "Google Cloud Platform (GCP), Amazon Web Services (AWS), Microsoft Azure, Google BigQuery, Databricks, Snowflake, Kubernetes" }
-      - { name: "Data Engineering", values: "Apache Spark, PySpark, Apache Hadoop, Apache Kafka, Apache Airflow (Cloud Composer), PostgreSQL, MySQL, MongoDB, Neo4j, Microsoft SQL Server, SQLite, dbt, REST APIs, REST ingestion, ETL pipelines, Version-controlled ETL, Data Warehousing, Data Modeling", short_values: "Apache Spark, PySpark, Apache Hadoop, Apache Kafka, Apache Airflow (Cloud Composer), PostgreSQL, MySQL, MongoDB, Neo4j, Microsoft SQL Server, SQLite, dbt" }
-      - { name: "Development & Systems", values: "Git, GitHub, GitHub Actions, GitLab, Bitbucket, Docker, Docker Compose, Jupyter, Google Colab, RStudio, uv, Conda, Visual Studio Code, Vim, WSL2, Linux (Arch/Ubuntu), macOS, Windows 11, Bash, Zsh, PowerShell", short_values: "Git, GitHub, GitHub Actions, GitLab, Bitbucket, Docker, Docker Compose, Jupyter, Google Colab, RStudio, uv, Conda, Visual Studio Code, Vim, WSL2, Linux (Arch/Ubuntu), macOS, Windows 11, Bash, Zsh, PowerShell" }
-      - { name: "Software Engineering", values: "CI/CD, DevOps, MLOps, Software Development Life Cycle (SDLC), Object-Oriented Programming (OOP), Unit Testing, pytest, API Integration, Technical Documentation, Software Package Development", short_values: "pytest" }
-      - { name: "Project Management", values: "Jira, Confluence, Notion, Agile Methodologies, Scrum, Kanban", short_values: "Jira, Confluence, Notion" }
-      - { name: "Visualization", values: "Matplotlib, Plotly, Seaborn, UMAP, Streamlit", short_values: "Matplotlib, Plotly, Seaborn, UMAP, Streamlit" }
-      - { name: "Writing & Documents", values: "LaTeX/Beamer, Marp, Markdown, HTML, Quarto, GeoGebra, Desmos", short_values: "LaTeX/Beamer, Marp, Markdown, HTML, Quarto, GeoGebra, Desmos" }
-      - { name: "Statistics & Econometrics", values: "Statistical Modeling, Statistical Inference, Bayesian Statistics, Econometrics, Multivariate Statistics, Hypothesis Testing, Experimental Design, Time Series Analysis, Spatial Statistics, Regression Analysis", short_values: "" }
-      - { name: "Applied Mathematics", values: "Probability Theory, Stochastic Processes, Stochastic Calculus, Monte Carlo Simulation, Numerical Analysis, Linear Algebra, Mathematical Optimization, Convex Optimization, Semidefinite Programming (SDP), Computational Geometry, Graph Theory, Topological Data Analysis (TDA), Operations Research, Network Analysis, Mathematical Modeling", short_values: "" }
-      - { name: "Finance, Risk & Actuarial", values: "Quantitative Finance, Financial Modeling, Financial Analysis, Corporate Finance, Risk Management, Credit Risk, Market Risk, Operational Risk, Liquidity Risk, Portfolio Optimization, Derivatives Pricing, Fixed Income, Value at Risk (VaR), Expected Shortfall (ES), Stress Testing, Backtesting, Algorithmic Trading, Actuarial Modeling, Fraud Detection, Credit Scoring, Portfolio Management, Scenario Analysis, Insurance Analytics, Financial Econometrics, Asset Pricing, Financial Forecasting", short_values: "" }
-      - { name: "Research & Specialized Tools", values: "NetworkX, GeoPandas, Mesa, Solara, Qiskit, NetLogo, QGIS, Mapper, Bloomberg Terminal, IBKR Trader Workstation", short_values: "NetworkX, GeoPandas, Mesa, Solara, Qiskit, NetLogo, QGIS, Mapper, Bloomberg Terminal, IBKR Trader Workstation" }
+      - {
+          name: "Programming Languages",
+          values: "Python, Julia, C++, C, R, Java, SQL, VBA, Mosel",
+          short_values: "Python, Julia, C++, C, R, Java, SQL, VBA, Mosel",
+        }
+      - {
+          name: "Office & Productivity",
+          values: "Microsoft Office, Microsoft 365 (Excel, Word, PowerPoint, Outlook, Teams, Access), Microsoft SharePoint, Google Workspace, Google Sheets, Google Docs, Google Slides",
+          short_values: "Microsoft Office, Microsoft 365 (Excel, Word, PowerPoint, Outlook, Teams, Access), Microsoft SharePoint, Google Workspace, Google Sheets, Google Docs, Google Slides",
+        }
+      - {
+          name: "Business Intelligence",
+          values: "Power BI, Power Query, DAX (Data Analysis Expressions), Excel PivotTables, Tableau, Looker Studio, Alteryx, Google Analytics, Dashboard Development, Business Intelligence (BI), Data Analytics, Business Analytics",
+          short_values: "Power BI, Power Query, DAX (Data Analysis Expressions), Excel PivotTables, Tableau, Looker Studio, Alteryx, Google Analytics",
+        }
+      - {
+          name: "Statistical Software",
+          values: "SPSS (IBM SPSS Statistics), SAS, Stata, MATLAB, EViews",
+          short_values: "SPSS (IBM SPSS Statistics), SAS, Stata, MATLAB, EViews",
+        }
+      - {
+          name: "AI & Machine Learning",
+          values: "Artificial Intelligence (AI), Machine Learning, Deep Learning, Generative AI, Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), Natural Language Processing (NLP), Computer Vision, Reinforcement Learning, Explainable AI (XAI), Feature Engineering, Predictive Modeling, Hyperparameter Optimization, Model Validation, Ensemble Learning, Dimensionality Reduction, Time Series Forecasting, Anomaly Detection, Supervised Learning, Unsupervised Learning",
+          short_values: "",
+        }
+      - {
+          name: "AI Libraries & Platforms",
+          values: "PyTorch, TensorFlow, scikit-learn, Statsmodels, CatBoost, XGBoost, Vertex AI, LangChain, Ollama, Docling, Hugging Face, OpenAI API, Optuna, MLflow, SHAP",
+          short_values: "PyTorch, TensorFlow, scikit-learn, Statsmodels, CatBoost, XGBoost, Vertex AI, LangChain, Ollama, Docling, Hugging Face, OpenAI API, Optuna, MLflow, SHAP",
+        }
+      - {
+          name: "Scientific Computing",
+          values: "NumPy, SciPy, Numba, pandas, Polars, RAPIDS",
+          short_values: "NumPy, SciPy, Numba, pandas, Polars, RAPIDS",
+        }
+      - {
+          name: "Cloud Computing",
+          values: "Google Cloud Platform (GCP), Amazon Web Services (AWS), Microsoft Azure, Software as a Service (SaaS), Platform as a Service (PaaS), Infrastructure as a Service (IaaS), Cloud Computing, Google BigQuery, Databricks, Snowflake, Kubernetes",
+          short_values: "Google Cloud Platform (GCP), Amazon Web Services (AWS), Microsoft Azure, Google BigQuery, Databricks, Snowflake, Kubernetes",
+        }
+      - {
+          name: "Data Engineering",
+          values: "Apache Spark, PySpark, Apache Hadoop, Apache Kafka, Apache Airflow (Cloud Composer), PostgreSQL, MySQL, MongoDB, Neo4j, Microsoft SQL Server, SQLite, dbt, REST APIs, REST ingestion, ETL pipelines, Version-controlled ETL, Data Warehousing, Data Modeling",
+          short_values: "Apache Spark, PySpark, Apache Hadoop, Apache Kafka, Apache Airflow (Cloud Composer), PostgreSQL, MySQL, MongoDB, Neo4j, Microsoft SQL Server, SQLite, dbt",
+        }
+      - {
+          name: "Development & Systems",
+          values: "Git, GitHub, GitHub Actions, GitLab, Bitbucket, Docker, Docker Compose, Jupyter, Google Colab, RStudio, uv, Conda, Visual Studio Code, Vim, WSL2, Linux (Arch/Ubuntu), macOS, Windows 11, Bash, Zsh, PowerShell",
+          short_values: "Git, GitHub, GitHub Actions, GitLab, Bitbucket, Docker, Docker Compose, Jupyter, Google Colab, RStudio, uv, Conda, Visual Studio Code, Vim, WSL2, Linux (Arch/Ubuntu), macOS, Windows 11, Bash, Zsh, PowerShell",
+        }
+      - {
+          name: "Software Engineering",
+          values: "CI/CD, DevOps, MLOps, Software Development Life Cycle (SDLC), Object-Oriented Programming (OOP), Unit Testing, pytest, API Integration, Technical Documentation, Software Package Development",
+          short_values: "pytest",
+        }
+      - {
+          name: "Project Management",
+          values: "Jira, Confluence, Notion, Agile Methodologies, Scrum, Kanban",
+          short_values: "Jira, Confluence, Notion",
+        }
+      - {
+          name: "Visualization",
+          values: "Matplotlib, Plotly, Seaborn, UMAP, Streamlit",
+          short_values: "Matplotlib, Plotly, Seaborn, UMAP, Streamlit",
+        }
+      - {
+          name: "Writing & Documents",
+          values: "LaTeX/Beamer, Marp, Markdown, HTML, Quarto, GeoGebra, Desmos",
+          short_values: "LaTeX/Beamer, Marp, Markdown, HTML, Quarto, GeoGebra, Desmos",
+        }
+      - {
+          name: "Statistics & Econometrics",
+          values: "Statistical Modeling, Statistical Inference, Bayesian Statistics, Econometrics, Multivariate Statistics, Hypothesis Testing, Experimental Design, Time Series Analysis, Spatial Statistics, Regression Analysis",
+          short_values: "",
+        }
+      - {
+          name: "Applied Mathematics",
+          values: "Probability Theory, Stochastic Processes, Stochastic Calculus, Monte Carlo Simulation, Numerical Analysis, Linear Algebra, Mathematical Optimization, Convex Optimization, Semidefinite Programming (SDP), Computational Geometry, Graph Theory, Topological Data Analysis (TDA), Operations Research, Network Analysis, Mathematical Modeling",
+          short_values: "",
+        }
+      - {
+          name: "Finance, Risk & Actuarial",
+          values: "Quantitative Finance, Financial Modeling, Financial Analysis, Corporate Finance, Risk Management, Credit Risk, Market Risk, Operational Risk, Liquidity Risk, Portfolio Optimization, Derivatives Pricing, Fixed Income, Value at Risk (VaR), Expected Shortfall (ES), Stress Testing, Backtesting, Algorithmic Trading, Actuarial Modeling, Fraud Detection, Credit Scoring, Portfolio Management, Scenario Analysis, Insurance Analytics, Financial Econometrics, Asset Pricing, Financial Forecasting",
+          short_values: "",
+        }
+      - {
+          name: "Research & Specialized Tools",
+          values: "NetworkX, GeoPandas, Mesa, Solara, Qiskit, NetLogo, QGIS, Mapper, Bloomberg Terminal, IBKR Trader Workstation",
+          short_values: "NetworkX, GeoPandas, Mesa, Solara, Qiskit, NetLogo, QGIS, Mapper, Bloomberg Terminal, IBKR Trader Workstation",
+        }
 
     Credentials:
       - name: "AI in Financial Services: Foundations through Future Trends"
@@ -952,10 +1038,8 @@ cv:
         highlights:
           - "Git workflows: used branches, pull requests, code review and GitHub Actions."
 
-
     Languages:
       - { name: Spanish, values: Native }
       - { name: English, values: C1 }
       - { name: German, values: A1 }
       - { name: French, values: A1 }
-

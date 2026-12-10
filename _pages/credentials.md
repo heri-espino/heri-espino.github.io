@@ -75,6 +75,7 @@ nav: false
 <p class="credentials-empty" id="credential-empty" hidden>No credentials match these filters.</p>
 
 {% for group in credential_groups %}
+
   <section class="credentials-group" id="{{ group.id }}" data-credential-group>
     <div class="credentials-group-heading">
       <div>

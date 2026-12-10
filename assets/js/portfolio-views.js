@@ -5,7 +5,11 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const normalize = (value) =>
-    (value || "").toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+    (value || "")
+      .toLocaleLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .trim();
 
   const dateValue = (input) => {
     const value = (input || "").trim();
@@ -27,9 +31,7 @@
     // Flat archives retain their existing behavior.
     const groups = Array.from(collection.querySelectorAll("[data-portfolio-group]"));
     const containers = groups.length ? groups : [collection];
-    const elements = containers.flatMap((container) =>
-      Array.from(container.children).filter((node) => node.matches(".portfolio-card"))
-    );
+    const elements = containers.flatMap((container) => Array.from(container.children).filter((node) => node.matches(".portfolio-card")));
     if (!elements.length) return;
 
     const label = collection.dataset.collectionLabel || "portfolio";
@@ -58,8 +60,11 @@
     const summary = document.createElement("summary");
     summary.className = "portfolio-display-settings-toggle";
     summary.title = "Customize " + label + " display";
-    summary.innerHTML = '<span class="portfolio-display-chevron" aria-hidden="true">&gt;</span>' +
-      '<span class="portfolio-sr-only">Customize ' + label + ' display</span>';
+    summary.innerHTML =
+      '<span class="portfolio-display-chevron" aria-hidden="true">&gt;</span>' +
+      '<span class="portfolio-sr-only">Customize ' +
+      label +
+      " display</span>";
     settings.append(summary, controls);
 
     const status = document.createElement("p");
@@ -98,8 +103,7 @@
       });
       // Sorting must never move a manuscript across its submission-stage divider.
       containers.forEach((container) => {
-        ordered.filter((record) => record.container === container)
-          .forEach((record) => container.append(record.element));
+        ordered.filter((record) => record.container === container).forEach((record) => container.append(record.element));
         if (!reducedMotion && choice !== "curated") {
           container.classList.remove("is-reordering");
           void container.offsetWidth;
@@ -125,9 +129,7 @@
         groups.forEach((group) => {
           const section = group.closest("[data-portfolio-section]");
           if (section) {
-            section.hidden = Boolean(term) && !records.some((record) =>
-              record.container === group && !record.element.hidden
-            );
+            section.hidden = Boolean(term) && !records.some((record) => record.container === group && !record.element.hidden);
           }
         });
       }
@@ -137,7 +139,9 @@
     sort.addEventListener("change", reorder);
     const setView = (mode) => {
       collection.dataset.view = mode;
-      containers.forEach((container) => { container.dataset.view = mode; });
+      containers.forEach((container) => {
+        container.dataset.view = mode;
+      });
     };
     view.addEventListener("change", () => setView(view.value));
     reset.addEventListener("click", () => {

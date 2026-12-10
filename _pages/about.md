@@ -31,7 +31,6 @@ description: Academic portfolio of Heriberto Espino Montelongo.
 }
 </script>
 
-
 <section class="portfolio-hero" aria-labelledby="hero-title">
   <p class="portfolio-kicker">Academic portfolio · Puebla, Mexico</p>
   <h1 id="hero-title">Heriberto Espino Montelongo</h1>
@@ -125,6 +124,7 @@ description: Academic portfolio of Heriberto Espino Montelongo.
 {% include portfolio/section.liquid id="projects" title="Projects" eyebrow=projects_eyebrow intro="Research software for computational geometry, quantitative finance, interactive mathematics, and academic document processing." support=projects_support top_link=projects_top_link bottom_link=projects_bottom_link items=featured_projects preview_items=preview_projects index_url="/projects/" %}
 {% include portfolio/section.liquid id="academic-projects" title="Academic Projects" eyebrow=academic_projects_eyebrow intro="Course projects in actuarial modeling, quantitative finance, econometrics, and data analysis." support=academic_projects_support top_link=academic_projects_top_link bottom_link=academic_projects_bottom_link items=featured_academic_projects preview_items=preview_academic_projects index_url="/academic-projects/" additional_url="https://www.linkedin.com/in/heri-espino/" additional_link="View additional activity and awards on LinkedIn" %}
 {% include portfolio/section.liquid id="presentations" title="Posters & Presentations" eyebrow=presentations_eyebrow intro="Visual academic materials from project work." support=presentations_support top_link=presentations_top_link bottom_link=presentations_bottom_link items=featured_presentations preview_items=preview_presentations index_url="/presentations/" %}
+
 <section class="portfolio-section portfolio-home-section" id="press" aria-labelledby="press-title">
   <div class="portfolio-section-heading">
     <div>
@@ -151,7 +151,6 @@ description: Academic portfolio of Heriberto Espino Montelongo.
   </div>
   <a class="portfolio-archive-cta" href="{{ '/press/' | relative_url }}">Browse press coverage <span aria-hidden="true">→</span></a>
 </section>
-
 
 {% assign total_credentials = 0 %}
 {% for credential_group in site.data.credentials.groups %}
