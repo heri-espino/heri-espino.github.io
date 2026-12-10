@@ -267,6 +267,26 @@
               </select>
             </label>
           </div>
+          <div class="cv-left-margin-control">
+            <label for="cv-left-page-margin">
+              Left page margin · Europass Minimal
+              <output id="cv-left-page-margin-value" for="cv-left-page-margin">5 mm</output>
+            </label>
+            <input
+              type="range"
+              id="cv-left-page-margin"
+              min="0"
+              max="15"
+              step="1"
+              value="5"
+              aria-label="Left page margin for Europass Minimal"
+              aria-describedby="cv-left-page-margin-help"
+              disabled
+            >
+            <p class="cv-tools-help" id="cv-left-page-margin-help">
+              Controls only the left edge of the printed page. The top, right, and bottom margins follow Page margins.
+            </p>
+          </div>
         </details>
         <details class="cv-entry-picker" id="cv-entry-picker">
           <summary>Choose individual entries <span id="cv-entry-count"></span></summary>
