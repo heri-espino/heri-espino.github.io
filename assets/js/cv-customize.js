@@ -57,6 +57,10 @@
   const sectionOrderList = document.getElementById("cv-section-order-list");
   const sectionOrderRows = Array.from(sectionOrderList?.querySelectorAll("[data-cv-order-item]") || []);
   const sectionOrderPresetButtons = Array.from(root.querySelectorAll("[data-cv-order-preset]"));
+  const datePositionToggle = document.getElementById("cv-date-position-toggle");
+  const datePositionPanel = document.getElementById("cv-date-position-panel");
+  const dateOffsetInput = document.getElementById("cv-date-offset");
+  const dateOffsetOutput = document.getElementById("cv-date-offset-value");
 
   if (
     Object.values(controls).some((element) => !element) ||
@@ -80,6 +84,10 @@
     !noEntriesButton ||
     !profileInput ||
     !profileParagraph ||
+    !datePositionToggle ||
+    !datePositionPanel ||
+    !dateOffsetInput ||
+    !dateOffsetOutput ||
     !sectionOrderList ||
     sectionOrderPresetButtons.length !== 2 ||
     sectionOrderRows.length !== sections.length
@@ -252,8 +260,11 @@
         for (const input of inputs) {
           const stored = saved[input.dataset[datasetKey]];
           if (typeof stored === "string" && stored.length <= 300) {
-            // Migrate the former published default without discarding other manually entered dates.
-            input.value = storageKey === graduationStorageKey && stored === "Dec 2026 (expected)" ? input.defaultValue : stored;
+            // Migrate both historical published defaults for completed degrees.
+            // Preserve deliberate, nondefault overrides (such as Jun 2027).
+            const legacyDefault =
+              stored === "Dec 2026 (expected)" || (input.dataset.cvGraduationInput === "data-science" && stored === "Dec 2027 (expected)");
+            input.value = storageKey === graduationStorageKey && legacyDefault ? input.defaultValue : stored;
           }
         }
       }
@@ -281,6 +292,40 @@
       // The live edited CV and printed PDF still work without storage.
     }
   };
+
+  // The date-gutter offset is a browser-local presentation preference.
+  // It moves only the date/location metadata block in Academic Europass Minimal.
+  const dateOffsetStorageKey = "cv-date-horizontal-offset-v1";
+  const syncDateOffset = () => {
+    const requested = Number(dateOffsetInput.value);
+    const offset = Number.isFinite(requested) ? Math.max(-8, Math.min(8, Math.round(requested))) : 0;
+    dateOffsetInput.value = String(offset);
+    dateOffsetOutput.textContent = (offset > 0 ? "+" : "") + offset + " mm";
+    dateOffsetInput.disabled = controls.template.value !== "europass-minimal";
+    root.style.setProperty("--cv-date-horizontal-offset", offset + "mm");
+  };
+  const restoreDateOffset = () => {
+    try {
+      const stored = window.localStorage.getItem(dateOffsetStorageKey);
+      const offset = stored === null ? 0 : Number(stored);
+      if (Number.isInteger(offset) && offset >= -8 && offset <= 8) dateOffsetInput.value = String(offset);
+    } catch (_error) {
+      // Storage disabled; the in-session control remains available.
+    }
+    syncDateOffset();
+  };
+  const persistDateOffset = () => {
+    try {
+      if (Number(dateOffsetInput.value) === 0) {
+        window.localStorage.removeItem(dateOffsetStorageKey);
+      } else {
+        window.localStorage.setItem(dateOffsetStorageKey, dateOffsetInput.value);
+      }
+    } catch (_error) {
+      // The visual adjustment remains active for this session.
+    }
+  };
+  restoreDateOffset();
 
   // Build checkboxes from existing Jekyll-rendered entries; do not duplicate data.
   // Checkbox changes affect both grouped and chronological views.
@@ -823,6 +868,7 @@
     syncSkillView();
     const order = controls.order.value;
     root.dataset.cvTemplate = controls.template.value;
+    syncDateOffset();
     syncSectionOrder();
     renderSectionOrderControls();
     updateSectionTitles();
@@ -974,6 +1020,16 @@
     requestAnimationFrame(() => renderPagedPreview());
   };
   panelToggle.addEventListener("click", () => setPanelOpen(settingsPanel.hidden));
+  datePositionToggle.addEventListener("click", () => {
+    const open = datePositionPanel.hidden;
+    datePositionPanel.hidden = !open;
+    datePositionToggle.setAttribute("aria-expanded", String(open));
+  });
+  dateOffsetInput.addEventListener("input", () => {
+    syncDateOffset();
+    persistDateOffset();
+    render();
+  });
 
   resetButton.addEventListener("click", () => {
     shortSkills = false;
@@ -1005,6 +1061,15 @@
       /* Storage disabled. */
     }
     controls.template.value = "minimal";
+    dateOffsetInput.value = "0";
+    datePositionPanel.hidden = true;
+    datePositionToggle.setAttribute("aria-expanded", "false");
+    try {
+      window.localStorage.removeItem(dateOffsetStorageKey);
+    } catch (_error) {
+      /* Storage disabled. */
+    }
+    syncDateOffset();
     controls.font.value = "site";
     controls.paper.value = "a4";
     viewDensity.reading = "balanced";

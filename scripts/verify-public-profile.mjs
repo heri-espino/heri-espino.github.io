@@ -38,7 +38,7 @@ assert.equal(catalog.person.public_profile, "https://heri-espino.github.io/about
 assert(catalog.person.education.length === 2, "Degree programs must come from public CV");
 assert.deepEqual(
   catalog.person.education.map((e) => e.date_display),
-  ["Aug 2023 — Dec 2026", "Aug 2021 — Dec 2026"],
+  ["Aug 2021 — Dec 2026", "Aug 2021 — Dec 2026"],
   "Both published degree dates must reflect December 2026 completion"
 );
 assert(catalog.person.research_interests.length >= 5);

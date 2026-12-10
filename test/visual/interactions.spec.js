@@ -581,7 +581,7 @@ test("CV sections collapse independently while the paper preview retains their e
   await expect(disclosures).toHaveCount(sectionCount);
 
   const education = page.locator('#cv-sections [data-cv-section="education"]');
-  await expect(education.locator(".cv-date")).toHaveText(["Aug 2023 — Dec 2026", "Aug 2021 — Dec 2026"]);
+  await expect(education.locator(".cv-date")).toHaveText(["Aug 2021 — Dec 2026", "Aug 2021 — Dec 2026"]);
   const details = education.locator("details.cv-details");
   await expect(details).toHaveAttribute("open", "");
   await details.locator("summary").click();
@@ -636,7 +636,7 @@ test("CV start and graduation dates can be independently edited, printed, rememb
   const actuarialStart = page.locator("#cv-graduation-start-actuarial-science");
   const dataScienceEnd = page.locator("#cv-graduation-data-science");
   const actuarialEnd = page.locator("#cv-graduation-actuarial-science");
-  await expect(dataScienceStart).toHaveValue("Aug 2023");
+  await expect(dataScienceStart).toHaveValue("Aug 2021");
   await expect(actuarialStart).toHaveValue("Aug 2021");
   await expect(dataScienceEnd).toHaveValue("Dec 2026");
   await expect(actuarialEnd).toHaveValue("Dec 2026");
@@ -650,7 +650,7 @@ test("CV start and graduation dates can be independently edited, printed, rememb
   const education = page.locator('#cv-document [data-cv-section="education"]');
   await expect(education.locator(".cv-date")).toHaveText(["Sep 2022 — Jun 2027 (expected)", "Feb 2021 — December 2027 — coursework complete"]);
   // Changes are presentation-only: original data-cv-date is retained for sorting.
-  await expect(education.locator("[data-cv-graduation-key]").first()).toHaveAttribute("data-cv-date", "Aug 2023 — Dec 2026");
+  await expect(education.locator("[data-cv-graduation-key]").first()).toHaveAttribute("data-cv-date", "Aug 2021 — Dec 2026");
 
   await page.locator("#cv-preview").click();
   const paper = page.locator("#cv-paged-preview");
@@ -698,11 +698,11 @@ test("CV start and graduation dates can be independently edited, printed, rememb
   await expect(education.locator(".cv-date").nth(1)).toHaveText("Feb 2021");
 
   await page.locator("#cv-reset").click();
-  await expect(dataScienceStart).toHaveValue("Aug 2023");
+  await expect(dataScienceStart).toHaveValue("Aug 2021");
   await expect(actuarialStart).toHaveValue("Aug 2021");
   await expect(dataScienceEnd).toHaveValue("Dec 2026");
   await expect(actuarialEnd).toHaveValue("Dec 2026");
-  await expect(education.locator(".cv-date")).toHaveText(["Aug 2023 — Dec 2026", "Aug 2021 — Dec 2026"]);
+  await expect(education.locator(".cv-date")).toHaveText(["Aug 2021 — Dec 2026", "Aug 2021 — Dec 2026"]);
   expect(await page.evaluate(() => localStorage.getItem("cv-graduation-text-v1"))).toBeNull();
   expect(await page.evaluate(() => localStorage.getItem("cv-graduation-start-text-v1"))).toBeNull();
 });
@@ -720,10 +720,10 @@ test("CV migrates the old default graduation text and preserves other saved date
   );
   await page.reload({ waitUntil: "networkidle" });
   const education = page.locator('#cv-document [data-cv-section="education"]');
-  await expect(education.locator(".cv-date")).toHaveText(["Aug 2023 — Jun 2027 (expected)", "Aug 2021 — Dec 2026"]);
+  await expect(education.locator(".cv-date")).toHaveText(["Aug 2021 — Jun 2027 (expected)", "Aug 2021 — Dec 2026"]);
   await page.locator("#cv-panel-toggle").click();
   await page.locator("#cv-graduation-editor > summary").click();
-  await expect(page.locator("#cv-graduation-start-data-science")).toHaveValue("Aug 2023");
+  await expect(page.locator("#cv-graduation-start-data-science")).toHaveValue("Aug 2021");
   await expect(page.locator("#cv-graduation-data-science")).toHaveValue("Jun 2027 (expected)");
   await page.locator("#cv-graduation-start-data-science").fill("Jan 2024");
   await expect(education.locator(".cv-date").first()).toHaveText("Jan 2024 — Jun 2027 (expected)");
@@ -1552,7 +1552,7 @@ test("CV Europass Minimal uses a rule-free date gutter and selectable Google Fon
     headingDisplay: "contents",
     dateLeft: true,
     border: "0px",
-    alignment: "right",
+    alignment: "left",
   });
   const heading = page.locator("#cv-sections .cv-details > summary").first();
   await expect(heading).toHaveCSS("border-bottom-width", "0px");
@@ -1582,7 +1582,7 @@ test("CV Europass Minimal uses a rule-free date gutter and selectable Google Fon
     headingDisplay: "contents",
     dateLeft: true,
     border: "0px",
-    alignment: "right",
+    alignment: "left",
   });
   await expect(page.locator(".cv-preview-paper-body h1").first()).toHaveCSS("font-family", /STIX Two Text/);
   expect(
@@ -1598,7 +1598,7 @@ test("CV Europass Minimal uses a rule-free date gutter and selectable Google Fon
     headingDisplay: "contents",
     dateLeft: true,
     border: "0px",
-    alignment: "right",
+    alignment: "left",
   });
   await expect(page.locator(".cv-preview-paper-body h1").first()).toHaveCSS("font-weight", "400");
   await expect(page.locator(".cv-preview-paper-body h1").first()).toHaveCSS("font-family", /STIX Two Text/);
@@ -1613,56 +1613,138 @@ test("CV Europass Minimal uses a rule-free date gutter and selectable Google Fon
   await expect(page.locator(".cv-preview-paper-body .cv-section > h2").first()).not.toHaveCSS("border-bottom-width", "0px");
 });
 
-test("CV Europass Minimal aligns its intro paragraph with the main entry column", async ({ page }) => {
+test("CV date margin control moves the Europass gutter and persists through preview and print", async ({ page }) => {
   await page.route("https://fonts.googleapis.com/css2?**", (route) =>
     route.fulfill({ contentType: "text/css", body: "/* deterministic webfont fixture */" })
   );
   await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
   await page.locator("#cv-panel-toggle").click();
-  await page.locator("#cv-template").selectOption("europass-minimal");
-  await expect(page.locator("#cv-font")).toHaveValue("stix-two-text");
 
-  const checkIntro = async (container) => {
-    const intro = container.locator(".cv-intro").first();
-    const measure = intro.locator(".cv-intro-content");
-    const profile = measure.locator(".cv-research-profile");
-    const contact = measure.locator(".cv-contact");
-    await expect(measure).toHaveCount(1);
-    await expect(profile).toHaveCSS("text-align", "justify");
-    await expect(contact).toHaveCSS("justify-content", "center");
-    await expect(contact.locator("a")).toHaveText(["heriberto.espinomo@udlap.mx", "LinkedIn", "GitHub", "ORCID", "Portfolio"]);
-    const metrics = await profile.evaluate((element) => {
-      const box = element.getBoundingClientRect();
-      const parent = element.closest("#cv-document, .cv-preview-paper-body");
-      const entry = parent.querySelector(".cv-entry");
-      const column = entry.querySelector(".cv-entry-heading > div").getBoundingClientRect();
-      const dates = entry.querySelector(".cv-meta").getBoundingClientRect();
+  const toggle = page.locator("#cv-date-position-toggle");
+  const panel = page.locator("#cv-date-position-panel");
+  const slider = page.locator("#cv-date-offset");
+  const output = page.locator("#cv-date-offset-value");
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await toggle.click();
+  await expect(panel).toBeVisible();
+  await expect(slider).toBeDisabled();
+
+  await page.locator("#cv-template").selectOption("europass-minimal");
+  await expect(slider).toBeEnabled();
+  await expect(slider).toHaveValue("0");
+  const translateX = (locator) => locator.evaluate((element) => new DOMMatrixReadOnly(getComputedStyle(element).transform).m41);
+  const sourceMeta = page.locator('#cv-document [data-cv-section="education"] [data-cv-record]').first().locator(".cv-meta");
+  expect(await translateX(sourceMeta)).toBeCloseTo(0, 2);
+
+  await slider.evaluate((element) => {
+    element.value = "5";
+    element.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  await expect(slider).toHaveValue("5");
+  await expect(output).toHaveText("+5 mm");
+  await expect.poll(() => translateX(sourceMeta)).toBeGreaterThan(15);
+  expect(await page.evaluate(() => localStorage.getItem("cv-date-horizontal-offset-v1"))).toBe("5");
+
+  await page.locator("#cv-preview").click();
+  const paperMeta = page.locator("#cv-paged-preview .cv-preview-paper-body [data-cv-record]").first().locator(".cv-meta");
+  await expect.poll(() => translateX(paperMeta)).toBeGreaterThan(15);
+
+  await page.reload({ waitUntil: "networkidle" });
+  await page.locator("#cv-panel-toggle").click();
+  await page.locator("#cv-date-position-toggle").click();
+  await page.locator("#cv-template").selectOption("europass-minimal");
+  await expect(page.locator("#cv-date-offset")).toHaveValue("5");
+  const reloadedMeta = page.locator('#cv-document [data-cv-section="education"] [data-cv-record]').first().locator(".cv-meta");
+  await expect.poll(() => translateX(reloadedMeta)).toBeGreaterThan(15);
+  await page.locator("#cv-preview").click();
+  const printMeta = page.locator("#cv-paged-preview .cv-preview-paper-body [data-cv-record]").first().locator(".cv-meta");
+
+  await page.emulateMedia({ media: "print" });
+  await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+  await expect.poll(() => translateX(printMeta)).toBeGreaterThan(15);
+  await page.emulateMedia({ media: "screen" });
+  await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+
+  await page.locator("#cv-reset").click();
+  await expect(page.locator("#cv-date-offset")).toHaveValue("0");
+  expect(await page.evaluate(() => localStorage.getItem("cv-date-horizontal-offset-v1"))).toBeNull();
+});
+
+test("CV Europass Minimal uses full paper margins for its intro and flush-left dates", async ({ page }) => {
+  await page.route("https://fonts.googleapis.com/css2?**", (route) =>
+    route.fulfill({ contentType: "text/css", body: "/* deterministic webfont fixture */" })
+  );
+  await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
+
+  const degrees = page.locator('#cv-document [data-cv-section="education"] .cv-date');
+  await expect(degrees).toHaveText(["Aug 2021 — Dec 2026", "Aug 2021 — Dec 2026"]);
+  await expect(page.locator("#cv-graduation-data-science")).toHaveValue("Dec 2026");
+  await expect(page.locator("#cv-graduation-actuarial-science")).toHaveValue("Dec 2026");
+
+  await page.locator("#cv-panel-toggle").click();
+  await page.locator("#cv-template").selectOption("europass-minimal");
+  const checkHeader = async (paper) => {
+    const intro = paper.locator(".cv-intro").first();
+    await expect(intro.locator(".cv-research-profile")).toHaveCSS("text-align", "justify");
+    await expect(intro.locator(".cv-contact")).toHaveCSS("justify-content", "center");
+    await expect(intro.locator(".cv-contact a")).toHaveText(["heriberto.espinomo@udlap.mx", "LinkedIn", "GitHub", "ORCID", "Portfolio"]);
+    const geometry = await intro.evaluate((node) => {
+      const body = node.closest(".cv-preview-paper-body");
+      const sheet = node.closest(".cv-preview-sheet");
+      const paperBox = sheet.getBoundingClientRect();
+      const style = getComputedStyle(sheet);
+      const leftMargin = paperBox.left + parseFloat(style.borderLeftWidth) + parseFloat(style.paddingLeft);
+      const rightMargin = paperBox.right - parseFloat(style.borderRightWidth) - parseFloat(style.paddingRight);
+      const header = node.getBoundingClientRect();
+      const profile = node.querySelector(".cv-research-profile").getBoundingClientRect();
+      const meta = body.querySelector(".cv-entry .cv-meta").getBoundingClientRect();
+      const main = body.querySelector(".cv-entry .cv-entry-heading > div").getBoundingClientRect();
+      const heading = body.querySelector(".cv-section > h2").getBoundingClientRect();
+      const contact = node.querySelector(".cv-contact").getBoundingClientRect();
+      const name = node.querySelector("h1").getBoundingClientRect();
       return {
-        leftError: Math.abs(box.left - column.left),
-        rightError: Math.abs(box.right - column.right),
-        dateGap: box.left - dates.right,
+        headerLeft: header.left - leftMargin,
+        headerRight: rightMargin - header.right,
+        profileLeft: profile.left - leftMargin,
+        profileRight: rightMargin - profile.right,
+        dateLeft: meta.left - leftMargin,
+        contentAlignment: main.left - heading.left,
+        nameCentered: (name.left + name.right) / 2 - (leftMargin + rightMargin) / 2,
+        contactCentered: (contact.left + contact.right) / 2 - (leftMargin + rightMargin) / 2,
       };
     });
-    expect(metrics.leftError).toBeLessThan(2);
-    expect(metrics.rightError).toBeLessThan(2);
-    expect(metrics.dateGap).toBeGreaterThan(0);
+    for (const [key, offset] of Object.entries(geometry)) {
+      expect(Math.abs(offset), key).toBeLessThan(3);
+    }
   };
 
-  await checkIntro(page.locator("#cv-document"));
   await page.locator("#cv-preview").click();
   const paper = page.locator("#cv-paged-preview .cv-preview-paper-body").first();
-  await checkIntro(paper);
-  await expect(paper.locator(".cv-intro h1")).toHaveCSS("font-family", /STIX Two Text/);
+  await checkHeader(paper);
   await page.locator("#cv-paper").selectOption("letter");
-  await checkIntro(paper);
+  await checkHeader(page.locator("#cv-paged-preview .cv-preview-paper-body").first());
   await page.locator("#cv-paper").selectOption("a4");
 
   await page.emulateMedia({ media: "print" });
   await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
-  await checkIntro(page.locator("#cv-paged-preview .cv-preview-paper-body").first());
-  await expect(page.locator("#cv-paged-preview .cv-intro h1").first()).toHaveCSS("font-family", /STIX Two Text/);
+  await checkHeader(page.locator("#cv-paged-preview .cv-preview-paper-body").first());
   await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
   await page.emulateMedia({ media: "screen" });
+});
+
+test("CV migrates the old Data Science expected date while preserving manual graduation edits", async ({ page }) => {
+  await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
+  await page.evaluate(() =>
+    localStorage.setItem(
+      "cv-graduation-text-v1",
+      JSON.stringify({
+        "data-science": "Dec 2027 (expected)",
+        "actuarial-science": "Dec 2026 (expected)",
+      })
+    )
+  );
+  await page.reload({ waitUntil: "networkidle" });
+  await expect(page.locator('#cv-document [data-cv-section="education"] .cv-date')).toHaveText(["Aug 2021 — Dec 2026", "Aug 2021 — Dec 2026"]);
 });
 
 test("CV Skills uses plain comma-separated categories and includes languages in every template", async ({ page }) => {

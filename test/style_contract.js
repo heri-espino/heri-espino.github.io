@@ -488,11 +488,12 @@ if (exists("_pages/cv.md")) {
   ) {
     failures.push("The CV must edit both degree dates, retain legacy completion preferences, and reset browser-local values safely.");
   }
-  // Edits affect display text only; both authentic enrollment start dates
-  // remain source-driven for sorting and research/application evidence.
+  // The owner-selected CV display ranges are canonical YAML defaults;
+  // browser-local edits remain independent presentation preferences.
   const educationSource = read("_data/cv.yml").split("    Education:")[1]?.split("    Professional Experience:")[0] || "";
-  if (!educationSource.includes("date: Aug 2023 — Dec 2026") || !educationSource.includes("date: Aug 2021 — Dec 2026")) {
-    failures.push("The graduation text editor must not silently rewrite published degree dates.");
+  const defaultEducationDates = educationSource.match(/date: Aug 2021 — Dec 2026/g) || [];
+  if (defaultEducationDates.length !== 2) {
+    failures.push("Both completed degree records must default to Aug 2021 — Dec 2026.");
   }
   // Three manuscripts remain under editorial consideration; the Elsevier journal
   // article is now explicitly published, not a pending submission.
@@ -524,8 +525,8 @@ if (exists("_pages/cv.md")) {
     failures.push("CV disclosures require animated open/close plus reduced-motion and print fallbacks.");
   }
   const degreeSource = read("_data/cv.yml");
-  if (!degreeSource.includes("date: Aug 2023 — Dec 2026") || !degreeSource.includes("date: Aug 2021 — Dec 2026")) {
-    failures.push("Both bachelor's degrees must indicate December 2026 completion.");
+  if ((degreeSource.match(/date: Aug 2021 — Dec 2026/g) || []).length !== 2) {
+    failures.push("Both bachelor's degrees must default to Aug 2021 — Dec 2026.");
   }
   // Closing settings must free the entire CV width, with no reserved rail.
   const nameAnchored = cvStyles.split("/* CV controls belong to the name/header, NOT the viewport.")[1] || "";
@@ -1853,8 +1854,8 @@ if (exists("_pages/cv.md")) {
   }
 }
 
-// Academic Europass Minimal keeps STIX Two Text, with the research paragraph
-// aligned to the entry column and the name/contact links centered.
+// Academic Europass Minimal keeps STIX Two Text; the header uses the full
+// paper measure, while the record dates extend left of the centered text.
 {
   const renderer = read("_includes/cv/render.liquid");
   const script = read("assets/js/cv-customize.js");
@@ -1867,16 +1868,27 @@ if (exists("_pages/cv.md")) {
     !script.includes('? "stix-two-text" : controls.font.value;') ||
     !script.includes('controls.font.value = "stix-two-text";') ||
     !css.includes('--cv-font-stack: "STIX Two Text", Georgia, "Times New Roman", serif;') ||
-    !css.includes("--cv-intro-inset: calc(var(--cv-date-column) + var(--cv-column-gap));") ||
     !css.includes('.cv-page[data-cv-template="europass-minimal"][data-cv-preview="reading"] .cv-intro {\n  padding-right: 0;\n}') ||
-    !css.includes("width: calc(100% - var(--cv-intro-inset));") ||
-    !css.includes("margin: 0.65rem 0 0 var(--cv-intro-inset);") ||
+    !css.includes("width: 111.111111%;") ||
+    !css.includes("width: 105.555556%;") ||
+    !css.includes("grid-template-columns: minmax(0, 27.052632%) minmax(0, 1fr) !important;") ||
+    !css.includes("margin: 0.65rem 0 0;") ||
+    !css.includes("text-align: left !important;") ||
     !css.includes("text-align: justify;") ||
     !css.includes("text-align-last: left;") ||
-    !css.includes("justify-content: center;")
+    !css.includes("justify-content: center;") ||
+    !script.includes('stored === "Dec 2027 (expected)"') ||
+    !renderer.includes('id="cv-date-position-toggle"') ||
+    !renderer.includes('id="cv-date-position-panel"') ||
+    !renderer.includes('id="cv-date-offset"') ||
+    !script.includes('const dateOffsetStorageKey = "cv-date-horizontal-offset-v1";') ||
+    !script.includes('root.style.setProperty("--cv-date-horizontal-offset"') ||
+    !script.includes('dateOffsetInput.addEventListener("input"') ||
+    !script.includes("window.localStorage.removeItem(dateOffsetStorageKey)") ||
+    !css.includes("transform: translateX(var(--cv-date-horizontal-offset, 0mm));")
   ) {
     failures.push(
-      "Academic Europass Minimal must use STIX Two Text and align its justified intro to the entry content column without reserved header padding."
+      "Academic Europass Minimal must use STIX Two Text, a full-width justified introduction and an adjustable left-aligned date gutter."
     );
   }
 }

@@ -3558,8 +3558,9 @@
   margin-block: 0.75rem;
 }
 
-/* Academic Europass Minimal: center the name and contact links, but align
-   the research paragraph exactly with the right-hand entry content column. */
+/* Academic Europass Minimal: the introductory paragraph, centered name,
+   and contact links occupy the full paper content width. The main CV records
+   retain their narrower, centered 90% paper measure. */
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-intro-content {
   width: 100%;
   max-width: none;
@@ -3576,14 +3577,61 @@
   text-align: center;
 }
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-research-profile {
-  --cv-intro-inset: calc(var(--cv-date-column) + var(--cv-column-gap));
-  width: calc(100% - var(--cv-intro-inset));
+  width: 100%;
   max-width: none;
-  margin: 0.65rem 0 0 var(--cv-intro-inset);
+  margin: 0.65rem 0 0;
   box-sizing: border-box;
   text-align: justify;
   text-justify: inter-word;
   text-align-last: left;
 }
-/* Narrow screens keep the same date-gutter relationship; the responsive
-   date-column and gap variables determine the remaining content measure. */
+
+/* Dates are flush-left in their gutter, in reading, paper-preview and print. */
+.cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-entry-heading .cv-meta {
+  align-items: flex-start;
+  text-align: left !important;
+  transform: translateX(var(--cv-date-horizontal-offset, 0mm));
+}
+
+.cv-date-position-control {
+  margin-block: 0.75rem;
+}
+.cv-date-position-panel {
+  margin-top: 0.55rem;
+  padding: 0.65rem 0;
+}
+.cv-date-position-panel label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-weight: 600;
+}
+.cv-date-position-panel output {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cv-date-position-panel input[type="range"] {
+  width: 100%;
+  margin: 0.6rem 0 0.25rem;
+  accent-color: var(--cv-accent);
+}
+
+/* The paper-body width is 90% of the physical content box. Expand only its
+   heading by 1/0.9, giving the name, contact links and introductory paragraph
+   exactly the left/right margins selected in the Print settings. */
+.cv-page[data-cv-template="europass-minimal"] .cv-preview-paper-body .cv-intro {
+  width: 111.111111%;
+  max-width: none;
+  margin-left: -5.555556%;
+}
+
+/* Reach the physical left margin with the date gutter without moving the main
+   entry text: the expanded row is 95% of the sheet, starting at its left edge.
+   27.052632% of this row = the original 5% paper inset + 23% of the 90%
+   centered record width. Apply to both A4 and Letter, preview and native print. */
+.cv-page[data-cv-template="europass-minimal"] .cv-preview-paper-body :is(.cv-entry, .cv-compact-entry) {
+  width: 105.555556%;
+  margin-left: -5.555556%;
+  grid-template-columns: minmax(0, 27.052632%) minmax(0, 1fr) !important;
+}
