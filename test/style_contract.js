@@ -318,7 +318,7 @@ if (exists("_pages/cv.md")) {
   if (
     !cvRenderer.includes("language.values | escape") ||
     !cvScriptNormalized.includes('"Professional Experience", "Programming Experience", "Academic Experience"') ||
-    !cvScript.includes('"Education", "Credentials", "Schools"') ||
+    !cvScriptNormalized.includes('"Education", "Credentials", "Schools"') ||
     cvScript.includes('"Volunteering",')
   ) {
     failures.push("Europass must preserve reported overall language levels and prioritize work before education.");
@@ -1163,7 +1163,7 @@ if (exists("_pages/cv.md")) {
     !cvRenderer.includes("title == 'Manuscripts'") ||
     !cvScriptNormalized.includes('"Completed Research": "Completed Research"') ||
     !cvScriptNormalized.includes('"Working Drafts & Notes": "Working Drafts & Notes"') ||
-    !cvScriptNormalized.includes('"Manuscripts": "Manuscripts"')
+    !cvScriptNormalized.includes('Manuscripts: "Manuscripts"')
   ) {
     failures.push("Submitted, completed and working research must remain separate printable and selectable CV sections.");
   }
