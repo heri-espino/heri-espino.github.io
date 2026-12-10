@@ -93,7 +93,7 @@ jobs:
       - name: Install Playwright browser 🧪
         run: npx playwright install --with-deps chromium webkit
 
-      - name: Run visual parity checks 👀
+      - name: Run Distill visual parity checks 👀
         env:
           BASELINE_URL: http://127.0.0.1:4100
           NO_WEBSERVER: "1"
@@ -138,7 +138,9 @@ jobs:
             exit 1
           fi
 
-          npm run test:visual -- --reporter=line
+          # The personal site intentionally diverges from the stock theme on its home, projects, publications, and repositories pages.
+          # CV has a dedicated browser workflow; this upstream comparison is limited to the shared Distill integration surface.
+          npx playwright test --config=test/visual/playwright.config.js test/visual/distill.spec.js --reporter=line
 
       - name: Upload Playwright report 📄
         if: always()
