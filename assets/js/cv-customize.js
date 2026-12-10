@@ -252,8 +252,12 @@
         for (const input of inputs) {
           const stored = saved[input.dataset[datasetKey]];
           if (typeof stored === "string" && stored.length <= 300) {
-            // Migrate the former published default without discarding other manually entered dates.
-            input.value = storageKey === graduationStorageKey && stored === "Dec 2026 (expected)" ? input.defaultValue : stored;
+            // Migrate both historical published defaults for completed degrees.
+            // Preserve deliberate, nondefault overrides (such as Jun 2027).
+            const legacyDefault =
+              stored === "Dec 2026 (expected)" ||
+              (input.dataset.cvGraduationInput === "data-science" && stored === "Dec 2027 (expected)");
+            input.value = storageKey === graduationStorageKey && legacyDefault ? input.defaultValue : stored;
           }
         }
       }
