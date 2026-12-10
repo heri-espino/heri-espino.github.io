@@ -25,15 +25,26 @@ jobs:
         run: |
           set -euo pipefail
 
-          mapfile -t open_branches < <(
+          open_branches_output="$(
             gh api --paginate "repos/${REPOSITORY}/pulls?state=open&per_page=100" \
-              --jq '.[].head.ref' | sort -u
-          )
+              --jq '.[].head.ref'
+          )"
+          merged_branches_output="$(
+            gh api --paginate "repos/${REPOSITORY}/pulls?state=closed&per_page=100" \
+              --jq '.[] | select(.merged_at != null) | .head.ref'
+          )"
 
+          open_branches=()
+          if [[ -n "${open_branches_output}" ]]; then
+            mapfile -t open_branches <<< "${open_branches_output}"
+          fi
+
+          branches_to_delete=()
           mapfile -t branches_to_delete < <(
             {
-              gh api --paginate "repos/${REPOSITORY}/pulls?state=closed&per_page=100" \
-                --jq '.[] | select(.merged_at != null) | .head.ref'
+              if [[ -n "${merged_branches_output}" ]]; then
+                printf '%s\n' "${merged_branches_output}"
+              fi
               # These closed, unmerged branches were reviewed and superseded.
               printf '%s\n' \
                 "feat/smoothness-integrated-trend-distances-draft" \
@@ -55,7 +66,7 @@ jobs:
                 ;;
             esac
 
-            if printf '%s\n' "${open_branches[@]}" | grep -Fqx -- "${branch}"; then
+            if printf '%s\n' "${open_branches[@]:-}" | grep -Fqx -- "${branch}"; then
               echo "Preserving branch with an open pull request: ${branch}"
               skipped=$((skipped + 1))
               continue
