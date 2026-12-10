@@ -646,3 +646,12 @@ The owner has **explicitly corrected and superseded** the older handoff's assert
 - The date-margin slider ranges from −8 mm to +8 mm, defaults to 0 mm, and is enabled only for Academic Europass Minimal. Negative values move the metadata block left; positive values move it right. Persist only in the current browser under `cv-date-horizontal-offset-v1`; reset removes the key.
 - CSS variable `--cv-date-horizontal-offset` moves only `.cv-meta`. Preserve the main entry text alignment, section headings, centered full-width header, and page-margin controls. The offset must be identical in reading, A4/Letter paper preview, and native print.
 - The broken-link-site and accessibility workflows use the same pinned runner/runtime as deployment: Ubuntu 24.04 and Ruby 3.3.5. Do not pair Ruby 3.2.2 with `ubuntu-latest`, whose current runner image no longer provides that old patch release.
+
+## 2026-12-10 — Repository branch cleanup
+
+- The reviewed branch inventory and cleanup policy are recorded in `docs/BRANCH_CLEANUP.md`.
+- `.github/workflows/prune-merged-pr-branches.yml` removes refs for merged PRs and the three explicitly reviewed superseded branches (#14, #29, #78). It preserves `main`, `gh-pages`, and every branch referenced by an open PR.
+- PR #14's unique older mathematical draft, synthetic illustration, and handoff are archived under `docs/archive/` and `assets/img/portfolio/smoothness-integrated-trend-distances-pr14.svg` before its branch is pruned.
+- PR #29's research-discovery material and PR #78's handwritten-trend preview generator/assets are already superseded by the current `main` versions.
+- PR #56 remains open and is intentionally preserved. Do not merge or delete its branch as part of this cleanup.
+- PR #107 is a concurrent, open CV header-alignment follow-up on the same branch name as merged PR #106. Preserve it; do not merge or delete it until the owner confirms whether the header should align with the main text column or span the full paper width.

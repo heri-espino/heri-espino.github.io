@@ -1,0 +1,90 @@
+name: Prune merged pull-request branches
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/prune-merged-pr-branches.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  prune:
+    name: Prune merged and reviewed superseded branches
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Delete eligible branch refs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          open_branches_output="$(
+            gh api --paginate "repos/${REPOSITORY}/pulls?state=open&per_page=100" \
+              --jq '.[].head.ref'
+          )"
+          merged_branches_output="$(
+            gh api --paginate "repos/${REPOSITORY}/pulls?state=closed&per_page=100" \
+              --jq '.[] | select(.merged_at != null) | .head.ref'
+          )"
+
+          open_branches=()
+          if [[ -n "${open_branches_output}" ]]; then
+            mapfile -t open_branches <<< "${open_branches_output}"
+          fi
+
+          branches_to_delete=()
+          mapfile -t branches_to_delete < <(
+            {
+              if [[ -n "${merged_branches_output}" ]]; then
+                printf '%s\n' "${merged_branches_output}"
+              fi
+              # These closed, unmerged branches were reviewed and superseded.
+              printf '%s\n' \
+                "feat/smoothness-integrated-trend-distances-draft" \
+                "feat/research-discoverability-and-agent-index" \
+                "feat/handwritten-trend-pdf-previews"
+            } | sort -u
+          )
+
+          deleted=0
+          skipped=0
+          for branch in "${branches_to_delete[@]}"; do
+            [[ -n "${branch}" ]] || continue
+
+            case "${branch}" in
+              main|gh-pages)
+                echo "Preserving permanent branch: ${branch}"
+                skipped=$((skipped + 1))
+                continue
+                ;;
+            esac
+
+            if printf '%s\n' "${open_branches[@]:-}" | grep -Fqx -- "${branch}"; then
+              echo "Preserving branch with an open pull request: ${branch}"
+              skipped=$((skipped + 1))
+              continue
+            fi
+
+            if gh api --silent --method DELETE "repos/${REPOSITORY}/git/refs/heads/${branch}"; then
+              echo "Deleted: ${branch}"
+              deleted=$((deleted + 1))
+            else
+              echo "::warning::Could not delete ${branch}; it may already be absent or protected."
+              skipped=$((skipped + 1))
+            fi
+          done
+
+          {
+            echo "## Branch cleanup"
+            echo "- Deleted: ${deleted}"
+            echo "- Preserved/skipped: ${skipped}"
+            echo "- Preserved open pull-request branches: ${open_branches[*]:-none}"
+            echo "- Permanent refs preserved: main, gh-pages"
+          } >> "${GITHUB_STEP_SUMMARY}"
