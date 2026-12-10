@@ -4,7 +4,7 @@
 
 ## Original page source
 
-`````text
+```text
 ---
 layout: portfolio-item
 permalink: /papers/smoothness-integrated-trend-distances.html
@@ -109,4 +109,4 @@ The note proposes agricultural monitoring using vegetation indices such as NDMI,
 
 **Source note:** *Smoothness-Integrated Trend Distances with Nonzero Difference Drift: Mathematical Formulation and Numerical Implications* (five-page working research note supplied October 2026). The full PDF is not yet hosted as a public website asset.
 
-`````
+```
