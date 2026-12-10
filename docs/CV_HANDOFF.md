@@ -22,7 +22,7 @@ User-selected options (client-side and independent of Jekyll):
 **Harvard-inspired** means an independent conservative academic style. It
 is neither official nor endorsed by Harvard University.
 
-Chronology uses the *start* date of a range (e.g., an Aug 2023--Dec 2026
+Chronology uses the _start_ date of a range (e.g., an Aug 2023--Dec 2026
 expected degree sorts as Aug 2023). Month/year values have month precision;
 unknown dates are last. Undated Technical Skills and Languages remain at
 the end of the chronological view. No JavaScript means the YAML grouped view
@@ -86,7 +86,7 @@ includes AbaQuant, ProximityGraphs, OpenAI Python SDK, Docling Math and
 AwesomeFigures. Their URLs and descriptions are grounded in existing project
 pages. Docling Math and AwesomeFigures have no invented start dates.
 
-Research includes the Springer Nature *SN Computer Science* manuscript
+Research includes the Springer Nature _SN Computer Science_ manuscript
 **When Do Activation-Patching Effects Add Up? Evidence from Controlled CNNs**
 (currently under review), and separately lists relevant UDLAP internal reports
 and the WTI Bayesian uncertainty draft from the supplied LaTeX source.
@@ -203,7 +203,6 @@ screen and A4/Letter previews. Remote favicon availability may change;
 consider vendoring individually verified logo files if the site needs
 offline-deterministic printing.
 
-
 ## Paginated on-screen CV preview and Trend Estimation library (2026-10-27)
 
 The paper preview is now rendered as individually numbered A4 or US Letter
@@ -236,7 +235,6 @@ paper sizes, all five templates, chronological/grouped layout, entries hidden,
 text-size/margin switches and the print-only source document. Confirm that
 the browser printout does not duplicate the generated preview sheets.
 
-
 ## Europass-inspired option (2026-10-28)
 
 Added `Europass-inspired · European CV` to the existing template selector,
@@ -263,7 +261,6 @@ compare chronological and grouped views, verify per-entry filtering,
 and exercise custom accent and font overrides. The site's existing
 Jekyll/style-contract tests should remain unchanged except for added
 template assertions.
-
 
 ## Collapsible CV sidebar (2026-10-28)
 
@@ -376,8 +373,8 @@ certificate links. Descriptive bullets have been removed for the University of
 Pennsylvania corporate-finance and IESE storytelling credentials, as requested.
 
 Two first-author journal manuscripts have distinct current statuses:
-Elsevier / *Discrete Applied Mathematics* (LAGOS special issue) and Elsevier /
-*Computational Geometry* (**Under Revision**). Neither is marked as accepted or published.
+Elsevier / _Discrete Applied Mathematics_ (LAGOS special issue) and Elsevier /
+_Computational Geometry_ (**Under Revision**). Neither is marked as accepted or published.
 Organization logo matching includes Elsevier and new credential issuers.
 The manuscript names (rather than shortened subtitles) remain visible in the
 CV, alongside their existing portfolio and PDF links.
@@ -425,8 +422,8 @@ reading and print, and the deleted Matrix Theory record is not displayed.
 
 ## Featured PLS trend-distance working draft (2026-10-28)
 
-- Source supplied in this chat: five-page October 2026 PDF, *Smoothness-Integrated
-  Trend Distances with Nonzero Difference Drift*. Its first-page header states
+- Source supplied in this chat: five-page October 2026 PDF, _Smoothness-Integrated
+  Trend Distances with Nonzero Difference Drift_. Its first-page header states
   **RESEARCH NOTE / WORKING DRAFT**; it contains no journal-submission claim.
 - The note belongs to **Working Drafts & Ongoing Research** below Submitted
   Manuscripts. Its `importance: 1` puts it first among working-draft items.
@@ -454,13 +451,13 @@ The user supplied five distinct PDFs; each now has its own public portfolio
 page and a CV Research record. **None has been newly marked as submitted,
 accepted, or under review merely because it uses a journal template.**
 
-| Uploaded source | Portfolio slug | Verified document type / scope |
-|---|---|---|
-| `EspinoMontelongo-2026-Forecast_Optimal_Smoothness.pdf` (13 pages) | `dynamic-forecast-optimal-smoothness` | Manuscript draft by Heriberto; forecast-loss minima tracking, branch decisions; mixed results; template journal metadata are placeholders |
-| `sncs_main.pdf` (19 pages) | `smoothness-indexed-pls-python` | Coauthored manuscript draft (Heriberto Espino-Montelongo and Daniela Cortés-Toto); Python PLS smoothness and 80,640-record numerical benchmark; submission not verified |
-| `remef_blinded_draft.pdf` (17 pages) | `posterior-integration-volatility-wti-asian-options` | Blinded bilingual manuscript draft; posterior-integrated vs historical/lagged implied volatility WTI APO pricing; no public byline inferred or PDF hosted |
-| `componentwise_knn_isomap_lecture.pdf` (53 slides) | `componentwise-knn-isomap-lecture` | Mathematical lecture of EXP-010/011 and proposed EXP-013; not a research article and not an implemented optimized placement method |
-| `maxcut_sdp_eva_rounding_tutorial (1).pdf` (7 pages) | `maxcut-sdp-eva-clustering-tutorial` | Research tutorial on Max-Cut SDP, EVA, and rounding, with Max-k-Cut distinguished; no new peer-reviewed claim |
+| Uploaded source                                                    | Portfolio slug                                       | Verified document type / scope                                                                                                                                          |
+| ------------------------------------------------------------------ | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `EspinoMontelongo-2026-Forecast_Optimal_Smoothness.pdf` (13 pages) | `dynamic-forecast-optimal-smoothness`                | Manuscript draft by Heriberto; forecast-loss minima tracking, branch decisions; mixed results; template journal metadata are placeholders                               |
+| `sncs_main.pdf` (19 pages)                                         | `smoothness-indexed-pls-python`                      | Coauthored manuscript draft (Heriberto Espino-Montelongo and Daniela Cortés-Toto); Python PLS smoothness and 80,640-record numerical benchmark; submission not verified |
+| `remef_blinded_draft.pdf` (17 pages)                               | `posterior-integration-volatility-wti-asian-options` | Blinded bilingual manuscript draft; posterior-integrated vs historical/lagged implied volatility WTI APO pricing; no public byline inferred or PDF hosted               |
+| `componentwise_knn_isomap_lecture.pdf` (53 slides)                 | `componentwise-knn-isomap-lecture`                   | Mathematical lecture of EXP-010/011 and proposed EXP-013; not a research article and not an implemented optimized placement method                                      |
+| `maxcut_sdp_eva_rounding_tutorial (1).pdf` (7 pages)               | `maxcut-sdp-eva-clustering-tutorial`                 | Research tutorial on Max-Cut SDP, EVA, and rounding, with Max-k-Cut distinguished; no new peer-reviewed claim                                                           |
 
 `_pages/papers.md` now has just two stages: **Submitted Manuscripts** first,
 then **Working Drafts & Ongoing Research**. The existing smoothness-integrated
@@ -500,7 +497,7 @@ run `node scripts/audit-cv-organization-logos.mjs` for updated counts.
   logo rule. Generic labels for software, independent research, research
   draft and a volunteer role deliberately retain neutral fallback icons.
 - Many existing recognizable universities still use `google.com/s2`
-  favicons. These are *mapped* but not verified high-resolution logo art;
+  favicons. These are _mapped_ but not verified high-resolution logo art;
   see the audit for the list and future source-quality improvement priorities.
 - Preserve organization-only icons; do not put logos ahead of positions,
   languages, skills or manuscript titles. Verify screen and print views.
@@ -516,14 +513,14 @@ For **each of these six documents**, two images were actually rendered from
 the uploaded PDF and committed as optimized AVIF assets under
 `assets/img/portfolio/pdf-page-shots/`:
 
-| Portfolio slug | Uploaded PDF | Card figure screenshot | Detail page screenshot |
-| --- | --- | --- | --- |
-| `smoothness-integrated-trend-distances` | `trend_comparison_two_column(3).pdf` | Page 4: rolling-window distance figure | Page 1 |
-| `dynamic-forecast-optimal-smoothness` | `EspinoMontelongo-2026-Forecast_Optimal_Smoothness.pdf` | Page 10: tracked forecast-loss analyses | Page 1 |
-| `smoothness-indexed-pls-python` | `sncs_main.pdf` | Page 15: real-series trend figures | Page 1 |
-| `posterior-integration-volatility-wti-asian-options` | `remef_blinded_draft.pdf` | Page 9: posterior integration panels | Page 1 |
-| `componentwise-knn-isomap-lecture` | `componentwise_knn_isomap_lecture.pdf` | Slide 29: five-rings method gallery | Slide 1 |
-| `maxcut-sdp-eva-clustering-tutorial` | `maxcut_sdp_eva_rounding_tutorial (1).pdf` | Page 1: graph cut example | Page 1 |
+| Portfolio slug                                       | Uploaded PDF                                            | Card figure screenshot                  | Detail page screenshot |
+| ---------------------------------------------------- | ------------------------------------------------------- | --------------------------------------- | ---------------------- |
+| `smoothness-integrated-trend-distances`              | `trend_comparison_two_column(3).pdf`                    | Page 4: rolling-window distance figure  | Page 1                 |
+| `dynamic-forecast-optimal-smoothness`                | `EspinoMontelongo-2026-Forecast_Optimal_Smoothness.pdf` | Page 10: tracked forecast-loss analyses | Page 1                 |
+| `smoothness-indexed-pls-python`                      | `sncs_main.pdf`                                         | Page 15: real-series trend figures      | Page 1                 |
+| `posterior-integration-volatility-wti-asian-options` | `remef_blinded_draft.pdf`                               | Page 9: posterior integration panels    | Page 1                 |
+| `componentwise-knn-isomap-lecture`                   | `componentwise_knn_isomap_lecture.pdf`                  | Slide 29: five-rings method gallery     | Slide 1                |
+| `maxcut-sdp-eva-clustering-tutorial`                 | `maxcut_sdp_eva_rounding_tutorial (1).pdf`              | Page 1: graph cut example               | Page 1                 |
 
 The card uses `image: ...-figure.avif`; the opened portfolio detail
 uses `detail_image: ...-first.avif`. These are actual screenshots from
@@ -573,6 +570,7 @@ The 4.3-em wide-wordmark CSS override was removed.
 
 Five open-source libraries in **Programming Experience** are now visibly
 credited to their author/coauthor and given named organization/project lines:
+
 - **AbaQuant:** Author & Lead Developer; original SVG stylizes A and Q
   as a mathematical-finance identity.
 - **ProximityGraphs:** Co-author & Maintainer; SVG proximity/empty-region
@@ -599,14 +597,15 @@ layouts; test locally served SVG/WebP URLs, fallback icons, and
 ## Four core fields on event-based CV entries (2026-10-28)
 
 All **94 event-based records** now expose the same four core facts:
+
 1. **Name** (canonical degree/project/manuscript/credential title, visible for
    authored Python libraries instead of obscured by their subtitles).
 2. **Role or category** (position, activity, award category, etc.).
 3. **Organization/institution** when a real affiliation exists, or a neutral
    **context** (such as "Mathematical research tutorial") when there is none.
-   A context is *not* presented as an institution and gets no logo.
+   A context is _not_ presented as an institution and gets no logo.
 4. **Date** (issue date, attendance range, or explicitly marked missing).
-   
+
 The document's descriptive highlights are **optional additional information**
 and remain unchanged. Notably, no course-description bullets were recreated
 for "Introduction to Corporate Finance" or "The Art of Storytelling", which
@@ -635,6 +634,7 @@ The owner uploaded the original PDFs directly under `papers/` and explicitly
 requested the naming scheme `EspinoMontelongo-2026-Short_title.pdf`.
 
 The six canonical public PDF paths are:
+
 - `papers/EspinoMontelongo-2026-Trend_Distances.pdf`
 - `papers/EspinoMontelongo-2026-Forecast_Optimal_Smoothness.pdf`
 - `papers/EspinoMontelongo-2026-PLS_Python.pdf`
@@ -757,9 +757,9 @@ institutional logos, and optional CV section toggles. Both sections use the
 full-width research-entry layout rather than a condensed credential grid.
 
 The owner specified submission/reference months:
-  Unit-Region Factorization: **Jun 2026**
-  Stepping–Stone: **Aug 2026**
-  When Do Activation-Patching Effects Add Up?: **Oct 2026**
+Unit-Region Factorization: **Jun 2026**
+Stepping–Stone: **Aug 2026**
+When Do Activation-Patching Effects Add Up?: **Oct 2026**
 
 These are synchronized in `_data/cv.yml` and the matching
 `display_date` front matter of the three `_pages/papers/*.md`
@@ -777,8 +777,9 @@ label. `test/style_contract.js` guards the 11+8 split, the three dates
 on both pages, and the missing Springer organization hyperlink.
 
 ## AbaQuant coauthored technical article (2026-10-28)
-- Publication: *AbaQuant. Finanzas matemáticas, valuación y gestión del riesgo*, **26 October 2026**, `La Catarina`, UDLAP / IMEF Universitario; verified authors **Heriberto Espino Montelongo and Owen Paredes Conde**. Original: https://lacatarina.udlap.mx/2026/10/abaquant-finanzas-matematicas-valuacion-y-gestion-del-riesgo/
-- Unlike institutional coverage *about* the author, this is an article **written by** the author. Remove its old `_data/press.yml` entry, add a separate `Published Articles & Technical Writing` category **below** Working Drafts on `/papers/`. Do not classify it as a peer-reviewed manuscript.
+
+- Publication: _AbaQuant. Finanzas matemáticas, valuación y gestión del riesgo_, **26 October 2026**, `La Catarina`, UDLAP / IMEF Universitario; verified authors **Heriberto Espino Montelongo and Owen Paredes Conde**. Original: https://lacatarina.udlap.mx/2026/10/abaquant-finanzas-matematicas-valuacion-y-gestion-del-riesgo/
+- Unlike institutional coverage _about_ the author, this is an article **written by** the author. Remove its old `_data/press.yml` entry, add a separate `Published Articles & Technical Writing` category **below** Working Drafts on `/papers/`. Do not classify it as a peer-reviewed manuscript.
 - Public detail page: `_pages/articles/abaquant-finanzas-matematicas.md` → `/articles/abaquant-finanzas-matematicas.html`. Links to the authoritative published article and official AbaQuant repository.
 - CV: separate `Published Articles & Technical Writing` group after Research, coauthor role and publication links. No change to manuscript publication statuses or 3-submitted/13-working-draft counts.
 - Preview: user's directly uploaded 1659×747 publisher image resized to 900×405 and encoded AVIF. Committed at `assets/img/portfolio/abaquant-la-catarina-article.avif`, Git SHA `9c5b3594077bbbea9f0ec73f0d0eb5cd275ab3ca` checked against the local transformed upload. Used for both card preview and article detail view, not the old generic AbaQuant documentation graphic.
@@ -847,12 +848,13 @@ Switching to Europass selects grouped sections by default, but users may
 still choose chronological sorting explicitly.
 
 Records use the EU-style **date-left / position-and-employer-right** layout.
-Language skills display native Spanish and other languages' *reported
-overall CEFR level*; no listening/reading/speaking/writing subskill levels
+Language skills display native Spanish and other languages' _reported
+overall CEFR level_; no listening/reading/speaking/writing subskill levels
 are invented. The presentation does not claim to be an EU-issued Europass CV:
 for certified Europass output, the official builder remains linked.
 
 Official references:
+
 - https://europass.europa.eu/en/create-europass-cv
 - https://www.eeas.europa.eu/sites/default/files/documents/2025/Europass-cv-en%20template_0.pdf
 
@@ -879,7 +881,7 @@ This is a CSS-only change scoped to `@media screen` and `data-cv-preview="readin
 - The latest factual comparison source is `heri-espino/heri-latex`, especially
   `Curriculum Vitae/Legacy/260826-activities-names/Heriberto_Espino_Montelongo.tex`
   and `Curriculum Vitae/290913-skills/Heriberto_Espino_Montelongo.tex`.
-  The *site* YAML remains canonical; older CVs are supporting evidence, not an
+  The _site_ YAML remains canonical; older CVs are supporting evidence, not an
   instruction to overwrite contemporary research classifications or public links.
 - Each description should demonstrate **one specific method or skill plus evidence
   of its application** (for example, "Data engineering: built Dockerized Airflow
@@ -1001,7 +1003,7 @@ reading mode and print preview (A4/Letter) and run the source contract.
   its collapsible directory and may not open the accordion programmatically.
 - **User-provided mark:** `assets/img/cv-organizations/preety-good-quantum.webp`
   is a 96×96 WebP optimization of the 400×400 uploaded navy Q emblem;
-  it is *not* an AbaQuant mark. Its organization-logo match precedes the
+  it is _not_ an AbaQuant mark. Its organization-logo match precedes the
   generic UDLAP rule, preserving the correct logo on the Leadership entry.
 - **AbaQuant:** A canonical icon from `AbaQuant/AbaQuant/docs/_static/q_dark.png`
   replaces the generic CV-only `abaquant.svg` logo mapping. The old SVG is retained
@@ -1015,7 +1017,7 @@ reading mode and print preview (A4/Letter) and run the source contract.
   alt text because the links retain visible accessible labels.
 - **CIMAT:** The independent latent-risk research was presented at the XXIV
   School of Probability and Statistics; the Research record now has a
-  *Presented at ... CIMAT* organization line so the existing CIMAT logo
+  _Presented at ... CIMAT_ organization line so the existing CIMAT logo
   appears without misrepresenting CIMAT as the site where research began.
 - **Programming dates:** Trend Estimation's original repository creation
   `2026-05-25` supports `May 2026 — Present`. User supplied
@@ -1038,7 +1040,7 @@ tests and handoff; no research classifications were changed.
   Its CV Research entry now also includes a labeled `SSRN` link.
 - The owner also supplied an Elsevier Author Hub manuscript tracking URL
   for Unit-Region Factorization (UUID-bearing link). It appears as a
-  `Track submission` CV link and a *secondary* `resource_url` on the
+  `Track submission` CV link and a _secondary_ `resource_url` on the
   canonical paper detail page, preserving the local PDF as primary.
 - These are distinct functions: SSRN hosts a preprint; the Elsevier
   tracker displays submission progress. Neither changes the original
@@ -1055,12 +1057,12 @@ tests and handoff; no research classifications were changed.
 
 At the owner's request, replace generic sample-size/longitudinal/measurement labels in `_data/cv.yml` with specific statistical operations. Preserve the study identities, dates, URLs, cohorts and observational/noncausal framing in their individual paper pages.
 
-| Study | CV method and interpretation |
-| --- | --- |
-| Student Engagement and Adaptation | Five-state classification; nine pre-specified sensitivity definitions of performance/context (already detailed in the paper page) |
-| Instructor Grade Heterogeneity | Kolmogorov–Smirnov distances to cluster instructors by observed grade distributions; the owner explicitly supplied this method, replacing the former *planned* distributional-distance statement in the paper metadata |
-| Support Persistence After Incentives | Conditional continuation/transition rates: later Calculus-I support use stratified by earlier support visits; prior observed sample size of 3,241 students remains on the paper page |
-| Mathematics Support and Classroom-Relative Performance | Wald tests for mathematics-support terms in a partially linear model (PLM) of grade outcomes; owner-supplied method, supplementary to documented Welch/Games–Howell and classroom fixed-effects analyses |
+| Study                                                  | CV method and interpretation                                                                                                                                                                                           |
+| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Student Engagement and Adaptation                      | Five-state classification; nine pre-specified sensitivity definitions of performance/context (already detailed in the paper page)                                                                                      |
+| Instructor Grade Heterogeneity                         | Kolmogorov–Smirnov distances to cluster instructors by observed grade distributions; the owner explicitly supplied this method, replacing the former _planned_ distributional-distance statement in the paper metadata |
+| Support Persistence After Incentives                   | Conditional continuation/transition rates: later Calculus-I support use stratified by earlier support visits; prior observed sample size of 3,241 students remains on the paper page                                   |
+| Mathematics Support and Classroom-Relative Performance | Wald tests for mathematics-support terms in a partially linear model (PLM) of grade outcomes; owner-supplied method, supplementary to documented Welch/Games–Howell and classroom fixed-effects analyses               |
 
 These are descriptions of techniques, **not estimates of treatment effects**, causal identification, statistical significance, or guaranteed effects of tutoring. Avoid saying instructors were ranked objectively or that clustering reveals latent instructional quality. The exact four one-line CV highlights remain ≤94 characters for paper/PDF printing. Keep source data, experimental outputs and technical manuscript pages intact. Source regression tests cross-check the CV and respective paper pages in `test/style_contract.js`.
 
@@ -1119,9 +1121,9 @@ Regression: source checks verify button position, uniqueness, sticky CSS and ver
 
 ## SMM presentation official evidence and video (2026-11-03)
 
-- The user identified SMM talk **8744**, *Características Asintóticas de las Gráficas de Proximidad*, presented by **Heriberto Espino Montelongo** in the 59th SMM National Congress prerecorded Discrete Mathematics section. The SMM public programme at https://www.smm.org.mx/congreso/areas/platicas independently confirms the number, title, speaker and recording.
+- The user identified SMM talk **8744**, _Características Asintóticas de las Gráficas de Proximidad_, presented by **Heriberto Espino Montelongo** in the 59th SMM National Congress prerecorded Discrete Mathematics section. The SMM public programme at https://www.smm.org.mx/congreso/areas/platicas independently confirms the number, title, speaker and recording.
 - The SMM-hosted video link is https://youtu.be/KjQFeBLJybw. The video link was cross-checked against the corresponding programme row; it is not a guessed video ID.
-- In `_data/cv.yml` the *Academic Experience* talk title opens the official SMM listing with a text fragment `#:~:text=Heriberto%20Espino%20Montelongo`, which generally scrolls to and highlights the speaker name in supporting browsers (e.g. Chromium); the URL safely falls back to the programme without highlighting elsewhere. The CV also provides distinct **Official SMM listing · Talk 8744**, **Recorded talk · YouTube**, and **Slides and presentation details** links. Keep the existing slides portfolio URL.
+- In `_data/cv.yml` the _Academic Experience_ talk title opens the official SMM listing with a text fragment `#:~:text=Heriberto%20Espino%20Montelongo`, which generally scrolls to and highlights the speaker name in supporting browsers (e.g. Chromium); the URL safely falls back to the programme without highlighting elsewhere. The CV also provides distinct **Official SMM listing · Talk 8744**, **Recorded talk · YouTube**, and **Slides and presentation details** links. Keep the existing slides portfolio URL.
 - In `_projects/proximity-graphs-asymptotics-presentation.md` the same official programme is available as a resource button and the verified YouTube recording is embedded, while retaining the locally hosted presentation PDF and GitHub source.
 - Do not claim the text fragment is a native server-side search result, or that it works in every browser. Fallback: `Ctrl+F` / `Cmd+F` for `Heriberto Espino Montelongo` or `8744`.
 - Production regression: `scripts/verify-public-profile.mjs` checks the generated CV and presentation HTML for the authoritative official link and embedded video, including retained slides PDF. The SMM source may change; recheck links if the conference moves its programme.
@@ -1144,7 +1146,6 @@ Regression: source checks verify button position, uniqueness, sticky CSS and ver
 - Remove the redundant CV bullet `Technical writing: coauthored an AbaQuant article with Owen Paredes Conde.`. Preserve both names on the article detail page and the original publication link.
 - The CV's semibold `cv-keyword` treatment is no longer a global term highlighter. Emphasize only the **complete initial label before the colon** in the `cv-highlights` descriptions; emphasize each case-folded label **once across the source CV** and leave all technical-skills values in normal weight. Thus `Stochastic geometry:` remains intact and `PyTorch:` receives at most one bold label, even when it appears in several course descriptions.
 - The script processes the original source CV, and timeline/paper/print preview clone that DOM. Do not duplicate highlighting or change original prose. No-JS reading remains plain text. Playwright and style-contract tests guard this behavior.
-
 
 ## Section disclosures and reordering (2026-11-09)
 
@@ -1169,7 +1170,6 @@ every section has a disclosure, both degree dates, that hidden reading
 content remains in the paper preview, reorder persistence and Reset.
 `test/style_contract.js` guards the corresponding source/JS/CSS contracts.
 
-
 ## New Wiley submission: two PDFs under one paper page (2026-11-09)
 
 The owner supplied the anonymous main reviewer PDF (10 pages), its separately
@@ -1181,17 +1181,17 @@ there is no evidence of editor acceptance, DOI or peer-review start.
 The existing WTI portfolio URL was updated in place:
 `/papers/posterior-integration-volatility-wti-asian-options.html`.
 It appears under **Submitted Manuscripts**, not Working Drafts. The new
-canonical manuscript title is *When Does Posterior Integration Change Option
-Values? Evidence from WTI Average Price Options*. This is a later manuscript
+canonical manuscript title is _When Does Posterior Integration Change Option
+Values? Evidence from WTI Average Price Options_. This is a later manuscript
 than the earlier REMEF-oriented PDF that was previously linked at the same
 page; that earlier binary is preserved in Git as historical work.
 
 The website hosts the exact user-supplied files with these names:
 
-| Function | Public path | Pages / SHA-256 |
-| --- | --- | --- |
-| Main manuscript | `papers/when-does-posterior-integration-change-option-values.pdf` | 10; `5f5063654bc62c0aab51f3620e90ab9292214dd72cdae421c4bca0ebe3986043` |
-| Supporting Information | `papers/when-does-posterior-integration-change-option-values-supplement.pdf` | 3; `edf24cf45fbc5678911608f12b19069473d29455985b5a5c2e3fc323d5ca4111` |
+| Function               | Public path                                                                  | Pages / SHA-256                                                        |
+| ---------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Main manuscript        | `papers/when-does-posterior-integration-change-option-values.pdf`            | 10; `5f5063654bc62c0aab51f3620e90ab9292214dd72cdae421c4bca0ebe3986043` |
+| Supporting Information | `papers/when-does-posterior-integration-change-option-values-supplement.pdf` | 3; `edf24cf45fbc5678911608f12b19069473d29455985b5a5c2e3fc323d5ca4111`  |
 
 The exact PDFs were recovered from private GitHub Actions packaging run
 `41738924069` (artifact `13280636487`, source commit
@@ -1228,7 +1228,6 @@ Publicly linking anonymous reviewer files from an author's CV can affect
 double-blind anonymity; do not modify the reviewer PDFs or add identifying
 manuscript/title-page material to the downloadable pair.
 
-
 ## Papers listing-only exclusions (2026-11-09)
 
 The owner requested removing six specific cards from the website's
@@ -1259,7 +1258,6 @@ No CV records were changed by this listing-only request. The separate
 research index and machine-readable catalog deliberately retain full
 research provenance.
 
-
 ## 2026-11-10: move Notes into Research Drafts
 
 The owner uploaded a **31-page handwritten PDF** (`notes on trend
@@ -1267,6 +1265,7 @@ estimation.pdf`) and asked to include it in **Research Drafts**,
 removing the Notes section from the public website.
 
 Implementation:
+
 - Add `_pages/papers/handwritten-trend-estimation-notes.md`
   as an unsubmitted **Research Notes** record in Papers →
   Working Drafts & Ongoing Research. The notebook discusses
@@ -1294,7 +1293,6 @@ coverage as a thematic overview and does **not** provide a fabricated
 PDF URL. Once the original PDF is added to the public repo, add its
 verified `pdf:` metadata and CV download link, and preserve
 the exact 31-page source independently of the overview.
-
 
 ## 2026-11-10: Modern Minimal default and two manuscript sections
 
@@ -1345,15 +1343,14 @@ and 2026-11-09 Research / Research Drafts layouts when editing this version.
   order, button geometry, browser persistence, keyboard disclosure
   animation, reduced-motion preference and print preview.
 
-
 ## 2026-11-10: Springer/Wiley/SMM corrections and Quantum paper links
 
 New explicit owner corrections supersede any older CV screenshot or notes:
-Springer Nature · *SN Computer Science* activation-patching manuscript remains
+Springer Nature · _SN Computer Science_ activation-patching manuscript remains
 **Under Review, Oct 2026**, with **Puebla, Mexico** as its author location.
-Wiley · *The Journal of Futures Markets* posterior-integration paper remains
+Wiley · _The Journal of Futures Markets_ posterior-integration paper remains
 **Submitted**, now dated **Nov 2026** (Puebla, Mexico).
-The 59th SMM talk *Asymptotic Characteristics of Proximity Graphs*, talk 8744,
+The 59th SMM talk _Asymptotic Characteristics of Proximity Graphs_, talk 8744,
 was at **Tlaxcala, Mexico**, not a location named "Pre-recorded"; its
 Oct 2026 date and recorded-talk URL stay intact. This is a CV metadata edit,
 not a new submission or revision claim.
@@ -1375,8 +1372,6 @@ printing. The printed organization URL is not visually underlined, but the
 link remains active. All other organization, Zenodo and paper links retain
 their previous behavior. A browser test checks metadata, link targets,
 paper geometry, CSS visibility and the native print preparation sequence.
-
-
 
 ## 2026-11-11 — Papers archive taxonomy and original trend-notebook PDF
 
@@ -1428,7 +1423,6 @@ Playwright detail-page download test; only then describe the PDF as
 published. Do not replace it with the abstract SVG image or a reconstructed
 lower-quality file.
 
-
 ## 2026-11-12 — CV research-group split (authoritative)
 
 A recent correction supersedes the 2026-11-10 `Manuscripts (13)`
@@ -1467,6 +1461,7 @@ print preview. Previous CV print WYSIWYG PR #56 was not modified.
 **Cause:** `renderPagedPreview` added half the unused height to `.cv-preview-paper-body` as an inline `padding-top` for single-page selections. Separately, screen-only link rules did not guarantee the same inherited type size/decoration when the cloned paper body was printed.
 
 **Resolution:**
+
 - Deleted the single-page vertical-balancing calculation and old `--cv-print-top-balance` print override. The name starts directly after the selected paper padding (A4 and Letter); short selections leave remaining white space **below** the content.
 - Scoped a uniform anchor rule to `.cv-preview-paper-body`, covering paper preview and actual PDF print. Links inherit the typography of their parent text without underlines, while preserving semantic colored spans, link URLs and full-width reading appearance.
 - Replaced the old balance-positive browser test with assertions for no artificial top gap and for matching parent/anchor typography in both screen paper preview and print media. Updated `test/style_contract.js`.
@@ -1478,6 +1473,7 @@ print preview. Previous CV print WYSIWYG PR #56 was not modified.
 **User request**: repair the NYU and IESE icons, show a DOI whenever a Zenodo resource appears, stop rendering faded research-context rows such as "Mathematical research lecture", and remove the repetitive "Not Submitted" wording from CV entries.
 
 **Implementation**:
+
 - The two CV/credential icon sources now use square favicons from `nyu.edu` and `iese.edu` through the existing Google S2 favicon proxy. This removes the cross-origin SVG and stale MBATube JPEG risks, while preserving issuer matching and the existing accessible fallback symbol.
 - Five Zenodo resource links in `_data/cv.yml` carry `doi: "10.5281/zenodo.<record>"`. The Liquid renderer shows `<original label> · DOI: <identifier>` within the same anchor, with no new, potentially broken destination. Both reading mode and cloned paper/print pages inherit that text.
 - `_data/cv.yml` no longer displays "Not Submitted" in CV roles or the research-working-draft context. Research categories remain "Working Draft", "Research Lecture", "Research Tutorial", and "Research Notes"; the original `_pages/papers/` stage wording is not changed and no acceptance is implied.
@@ -1495,6 +1491,7 @@ print preview. Previous CV print WYSIWYG PR #56 was not modified.
 **Verified source:** The authoritative project `heri-espino/proximitygraphs-siam-figures` has `article/main.tex` as the canonical current manuscript and `site/article.html` as the interactive author-hosted version. Its exact feature title is **The Empty Space That Makes a Network**, with Heriberto Espino-Montelongo first and Héctor Maravillo second. The main exposition covers Snow's road-distance catchment boundary versus a distinct modern Euclidean Voronoi reconstruction; alpha-shapes/alpha-hulls; Gabriel/RNG/β-skeleton neighborhood rules; the same 25-site controlled graph comparison; and Poisson empty-region/expected-degree examples. There are four online interactive demonstrations (the print draft uses three figures). The source labels it a **proposed SIAM News Software and Programming feature, not submitted, accepted or published by SIAM**, with no journal peer review. No external submission was made.
 
 **Integration:**
+
 - New Jekyll portfolio page `_pages/articles/the-empty-space-that-makes-a-network.md` at `/articles/the-empty-space-that-makes-a-network.html` uses `portfolio_type: article`, `importance: 2`, and an explicit **Interactive Article Draft** label with an author-hosted status. It belongs alongside `_pages/articles/abaquant-finanzas-matematicas.md`, which remains the **only externally published** technical article in this category.
 - New CV `Published Articles & Technical Writing` entry is placed before AbaQuant in `_data/cv.yml`, dated **Nov 2026** as a draft, first-authored and coauthored with Héctor Maravillo. It links to the original live article, the site's article detail page, the LaTeX author-proof PDF on GitHub and source code. Its concise highlights describe implemented mathematical exposition and controlled figures; no fabricated publication affiliation.
 - Cards use a local copy of the source's **original SVG** `site/assets/figure04-compare.svg` as `assets/img/portfolio/proximitygraphs-empty-space-compare.svg` (source blob SHA `0565c4352ad970c72c5a283bf42fbe1e7ad44c5e`). This is the 25-site Gabriel/RNG comparison; figure provenance is cited on the detail page. Rebuilding/maintaining the source visualization remains in its dedicated repository.
@@ -1518,6 +1515,7 @@ print preview. Previous CV print WYSIWYG PR #56 was not modified.
 **Data:** Inserted `Independent Researcher & Scientific Software Developer` as the **first** `Professional Experience` record in `_data/cv.yml`. The visible title uses `role: "Independent Researcher"` and `subtitle: "Scientific Software Developer"` (the renderer joins them without repeating the full YAML name). The **Aug 2024 — Present** date uses the already-documented AbaQuant August 2024 start as the earliest supported scientific-software activity, not an unverified date of university employment. No organization/institution/context is added to independent work; links lead to the real Papers archive and GitHub account.
 
 **Five bullets:**
+
 1. Four genuinely submitted, not necessarily accepted, journal manuscripts across stochastic/computational geometry, CNN interpretability and quantitative finance.
 2. TrendEstimation numerical PLS smoothing and AbaQuant financial mathematics.
 3. Co-maintained ProximityGraphs with only selected PyPI releases and Zenodo validation archives.
@@ -1563,13 +1561,14 @@ print preview. Previous CV print WYSIWYG PR #56 was not modified.
 **Owner revision:** Restore the **richer version** of the first Professional Experience entry, explicitly naming stochastic geometry and explaining work across mathematical research, scientific computing, research software engineering, technical writing, reproducibility, and research coordination. The sixth category is grounded in the owner's statement that they convened meetings, prepared reports and presentations, explained advances, and incorporated feedback.
 
 **Structured data:** `_data/cv.yml` now has six entries under the first professional role's `highlights`, each with:
+
 - `label:` one of the six professional categories;
 - `detail: >-` the full longer narrative, shown in the reading CV;
 - `paper:` a copyedited one-line summary of no more than `94 - len(label + ': ')` characters, shown in paper preview and PDF.
 
 The new Liquid logic accepts structured highlights **only when all three fields are present** and retains the old path for every existing string highlight in other CV entries. The two escaped spans preserve the full text as real document text without CSS-generated content or ellipsis. In `_sass/_cv.scss`, show `.cv-highlight-detailed` in the reading view and `.cv-highlight-condensed` in paper-preview clones and print. Existing print layouts suppress wrapping of short CV bullets, so do not surface the longer detail in physical-sheet mode.
 
-**Scientific/editorial accuracy:** Four submitted manuscripts are two Elsevier, one Springer Nature, one Wiley and span stochastic/computational geometry, ML interpretability, and quant finance. Statistical PLS/TrendEstimation and Max-Cut/Max-k-Cut SDP methods are **active research**, not additional journal submissions. The user built research workflows *using* SDP optimization solvers; do not imply a newly developed production-grade general solver. AbaQuant and ProximityGraphs have selected PyPI and Zenodo archives; Docling Math and AwesomeFigures are research software projects. La Catarina is published; the interactive ProximityGraphs article is an author-hosted proposal, not accepted by SIAM. Coordinating meetings/reports/presentations and incorporating feedback is a separate explicit competency, not a fictitious institutional appointment.
+**Scientific/editorial accuracy:** Four submitted manuscripts are two Elsevier, one Springer Nature, one Wiley and span stochastic/computational geometry, ML interpretability, and quant finance. Statistical PLS/TrendEstimation and Max-Cut/Max-k-Cut SDP methods are **active research**, not additional journal submissions. The user built research workflows _using_ SDP optimization solvers; do not imply a newly developed production-grade general solver. AbaQuant and ProximityGraphs have selected PyPI and Zenodo archives; Docling Math and AwesomeFigures are research software projects. La Catarina is published; the interactive ProximityGraphs article is an author-hosted proposal, not accepted by SIAM. Coordinating meetings/reports/presentations and incorporating feedback is a separate explicit competency, not a fictitious institutional appointment.
 
 **Regression:** `test/style_contract.js` requires six labeled items, research terms and each `label + ': ' + paper` <=94 characters. `test/visual/interactions.spec.js` checks six visible detailed rows in reading and six compact rows on screen paper/print. The site's global CV print tests must continue to have zero overflow. These changes do not touch degree start dates, browser-local graduation-date editor, separate programming records, paper statuses, or detailed software metadata.
 
@@ -1578,14 +1577,15 @@ The new Liquid logic accepts structured highlights **only when all three fields 
 **Requested corrections:** The user supplied three image files: square pale-green `Paletas Loreto` wordmark, a purple NYU torch with its letters on a checkerboard graphic, and an IESE red shield. Use them in place of the prior logos. Remove NYU's border/padding. Use **the same concise Independent Researcher bullets on the website as in the printable CV**, splitting out research fields, journal submissions, and ongoing statistical PLS / SDP work as the first three bullets.
 
 **Assets and provenance:** Source uploads `image(20261116-073609).png` (Paletas), `image(20261116-073624).png` (NYU), `image(20261116-073659).png` (IESE). Optimized true WebP 144×144 local assets:
+
 - `assets/img/cv-organizations/paletas-loreto-owner.webp`: user-supplied full square green wordmark (~1092 bytes).
 - `assets/img/cv-organizations/nyu-torch-owner.webp`: exact crop from user-uploaded purple torch square at original pixel bounds [109,68,291,250], scaled down for compact CV icons (~1924 bytes); excludes the checkerboard exterior and undersized NYU letters below the square.
 - `assets/img/cv-organizations/iese-shield-owner.webp`: original user-supplied red mark on transparent background with cropped whitespace, preserving antialiased edges (~4002 bytes).
-All original source images remain the conversation uploads and previous repository logo assets have not been removed.
+  All original source images remain the conversation uploads and previous repository logo assets have not been removed.
 
 **Mapping/compatibility:** Paletas mapping changed in `_data/cv_organization_logos.yml`; NYU and IESE now point to the local image paths in `_data/credential_issuers.yml` so both CV/credentials views use the same assets. `_pages/credentials.md` now applies `relative_url` to local paths to support both the production custom domain and the `/al-folio/` Playwright base URL. The existing Jekyll CV template already applies `relative_url`. Print rasterization receives real local WebP files, not cross-origin SVG or favicon URLs.
 
-**Research CV:** The first Professional Experience entry in `_data/cv.yml` now has 8 ordinary escaped single-line highlight strings (each ≤80 chars) *identically* shown in reading, A4/Letter preview and Print/PDF. First bullet names **stochastic and computational geometry, ML interpretability and quantitative finance**; second says **four journal submissions** to Elsevier (2), Springer Nature and Wiley; third says **TrendEstimation's penalized least-squares statistics and Max-Cut/Max-k-Cut SDP are ongoing**. Remaining bullets retain truthful software, tools, writing, PyPI/Zenodo and research-coordination evidence. Earlier six dual `{label,detail,paper}` bullets are superseded; removed their conditionals/CSS, leaving all unrelated CV records unchanged. No submitted output is implied accepted or peer-reviewed, and archived DOI ≠ journal publication.
+**Research CV:** The first Professional Experience entry in `_data/cv.yml` now has 8 ordinary escaped single-line highlight strings (each ≤80 chars) _identically_ shown in reading, A4/Letter preview and Print/PDF. First bullet names **stochastic and computational geometry, ML interpretability and quantitative finance**; second says **four journal submissions** to Elsevier (2), Springer Nature and Wiley; third says **TrendEstimation's penalized least-squares statistics and Max-Cut/Max-k-Cut SDP are ongoing**. Remaining bullets retain truthful software, tools, writing, PyPI/Zenodo and research-coordination evidence. Earlier six dual `{label,detail,paper}` bullets are superseded; removed their conditionals/CSS, leaving all unrelated CV records unchanged. No submitted output is implied accepted or peer-reviewed, and archived DOI ≠ journal publication.
 
 **Verification:** `node test/style_contract.js`, `node scripts/audit-cv-organization-logos.mjs`, Jekyll build, `node scripts/verify-public-profile.mjs`, and Playwright `test/visual/interactions.spec.js` (especially independent-research and logo cases). Existing course-credential source check inconsistencies unrelated to this edit may remain.
 
@@ -1620,11 +1620,11 @@ to this file with `pdf:` and `pdf_new_tab: true`, rather than presenting
 the earlier upload-blocker notice. The same public PDF URL is listed in
 the CV research-notes record. The original file is not moved or modified.
 
-The *research archive card* has a first-page thumbnail at
+The _research archive card_ has a first-page thumbnail at
 `assets/img/portfolio/handwritten-trend-first-page.webp`, reproducibly
 rendered from the public PDF by
 `python scripts/generate_handwritten_trend_preview.py`
-(requires PyMuPDF and Pillow). The *detail page*, independently, has
+(requires PyMuPDF and Pillow). The _detail page_, independently, has
 `assets/img/portfolio/handwritten-trend-spectral-preview.webp`, a
 downscaled WebP of the owner's uploaded spectral-eigendecomposition
 screenshot. The two roles should never be reversed or conflated.
@@ -1645,7 +1645,6 @@ provenance. The official UDLAP spelling `Preety Good Quantum OE` is kept in
 `_data/cv.yml`. Related direct UDLAP text-fragment links and the Bitwise
 logo remain in PR #80. The new logo is a custom mark, not an institutional
 endorsement. Validate in the browser and browser-generated PDF after build.
-
 
 ## CV physical print margins and page packing — 2026-11-19
 
@@ -1680,7 +1679,6 @@ asserts no double sheet padding, and checks that print-only outer wrappers
 have zero top offset. Run the CV Playwright suite and inspect a real saved A4
 and Letter PDF, checking page one and page counts.
 
-
 ## CV sparse-pages regression and native continuous print — 2026-11-19
 
 **Owner-provided A4 PDF after the tighter-margin change:** six pages with
@@ -1690,10 +1688,10 @@ PyMuPDF bounding-box inspection of the actual uploaded PDF found page-2 text
 extents at 19–65 pt and page-5 extents at 19–48 pt of 842 pt paper height.
 
 **Root cause:** `renderPagedPreview(true)` created multiple fixed-height
-*estimated* screen sheets while print CSS forced
+_estimated_ screen sheets while print CSS forced
 `break-after: page` between the clones. Differences between preview and
 Chromium's printed line metrics caused one record to spill onto a second
-*physical* sheet, followed by a forced break to the next estimated sheet.
+_physical_ sheet, followed by a forced break to the next estimated sheet.
 This is **double pagination**, not a margin problem.
 
 **Fix:** keep the numbered paper-preview sheets in screen mode, but in native
@@ -1713,12 +1711,11 @@ records are present in the printable DOM. Never restore the old forced
 page break after screen-estimated sheets; verify browser-generated PDF
 page density whenever print CSS or sizing changes.
 
-
 ## Editable start and graduation dates in the same CV panel — 2026-11-20
 
 **Request:** Extend the existing `Edit expected graduation dates` disclosure,
 rather than create another button, to allow independently changing the
-*beginning* and *end* of the education dates for Data Science and Actuarial
+_beginning_ and _end_ of the education dates for Data Science and Actuarial
 Science.
 
 **Interface:** `_includes/cv/render.liquid` now labels the disclosure
@@ -1756,12 +1753,11 @@ fields, print/timeline propagation, persistence after reload, legacy key
 compatibility, XSS-safe literal text, empty sides, and reset. These tests
 do not change actual education facts or PDF pagination.
 
-
 ## Elsevier Stepping-Stone journal publication and DOI — 2026-11-24
 
 **New authoritative owner evidence:** The Stepping-Stone journal paper is **published**, not "Under Revision". The supplied final publisher record is
 `https://www.sciencedirect.com/science/article/pii/S0925772126000453`,
-DOI `10.1016/j.comgeo.2026.102287`, in Elsevier's *Computational Geometry*.
+DOI `10.1016/j.comgeo.2026.102287`, in Elsevier's _Computational Geometry_.
 The first author is Heriberto Espino-Montelongo and the coauthor is Héctor
 Maravillo. The DOI suffix identifies the published article as 102287. At
 the time of this change, the official Elsevier page could not be fetched
@@ -1799,7 +1795,6 @@ no duplicate submission entry, and intact internal study/notes archives.
 correct source grouping, DOI URLs, stage, author credit, and the CV's
 printable/paper-preview output. Existing unrelated CI failure baselines
 must be distinguished from regressions introduced by this change.
-
 
 ## Return published Stepping-Stone to combined CV Manuscripts section — 2026-11-24
 
@@ -1846,11 +1841,9 @@ and print, and migration of the old stored section order. Do not conflate
 CV record counts with Papers archive counts. This note supersedes the CV
 relocation prescribed in the previous November 24 publication handoff.
 
-
 ## CV Manuscripts reorder — 2026-11-24
 
 The owner requested one more layout adjustment after PR #85: **put the published Stepping-Stone journal paper before Unit-Region Factorization**, with all other records in the existing `Manuscripts` section unchanged. This is a pure reorder of two complete YAML blocks in `_data/cv.yml`, not a new source record, status change, link change, or Papers archive reclassification. The intended default grouped order is: (1) Stepping-Stone (Elsevier, Published; DOI `10.1016/j.comgeo.2026.102287`; Zenodo `10.5281/zenodo.21291269`), (2) Unit-Region Factorization (Elsevier, Under Review), (3) activation-patching CNNs (Springer, Under Review), (4) WTI Average Price Options (Wiley, Submitted). The user-selectable chronological CV view may order records differently by date; the normal grouped view must follow the explicit YAML order. Source-contract and Playwright regression assertions enforce the first two positions.
-
 
 ## Europass Minimal and Google Fonts
 
@@ -1937,7 +1930,10 @@ Owner requested Lead Research Data Scientist instead of Research Data Scientist.
 
 Removed generic subtitles from Putnam and OMUM so the shared renderer displays William Lowell Putnam Mathematical Competition and Olimpiada Mexicana Universitaria de Matemáticas (OMUM). Verified MAA official name and CIMAT II/III OMUM announcements. Added official edition links for both years. OIMU and all participation dates, descriptions, organizations and honours are unchanged. Rendered-profile checks enforce visible titles; browser regression covers reading and preview.
 
+## Academic Europass Minimal: STIX, centered introduction, and narrower side margins
 
-## Academic Europass Minimal: STIX and date-gutter aligned introduction
+The owner wants the name, contact links, and research profile centered on the page, while retaining substantial, equal side margins that are slightly narrower than the reference layout. The reading view previously reserved right padding in the introduction for the floating settings control; that asymmetric padding shifted the contact/profile measure away from the document center. For Europass Minimal only, `_sass/_cv.scss` removes that reserved padding. The intro then uses equal left and right insets calculated as `var(--cv-date-column) - 1% + var(--cv-column-gap)`, making the measure modestly wider than the entry content column without spanning the page. The same symmetric geometry applies in reading view, A4/Letter preview, and native print, with responsive date-gutter variables on narrow screens. The profile remains justified, contact links remain centered, and STIX Two Text remains the default. The header link set remains email, LinkedIn, GitHub, ORCID, and Portfolio. Playwright checks centering, equal insets, and the intended width in desktop/mobile reading, paper preview, and print.
 
-The owner clarified that the introductory paragraph and contact links should not sit in a centered box. The name remains centered across the page, but `.cv-intro-content` must begin at exactly the same horizontal coordinate as the right-hand content column of the CV entries, immediately after the left-hand date gutter and its column gap. `_sass/_cv.scss` now derives its width and left margin from the same `--cv-date-column` and `--cv-column-gap` variables used by `.cv-entry`; this keeps the profile and contact links aligned in reading view, A4/Letter preview, and native print. The responsive mobile gutter uses the same relationship instead of expanding the introduction to full width. The profile remains justified and contact links remain centered within the right-hand content column. STIX Two Text remains the default, and the email, LinkedIn, GitHub, ORCID and Portfolio link set is unchanged. Playwright compares the left and right edges of the intro block directly against the first entry's content column in reading, preview and print.
+## CI reliability fixes
+
+The comments integration test creates temporary Giscus and Disqus posts, and the Distill integration test creates a temporary Distill post; both use the appropriate front-matter flags, enable Distill only in temporary test configuration, verify the generated runtime, and remove their fixtures on exit. The visual-parity workflow likewise enables Distill only for its temporary candidate build. These tests do not restore the upstream theme's demo blog posts to the public site. The visual-regression workflow fetches the pinned `v0.16.3` baseline tag from the upstream `alshedivat/al-folio` repository before creating its comparison worktree. It mirrors the upstream Distill post, bibliography, and referenced assets into the candidate's ephemeral CI workspace so the visual comparison uses identical fixture content without publishing demo posts. The upstream comparison runs only the shared Distill integration tests: the personalized home, projects, publications, and repositories pages intentionally diverge from the stock theme, while CV layout has its own browser workflow. Distill's responsive parity tolerances are calibrated to the measured legacy/current rendering differences, and failed Playwright screenshots and traces are retained as CI artifacts. Visual screenshots wait for DOM readiness and bounded font readiness instead of indefinite network-idle, because external font/analytics requests can keep Playwright's idle heuristic open even after the local fixture is renderable. The two Jekyll servers run with file watching disabled because the repository contains intentionally shared/symlinked agent-skill directories that the Listen watcher would otherwise register twice. The workflow installs Python 3.12 with Jupyter and nbconvert because Jekyll converts the repository's notebook asset during its build; ImageMagick is not required for the Distill-only comparison. Prettier CI uses the committed npm lockfile via `npm ci` rather than mutating dependency versions during the check.

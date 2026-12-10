@@ -30,4 +30,4 @@ The article was written with **Owen Paredes Conde** and published by **La Catari
 
 This is a **published technical article**, distinct from a peer-reviewed research manuscript. The publisher hosts the authoritative text: [read the original article](https://lacatarina.udlap.mx/2026/10/abaquant-finanzas-matematicas-valuacion-y-gestion-del-riesgo/).
 
-**Publication citation:** Espino Montelongo, H., & Paredes Conde, O. (2026, October 26). *AbaQuant. Finanzas matemáticas, valuación y gestión del riesgo*. La Catarina, Universidad de las Américas Puebla.
+**Publication citation:** Espino Montelongo, H., & Paredes Conde, O. (2026, October 26). _AbaQuant. Finanzas matemáticas, valuación y gestión del riesgo_. La Catarina, Universidad de las Américas Puebla.

@@ -1,382 +1,527 @@
 {% assign cv = site.data.cv.cv %}
 
-<div class="post cv-page" id="cv-page" data-cv-template="minimal" data-cv-font="site" data-cv-density="balanced" data-cv-preview="reading" data-cv-markers="dashes" data-cv-paper="a4" data-cv-show-urls="false" data-cv-tools="closed">
+<div
+  class="post cv-page"
+  id="cv-page"
+  data-cv-template="minimal"
+  data-cv-font="site"
+  data-cv-density="balanced"
+  data-cv-preview="reading"
+  data-cv-markers="dashes"
+  data-cv-paper="a4"
+  data-cv-show-urls="false"
+  data-cv-tools="closed"
+>
   <div class="cv-workspace">
     <div class="cv-controls-column">
       <div class="cv-controls-toolbar" aria-label="CV settings">
-        <button type="button" id="cv-panel-toggle" class="cv-panel-toggle cv-icon-control" aria-controls="cv-settings-panel" aria-expanded="false" aria-label="Show CV settings" title="Show CV settings"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+        <button
+          type="button"
+          id="cv-panel-toggle"
+          class="cv-panel-toggle cv-icon-control"
+          aria-controls="cv-settings-panel"
+          aria-expanded="false"
+          aria-label="Show CV settings"
+          title="Show CV settings"
+        >
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
       </div>
 
       <aside class="cv-tools" id="cv-settings-panel" aria-label="Customize CV" hidden>
-    <div class="cv-tools-heading">
-      <div>
-        <h2>Customize CV</h2>
-        <p>Change templates and content while the preview stays visible on the right.</p>
-      </div>
-      <span class="cv-tools-note">Use Print / Save PDF to print or save a searchable PDF.</span>
-    </div>
-    <div class="cv-actions cv-print-menu-action">
-      <button type="button" id="cv-print" class="cv-primary-action" title="Print CV or save as a PDF"><i class="fa-solid fa-print" aria-hidden="true"></i> Print / Save PDF</button>
-    </div>
-    <div class="cv-tools-grid">
-      <label for="cv-order">Order
-        <select id="cv-order">
-          <option value="sections">Grouped by section</option>
-          <option value="newest">All entries: newest first</option>
-          <option value="oldest">All entries: oldest first</option>
-        </select>
-      </label>
-      <label for="cv-template">Template
-        <select id="cv-template">
-          <option value="personal">Personal · navy</option>
-          <option value="harvard">Harvard-inspired · classic</option>
-          <option value="europass">Europass · European CV structure</option>
-          <option value="europass-minimal">Europass Minimal · academic</option>
-          <option value="minimal" selected>Modern minimal</option>
-          <option value="editorial">Research editorial</option>
-          <option value="professional">Compact professional</option>
-        </select>
-      </label>
-      <label for="cv-font">Font
-        <select id="cv-font">
-          <option value="site">Template default</option>
-          <option value="arial">Arial</option>
-          <option value="georgia">Georgia</option>
-          <option value="times">Times New Roman</option>
-          <option value="garamond">Garamond / serif</option>
-          <optgroup label="Google Fonts">
-            <option value="dm-serif-display">DM Serif Display</option>
-            <option value="eb-garamond">EB Garamond</option>
-            <option value="fraunces">Fraunces</option>
-            <option value="libre-baskerville">Libre Baskerville</option>
-            <option value="newsreader">Newsreader</option>
-            <option value="pt-serif">PT Serif</option>
-            <option value="stix-two-text">STIX Two Text</option>
-          </optgroup>
-        </select>
-      </label>
-      <label for="cv-paper">Paper size
-        <select id="cv-paper">
-          <option value="a4">A4</option>
-          <option value="letter">US Letter</option>
-        </select>
-      </label>
-      <label for="cv-density">Spacing
-        <select id="cv-density">
-          <option value="balanced" selected>Balanced</option>
-          <option value="compact">Compact</option>
-          <option value="latex">LaTeX · extra compact</option>
-        </select>
-      </label>
-      <label for="cv-markers">Description markers
-        <select id="cv-markers">
-          <option value="dashes" selected>Em dashes (—)</option>
-          <option value="bullets">Bullets (•)</option>
-          <option value="none">No markers</option>
-        </select>
-      </label>
-      <label for="cv-palette">Accent color
-        <select id="cv-palette">
-          <option value="default">Template default</option>
-          <option value="velvet">Velvet blue</option>
-          <option value="sapphire">Sapphire</option>
-          <option value="teal">Teal</option>
-          <option value="forest">Forest</option>
-          <option value="burgundy">Burgundy</option>
-          <option value="graphite">Graphite</option>
-          <option value="custom">Custom</option>
-        </select>
-      </label>
-      <label for="cv-custom-accent">Custom color
-        <input type="color" id="cv-custom-accent" value="#00104c" disabled aria-label="Choose a custom CV accent color">
-      </label>
-    </div>
-    <div class="cv-skills-view-control">
-      <button type="button" id="cv-short-skills" class="cv-secondary-action" aria-pressed="false" aria-controls="technical-skills-heading">Short skills</button>
-      <p class="cv-tools-help">Show only programming languages, software, libraries and technical tools in Skills. Your full inventory remains available.</p>
-    </div>
-    <details class="cv-graduation-editor" id="cv-graduation-editor">
-      <summary>Edit degree start and graduation dates</summary>
-      <p class="cv-tools-help">Edit both dates for each degree. Each scholarship keeps its Aug 2021 start and follows the corresponding graduation date. Changes appear immediately in the CV, paper preview, and PDF, and are saved only in this browser. Reset options restores the published defaults.</p>
-      <div class="cv-graduation-fields">
-        {% for degree in cv.sections.Education %}
-          <fieldset class="cv-graduation-degree">
-            <legend>{{ degree.subtitle | escape }}</legend>
-            <div class="cv-graduation-date-pair">
-              <label for="cv-graduation-start-{{ degree.subtitle | slugify }}">Start date
-                <input type="text" id="cv-graduation-start-{{ degree.subtitle | slugify }}" data-cv-graduation-start-input="{{ degree.subtitle | slugify }}" value="{{ degree.date | split: ' — ' | first | escape }}" autocomplete="off" spellcheck="false" aria-label="Start date for {{ degree.subtitle | escape }}">
-              </label>
-              <label for="cv-graduation-{{ degree.subtitle | slugify }}">Expected graduation
-                <input type="text" id="cv-graduation-{{ degree.subtitle | slugify }}" data-cv-graduation-input="{{ degree.subtitle | slugify }}" value="{{ degree.date | split: ' — ' | last | escape }}" autocomplete="off" spellcheck="false" aria-label="Expected graduation for {{ degree.subtitle | escape }}">
-              </label>
-            </div>
-          </fieldset>
-        {% endfor %}
-      </div>
-    </details>
-    <details class="cv-profile-editor" id="cv-profile-editor">
-      <summary>Edit introductory description</summary>
-      <p class="cv-tools-help" id="cv-profile-help">Write any description. Changes appear immediately in the CV, paper preview, and PDF. Your text is saved only in this browser; Reset options restores the published default.</p>
-      <label for="cv-profile-text">Introductory description</label>
-      <textarea id="cv-profile-text" rows="6" aria-describedby="cv-profile-help" spellcheck="true">{{ cv.profile | escape }}</textarea>
-    </details>
-    <details class="cv-section-picker">
-      <summary>Sections: include and reorder</summary>
-      <p class="cv-tools-help">Drag sections into position or use the arrow buttons. Your order is saved in this browser and applies to the grouped view and printed CV.</p>
-      <div class="cv-section-order-list" id="cv-section-order-list" role="list" aria-label="CV section order">
-        {% for section_pair in cv.sections %}
-          {% assign title = section_pair[0] %}
-          {% if title == "Languages" %}{% continue %}{% endif %}
-          <div class="cv-section-order-item" data-cv-order-item="{{ title | slugify }}" role="listitem" draggable="true">
-            <span class="cv-section-drag-indicator" aria-hidden="true">⋮⋮</span>
-            <label>
-              <input type="checkbox" data-cv-section-toggle="{{ title | slugify }}" checked>
-              <span>{% if title == "Technical Skills" %}Skills{% elsif title == "Awards" %}Honours and Awards{% else %}{{ title }}{% endif %}</span>
-            </label>
-            <div class="cv-section-order-actions">
-              <button type="button" data-cv-move="up" aria-label="Move {{ title | escape }} up" title="Move up">↑</button>
-              <button type="button" data-cv-move="down" aria-label="Move {{ title | escape }} down" title="Move down">↓</button>
-            </div>
+        <div class="cv-tools-heading">
+          <div>
+            <h2>Customize CV</h2>
+            <p>Change templates and content while the preview stays visible on the right.</p>
           </div>
-        {% endfor %}
-      </div>
-    </details>
+          <span class="cv-tools-note">Use Print / Save PDF to print or save a searchable PDF.</span>
+        </div>
+        <div class="cv-actions cv-print-menu-action">
+          <button type="button" id="cv-print" class="cv-primary-action" title="Print CV or save as a PDF">
+            <i class="fa-solid fa-print" aria-hidden="true"></i> Print / Save PDF
+          </button>
+        </div>
+        <div class="cv-tools-grid">
+          <label for="cv-order"
+            >Order
+            <select id="cv-order">
+              <option value="sections">Grouped by section</option>
+              <option value="newest">All entries: newest first</option>
+              <option value="oldest">All entries: oldest first</option>
+            </select>
+          </label>
+          <label for="cv-template"
+            >Template
+            <select id="cv-template">
+              <option value="personal">Personal · navy</option>
+              <option value="harvard">Harvard-inspired · classic</option>
+              <option value="europass">Europass · European CV structure</option>
+              <option value="europass-minimal">Europass Minimal · academic</option>
+              <option value="minimal" selected>Modern minimal</option>
+              <option value="editorial">Research editorial</option>
+              <option value="professional">Compact professional</option>
+            </select>
+          </label>
+          <label for="cv-font"
+            >Font
+            <select id="cv-font">
+              <option value="site">Template default</option>
+              <option value="arial">Arial</option>
+              <option value="georgia">Georgia</option>
+              <option value="times">Times New Roman</option>
+              <option value="garamond">Garamond / serif</option>
+              <optgroup label="Google Fonts">
+                <option value="dm-serif-display">DM Serif Display</option>
+                <option value="eb-garamond">EB Garamond</option>
+                <option value="fraunces">Fraunces</option>
+                <option value="libre-baskerville">Libre Baskerville</option>
+                <option value="newsreader">Newsreader</option>
+                <option value="pt-serif">PT Serif</option>
+                <option value="stix-two-text">STIX Two Text</option>
+              </optgroup>
+            </select>
+          </label>
+          <label for="cv-paper"
+            >Paper size
+            <select id="cv-paper">
+              <option value="a4">A4</option>
+              <option value="letter">US Letter</option>
+            </select>
+          </label>
+          <label for="cv-density"
+            >Spacing
+            <select id="cv-density">
+              <option value="balanced" selected>Balanced</option>
+              <option value="compact">Compact</option>
+              <option value="latex">LaTeX · extra compact</option>
+            </select>
+          </label>
+          <label for="cv-markers"
+            >Description markers
+            <select id="cv-markers">
+              <option value="dashes" selected>Em dashes (—)</option>
+              <option value="bullets">Bullets (•)</option>
+              <option value="none">No markers</option>
+            </select>
+          </label>
+          <label for="cv-palette"
+            >Accent color
+            <select id="cv-palette">
+              <option value="default">Template default</option>
+              <option value="velvet">Velvet blue</option>
+              <option value="sapphire">Sapphire</option>
+              <option value="teal">Teal</option>
+              <option value="forest">Forest</option>
+              <option value="burgundy">Burgundy</option>
+              <option value="graphite">Graphite</option>
+              <option value="custom">Custom</option>
+            </select>
+          </label>
+          <label for="cv-custom-accent"
+            >Custom color
+            <input type="color" id="cv-custom-accent" value="#00104c" disabled aria-label="Choose a custom CV accent color">
+          </label>
+        </div>
+        <div class="cv-skills-view-control">
+          <button type="button" id="cv-short-skills" class="cv-secondary-action" aria-pressed="false" aria-controls="technical-skills-heading">
+            Short skills
+          </button>
+          <p class="cv-tools-help">
+            Show only programming languages, software, libraries and technical tools in Skills. Your full inventory remains available.
+          </p>
+        </div>
+        <details class="cv-graduation-editor" id="cv-graduation-editor">
+          <summary>Edit degree start and graduation dates</summary>
+          <p class="cv-tools-help">
+            Edit both dates for each degree. Each scholarship keeps its Aug 2021 start and follows the corresponding graduation date. Changes appear
+            immediately in the CV, paper preview, and PDF, and are saved only in this browser. Reset options restores the published defaults.
+          </p>
+          <div class="cv-graduation-fields">
+            {% for degree in cv.sections.Education %}
+              <fieldset class="cv-graduation-degree">
+                <legend>{{ degree.subtitle | escape }}</legend>
+                <div class="cv-graduation-date-pair">
+                  <label for="cv-graduation-start-{{ degree.subtitle | slugify }}"
+                    >Start date
+                    <input
+                      type="text"
+                      id="cv-graduation-start-{{ degree.subtitle | slugify }}"
+                      data-cv-graduation-start-input="{{ degree.subtitle | slugify }}"
+                      value="{{ degree.date | split: ' — ' | first | escape }}"
+                      autocomplete="off"
+                      spellcheck="false"
+                      aria-label="Start date for {{ degree.subtitle | escape }}"
+                    >
+                  </label>
+                  <label for="cv-graduation-{{ degree.subtitle | slugify }}"
+                    >Expected graduation
+                    <input
+                      type="text"
+                      id="cv-graduation-{{ degree.subtitle | slugify }}"
+                      data-cv-graduation-input="{{ degree.subtitle | slugify }}"
+                      value="{{ degree.date | split: ' — ' | last | escape }}"
+                      autocomplete="off"
+                      spellcheck="false"
+                      aria-label="Expected graduation for {{ degree.subtitle | escape }}"
+                    >
+                  </label>
+                </div>
+              </fieldset>
+            {% endfor %}
+          </div>
+        </details>
+        <details class="cv-profile-editor" id="cv-profile-editor">
+          <summary>Edit introductory description</summary>
+          <p class="cv-tools-help" id="cv-profile-help">
+            Write any description. Changes appear immediately in the CV, paper preview, and PDF. Your text is saved only in this browser; Reset
+            options restores the published default.
+          </p>
+          <label for="cv-profile-text">Introductory description</label>
+          <textarea id="cv-profile-text" rows="6" aria-describedby="cv-profile-help" spellcheck="true">{{ cv.profile | escape }}</textarea>
+        </details>
+        <details class="cv-section-picker">
+          <summary>Sections: include and reorder</summary>
+          <p class="cv-tools-help">
+            Drag sections into position or use the arrow buttons. Your order is saved in this browser and applies to the grouped view and printed CV.
+          </p>
+          <div class="cv-section-order-list" id="cv-section-order-list" role="list" aria-label="CV section order">
+            {% for section_pair in cv.sections %}
+              {% assign title = section_pair[0] %}
+              {% if title == 'Languages' %}{% continue %}{% endif %}
+              <div class="cv-section-order-item" data-cv-order-item="{{ title | slugify }}" role="listitem" draggable="true">
+                <span class="cv-section-drag-indicator" aria-hidden="true">⋮⋮</span>
+                <label>
+                  <input type="checkbox" data-cv-section-toggle="{{ title | slugify }}" checked>
+                  <span>
+                    {%- if title == 'Technical Skills' %}Skills{% elsif title == 'Awards' %}Honours and Awards{% else %}{{ title }}{% endif -%}
+                  </span>
+                </label>
+                <div class="cv-section-order-actions">
+                  <button type="button" data-cv-move="up" aria-label="Move {{ title | escape }} up" title="Move up">↑</button>
+                  <button type="button" data-cv-move="down" aria-label="Move {{ title | escape }} down" title="Move down">↓</button>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </details>
 
-    <details class="cv-print-options" id="cv-print-options">
-      <summary>Print content and layout</summary>
-      <p class="cv-tools-help">These choices affect the live preview and the printed PDF. The full CV remains in the source data.</p>
-      <div class="cv-print-options-grid">
-        <label><input type="checkbox" data-cv-print-toggle="icons" checked> Show icons</label>
-        <label><input type="checkbox" data-cv-print-toggle="dates" checked> Show dates</label>
-        <label><input type="checkbox" data-cv-print-toggle="locations" checked> Show locations</label>
-        <label><input type="checkbox" data-cv-print-toggle="credentials" checked> Show credential IDs</label>
-        <label><input type="checkbox" data-cv-print-toggle="organizations" checked> Show institutions and employers</label>
-        <label><input type="checkbox" data-cv-print-toggle="highlights" checked> Show descriptions</label>
-        <label><input type="checkbox" data-cv-print-toggle="links" checked> Show resource-link labels</label>
-        <label><input type="checkbox" data-cv-print-toggle="contact" checked> Show header contact links</label>
-      </div>
-      <div class="cv-tools-grid cv-print-layout-grid">
-        <label for="cv-text-size">Print text size
-          <select id="cv-text-size">
-            <option value="regular">Standard</option>
-            <option value="small">Small</option>
-            <option value="large">Large</option>
-          </select>
+        <details class="cv-print-options" id="cv-print-options">
+          <summary>Print content and layout</summary>
+          <p class="cv-tools-help">These choices affect the live preview and the printed PDF. The full CV remains in the source data.</p>
+          <div class="cv-print-options-grid">
+            <label><input type="checkbox" data-cv-print-toggle="icons" checked> Show icons</label>
+            <label><input type="checkbox" data-cv-print-toggle="dates" checked> Show dates</label>
+            <label><input type="checkbox" data-cv-print-toggle="locations" checked> Show locations</label>
+            <label><input type="checkbox" data-cv-print-toggle="credentials" checked> Show credential IDs</label>
+            <label><input type="checkbox" data-cv-print-toggle="organizations" checked> Show institutions and employers</label>
+            <label><input type="checkbox" data-cv-print-toggle="highlights" checked> Show descriptions</label>
+            <label><input type="checkbox" data-cv-print-toggle="links" checked> Show resource-link labels</label>
+            <label><input type="checkbox" data-cv-print-toggle="contact" checked> Show header contact links</label>
+          </div>
+          <div class="cv-tools-grid cv-print-layout-grid">
+            <label for="cv-text-size"
+              >Print text size
+              <select id="cv-text-size">
+                <option value="regular">Standard</option>
+                <option value="small">Small</option>
+                <option value="large">Large</option>
+              </select>
+            </label>
+            <label for="cv-page-margin"
+              >Page margins
+              <select id="cv-page-margin">
+                <option value="latex" selected>LaTeX (10 mm)</option>
+                <option value="standard">Standard (13 mm)</option>
+                <option value="narrow">Narrow (8 mm)</option>
+                <option value="wide">Wide (19 mm)</option>
+              </select>
+            </label>
+          </div>
+        </details>
+        <details class="cv-entry-picker" id="cv-entry-picker">
+          <summary>Choose individual entries <span id="cv-entry-count"></span></summary>
+          <p class="cv-tools-help">
+            Exclude individual activities, competitions, research, experience, or credentials without removing them from your full CV. Entire-section
+            exclusions take priority.
+          </p>
+          <label class="cv-entry-search-label" for="cv-entry-search"
+            >Find entries
+            <input type="search" id="cv-entry-search" placeholder="Search titles or sections">
+          </label>
+          <div class="cv-entry-picker-actions">
+            <button type="button" id="cv-entries-all">Include all entries</button>
+            <button type="button" id="cv-entries-none">Exclude all entries</button>
+          </div>
+          <div class="cv-entry-options" id="cv-entry-options"></div>
+        </details>
+        <label class="cv-print-links-option" for="cv-print-urls">
+          <input type="checkbox" id="cv-print-urls"> Show full resource URLs on printed copies (clickable links are always retained)
         </label>
-        <label for="cv-page-margin">Page margins
-          <select id="cv-page-margin">
-            <option value="latex" selected>LaTeX (10 mm)</option>
-            <option value="standard">Standard (13 mm)</option>
-            <option value="narrow">Narrow (8 mm)</option>
-            <option value="wide">Wide (19 mm)</option>
-          </select>
-        </label>
-      </div>
-    </details>
-    <details class="cv-entry-picker" id="cv-entry-picker">
-      <summary>Choose individual entries <span id="cv-entry-count"></span></summary>
-      <p class="cv-tools-help">Exclude individual activities, competitions, research, experience, or credentials without removing them from your full CV. Entire-section exclusions take priority.</p>
-      <label class="cv-entry-search-label" for="cv-entry-search">Find entries
-        <input type="search" id="cv-entry-search" placeholder="Search titles or sections">
-      </label>
-      <div class="cv-entry-picker-actions">
-        <button type="button" id="cv-entries-all">Include all entries</button>
-        <button type="button" id="cv-entries-none">Exclude all entries</button>
-      </div>
-      <div class="cv-entry-options" id="cv-entry-options"></div>
-    </details>
-    <label class="cv-print-links-option" for="cv-print-urls">
-      <input type="checkbox" id="cv-print-urls"> Show full resource URLs on printed copies (clickable links are always retained)
-    </label>
-    <div class="cv-actions">
-      <button type="button" id="cv-preview" class="cv-secondary-action" aria-pressed="false">Paper preview</button>
-      <button type="button" id="cv-reset" class="cv-secondary-action">Reset options</button>
-      <p id="cv-status" role="status" aria-live="polite"></p>
-    </div>
-    <p class="cv-preview-help" id="cv-preview-help">Full-width CV view. Paper preview follows the selected template; use your browser’s Print dialog (Ctrl+P / Cmd+P) to save as PDF.</p>
-    <p class="cv-disclaimer">
-      The Harvard-inspired and Europass-inspired options are independent academic CV styles, not official university or EU-issued templates.
-      For an official Europass document, use the <a href="https://europass.europa.eu/en/create-europass-cv" target="_blank" rel="noopener noreferrer">EU Europass CV builder</a>.
-      Chronological sorting uses each entry's first listed date. Undated sections remain after the timeline.
-    </p>
+        <div class="cv-actions">
+          <button type="button" id="cv-preview" class="cv-secondary-action" aria-pressed="false">Paper preview</button>
+          <button type="button" id="cv-reset" class="cv-secondary-action">Reset options</button>
+          <p id="cv-status" role="status" aria-live="polite"></p>
+        </div>
+        <p class="cv-preview-help" id="cv-preview-help">
+          Full-width CV view. Paper preview follows the selected template; use your browser’s Print dialog (Ctrl+P / Cmd+P) to save as PDF.
+        </p>
+        <p class="cv-disclaimer">
+          The Harvard-inspired and Europass-inspired options are independent academic CV styles, not official university or EU-issued templates. For
+          an official Europass document, use the
+          <a href="https://europass.europa.eu/en/create-europass-cv" target="_blank" rel="noopener noreferrer">EU Europass CV builder</a>.
+          Chronological sorting uses each entry's first listed date. Undated sections remain after the timeline.
+        </p>
       </aside>
     </div>
     <div class="cv-preview-column">
       <div class="cv-document" id="cv-document" aria-label="Live curriculum vitae preview">
-  <header class="post-header cv-intro">
-    <p class="cv-europass-personal-heading">Personal information</p>
-    <h1 class="post-title">{{ cv.name }}</h1>
-    <p class="post-description">{{ page.description }}</p>
-    <div class="cv-intro-content">
-      <nav class="cv-contact" aria-label="CV contact links">
-        <a href="mailto:{{ cv.email }}">{{ cv.email }}</a>
-        {% for social in cv.social_networks %}
-          <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer">{{ social.network }}</a>
-        {% endfor %}
-        <a href="{{ cv.website }}" target="_blank" rel="noopener noreferrer">Portfolio</a>
-      </nav>
-      {% if cv.profile %}
-        <p class="cv-research-profile">{{ cv.profile | escape }}</p>
-      {% endif %}
-    </div>
-  </header>
-  <section id="cv-timeline" class="cv-timeline" aria-label="Chronological CV" hidden>
-    <h2>Chronological record</h2>
-    <div id="cv-timeline-items" class="cv-entry-list"></div>
-  </section>
+        <header class="post-header cv-intro">
+          <p class="cv-europass-personal-heading">Personal information</p>
+          <h1 class="post-title">{{ cv.name }}</h1>
+          <p class="post-description">{{ page.description }}</p>
+          <div class="cv-intro-content">
+            <nav class="cv-contact" aria-label="CV contact links">
+              <a href="mailto:{{ cv.email }}">{{ cv.email }}</a>
+              {% for social in cv.social_networks %}
+                <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer">{{ social.network }}</a>
+              {% endfor %}
+              <a href="{{ cv.website }}" target="_blank" rel="noopener noreferrer">Portfolio</a>
+            </nav>
+            {% if cv.profile %}
+              <p class="cv-research-profile">{{ cv.profile | escape }}</p>
+            {% endif %}
+          </div>
+        </header>
+        <section id="cv-timeline" class="cv-timeline" aria-label="Chronological CV" hidden>
+          <h2>Chronological record</h2>
+          <div id="cv-timeline-items" class="cv-entry-list"></div>
+        </section>
 
-  <article class="cv-content" id="cv-sections">
-    {% for section_pair in cv.sections %}
-      {% assign title = section_pair[0] %}
-          {% if title == "Languages" %}{% continue %}{% endif %}
-      {% assign entries = section_pair[1] %}
-      <section class="cv-section" data-cv-section="{{ title | slugify }}" data-cv-title="{{ title | escape }}" aria-labelledby="{{ title | slugify }}-heading">
-        <details class="cv-details" open>
-          <summary>
-            <span id="{{ title | slugify }}-heading" role="heading" aria-level="2">{% if title == "Technical Skills" %}Skills{% elsif title == "Awards" %}Honours and Awards{% else %}{{ title }}{% endif %}</span>
-            <span class="cv-details-count">{% if title == "Technical Skills" %}{{ entries.size | plus: 1 }} categories{% else %}{{ entries.size }} entries{% endif %}</span>
-          </summary>
-          <div class="cv-details-body">
-
-        {% if title == 'Technical Skills' %}
-          <dl class="cv-skills">
-            {% for entry in entries %}
-              <div data-cv-short-values="{{ entry.short_values | escape }}">
-                <dt>{{ entry.name }}</dt>
-                <dd>{{ entry.values }}</dd>
-              </div>
-            {% endfor %}
-            <div class="cv-language-skills">
-              <dt>Languages</dt>
-              <dd>{% for language in cv.sections.Languages %}{{ language.name | escape }} ({{ language.values | escape }}){% unless forloop.last %}, {% endunless %}{% endfor %}</dd>
-            </div>
-          </dl>
-        {% else %}
-          <div class="{% if title == 'Education' or title == 'Professional Experience' or title == 'Manuscripts' or title == 'Completed Research' or title == 'Working Drafts & Notes' or title == 'Programming Experience' %}cv-entry-list{% else %}cv-compact-grid{% endif %}">
-            {% for entry in entries %}
-              <article
-                class="{% if title == 'Education' or title == 'Professional Experience' or title == 'Manuscripts' or title == 'Completed Research' or title == 'Working Drafts & Notes' or title == 'Programming Experience' %}cv-entry{% else %}cv-compact-entry{% endif %}"
-                data-cv-record
-                data-cv-date="{{ entry.date | default: '' | escape }}"
-                {% if title == 'Education' %}data-cv-graduation-key="{{ entry.subtitle | slugify }}"{% endif %}
-                {% if title == 'Awards' and entry.role == 'Academic Scholarship' %}data-cv-scholarship-key="{{ entry.name | slugify }}"{% endif %}
-              >
-                <div class="cv-entry-heading">
-                  <div>
-                    <h3>
-                      {% assign cv_primary_link = entry.url %}
-                      {% unless cv_primary_link %}
-                        {% if entry.links and entry.links.size > 0 %}
-                          {% assign cv_primary_link = entry.links.first.url %}
-                        {% endif %}
-                      {% endunless %}
-                      {% if cv_primary_link %}<a href="{{ cv_primary_link }}" class="cv-primary-link" target="_blank" rel="noopener noreferrer">{% endif %}
-                      {% if entry.role %}<span class="cv-entry-role">{{ entry.role }}</span><span class="cv-entry-separator" aria-hidden="true"> · </span>{% endif %}
-                      {% if title == 'Programming Experience' %}
-                        <span class="cv-entry-name">{{ entry.name | escape }}</span>
-                      {% else %}
-                        <span class="cv-entry-name" title="{{ entry.degree | default: entry.name | escape }}">{{ entry.subtitle | default: entry.degree | default: entry.name }}</span>
-                      {% endif %}
-                      {% if cv_primary_link %}</a>{% endif %}
-                    </h3>
-                    {% assign cv_org_name = entry.institution | default: entry.organization | default: '' | downcase %}
-                    {% assign cv_academic_context = false %}
-                    {% if title == 'Education' or title == 'Academic Experience' or title == 'Awards' or title == 'Manuscripts' or title == 'Completed Research' or title == 'Working Drafts & Notes' or title == 'Selected Academic Projects' or title == 'Schools' or title == 'Selected Extracurricular Activities' or title == 'Leadership' %}
-                      {% assign cv_academic_context = true %}
-                    {% endif %}
-                    {% assign cv_org_logo = nil %}
-                    {% assign cv_hide_org_icon = false %}
-                    {% for cv_logo_rule in site.data.cv_organization_logos %}
-                      {% if cv_org_name contains cv_logo_rule.match %}
-                        {% assign cv_hide_org_icon = cv_logo_rule.hide %}
-                        {% if cv_logo_rule.issuer_key %}
-                          {% assign cv_issuer_logo = site.data.credential_issuers[cv_logo_rule.issuer_key] %}
-                          {% assign cv_org_logo = cv_issuer_logo.logo %}
-                        {% elsif cv_academic_context and cv_logo_rule.academic_logo %}
-                          {% assign cv_org_logo = cv_logo_rule.academic_logo %}
-                        {% else %}
-                          {% assign cv_org_logo = cv_logo_rule.logo %}
-                        {% endif %}
-                        {% break %}
-                      {% endif %}
-                    {% endfor %}
-                    {% assign cv_org_logo_src = cv_org_logo %}
-                    {% if cv_org_logo contains '/assets/' %}
-                      {% assign cv_org_logo_src = cv_org_logo | relative_url %}
-                    {% endif %}
-                    {% assign cv_fallback_icon = 'fa-building-columns' %}
-                    {% if cv_org_name contains 'actinver' %}
-                      {% assign cv_fallback_icon = 'fa-chart-line' %}
-                    {% elsif cv_org_name contains 'openai' or cv_org_name contains 'python library' %}
-                      {% assign cv_fallback_icon = 'fa-code' %}
-                    {% elsif cv_org_name contains 'paletas loreto' %}
-                      {% assign cv_fallback_icon = 'fa-store' %}
-                    {% elsif cv_org_name contains 'springer' or cv_org_name contains 'journal' %}
-                      {% assign cv_fallback_icon = 'fa-book-open' %}
-                    {% elsif cv_org_name contains 'research' %}
-                      {% assign cv_fallback_icon = 'fa-flask' %}
-                    {% endif %}
-                    {% if entry.institution %}
-                      <p class="cv-organization">
-                        {% unless cv_hide_org_icon %}
-                        <span class="cv-org-symbol" aria-hidden="true">
-                          {% if cv_org_logo %}
-                            <img class="cv-org-logo" src="{{ cv_org_logo_src | escape }}" alt="" width="16" height="16" data-cv-org-logo hidden>
+        <article class="cv-content" id="cv-sections">
+          {% for section_pair in cv.sections %}
+            {% assign title = section_pair[0] %}
+            {% if title == 'Languages' %}{% continue %}{% endif %}
+            {% assign entries = section_pair[1] %}
+            <section
+              class="cv-section"
+              data-cv-section="{{ title | slugify }}"
+              data-cv-title="{{ title | escape }}"
+              aria-labelledby="{{ title | slugify }}-heading"
+            >
+              <details class="cv-details" open>
+                <summary>
+                  <span id="{{ title | slugify }}-heading" role="heading" aria-level="2">
+                    {%- if title == 'Technical Skills' %}Skills{% elsif title == 'Awards' %}Honours and Awards{% else %}{{ title }}{% endif -%}
+                  </span>
+                  <span class="cv-details-count">
+                    {%- if title == 'Technical Skills' %}{{ entries.size | plus: 1 }} categories{% else %}{{ entries.size }} entries{% endif -%}
+                  </span>
+                </summary>
+                <div class="cv-details-body">
+                  {% if title == 'Technical Skills' %}
+                    <dl class="cv-skills">
+                      {% for entry in entries %}
+                        <div data-cv-short-values="{{ entry.short_values | escape }}">
+                          <dt>{{ entry.name }}</dt>
+                          <dd>{{ entry.values }}</dd>
+                        </div>
+                      {% endfor %}
+                      <div class="cv-language-skills">
+                        <dt>Languages</dt>
+                        <dd>
+                          {% for language in cv.sections.Languages -%}
+                            {{- language.name | escape }} ({{ language.values | escape }}){% unless forloop.last %}, {% endunless -%}
+                          {%- endfor %}
+                        </dd>
+                      </div>
+                    </dl>
+                  {% else %}
+                    <div class="{% if title == 'Education' or title == 'Professional Experience' or title == 'Manuscripts' or title == 'Completed Research' or title == 'Working Drafts & Notes' or title == 'Programming Experience' %}cv-entry-list{% else %}cv-compact-grid{% endif %}">
+                      {% for entry in entries %}
+                        <article
+                          class="{% if title == 'Education' or title == 'Professional Experience' or title == 'Manuscripts' or title == 'Completed Research' or title == 'Working Drafts & Notes' or title == 'Programming Experience' %}cv-entry{% else %}cv-compact-entry{% endif %}"
+                          data-cv-record
+                          data-cv-date="{{ entry.date | default: '' | escape }}"
+                          {% if title == 'Education' %}
+                            data-cv-graduation-key="{{ entry.subtitle | slugify }}"
                           {% endif %}
-                          <i class="fa-solid {{ cv_fallback_icon }} cv-org-icon" aria-hidden="true"></i>
-                        </span>
-                        {% endunless %}
-                        {% if entry.institution_url %}<a href="{{ entry.institution_url }}" target="_blank" rel="noopener noreferrer">{% endif %}
-                        {{ entry.institution }}
-                        {% if entry.institution_url %}</a>{% endif %}
-                      </p>
-                    {% endif %}
-                    {% if entry.organization %}
-                      <p class="cv-organization">
-                        {% unless cv_hide_org_icon %}
-                        <span class="cv-org-symbol" aria-hidden="true">
-                          {% if cv_org_logo %}
-                            <img class="cv-org-logo" src="{{ cv_org_logo_src | escape }}" alt="" width="16" height="16" data-cv-org-logo hidden>
+                          {% if title == 'Awards' and entry.role == 'Academic Scholarship' %}
+                            data-cv-scholarship-key="{{ entry.name | slugify }}"
                           {% endif %}
-                          <i class="fa-solid {{ cv_fallback_icon }} cv-org-icon" aria-hidden="true"></i>
-                        </span>
-                        {% endunless %}
-                        {% if entry.organization_url %}<a href="{{ entry.organization_url }}" target="_blank" rel="noopener noreferrer">{% endif %}
-                        {{ entry.organization }}
-                        {% if entry.organization_url %}</a>{% endif %}
-                      </p>
-                    {% endif %}
-                    {% if entry.links %}
-                      <p class="cv-links{% if entry.paper_hide_redundant_links %} cv-paper-redundant-links{% endif %}">
-                        {% for link in entry.links %}
-                          <a href="{{ link.url | escape }}" target="_blank" rel="noopener noreferrer">{% if link.url contains 'zenodo.org' or link.url contains 'zenodo.' %}<img class="cv-zenodo-mark" src="https://about.zenodo.org/static/img/icons/zenodo-icon-blue.svg" alt="" width="14" height="14" aria-hidden="true" loading="lazy">{% endif %}{{ link.label | escape }}{% if link.doi %}{% unless link.label == "DOI" %} · DOI{% endunless %}: {{ link.doi | escape }}{% endif %}</a>
-                        {% endfor %}
-                      </p>
-                    {% endif %}
-                  </div>
-                  <p class="cv-meta">
-                    {% if entry.date %}<span class="cv-date">{{ entry.date }}</span>{% endif %}
-                    {% if entry.location %}<span class="cv-location">{{ entry.location }}</span>{% endif %}
-                    {% if entry.credential %}<span class="cv-credential">{{ entry.credential }}</span>{% endif %}
-                  </p>
+                        >
+                          <div class="cv-entry-heading">
+                            <div>
+                              <h3>
+                                {% assign cv_primary_link = entry.url %}
+                                {% unless cv_primary_link %}
+                                  {% if entry.links and entry.links.size > 0 %}
+                                    {% assign cv_primary_link = entry.links.first.url %}
+                                  {% endif %}
+                                {% endunless %}
+                                {% if cv_primary_link -%}
+                                  <a href="{{ cv_primary_link }}" class="cv-primary-link" target="_blank" rel="noopener noreferrer">
+                                {%- endif %}
+                                {% if entry.role -%}
+                                  <span class="cv-entry-role">{{ entry.role }}</span><span class="cv-entry-separator" aria-hidden="true"> · </span>
+                                {%- endif %}
+                                {% if title == 'Programming Experience' %}
+                                  <span class="cv-entry-name">{{ entry.name | escape }}</span>
+                                {% else %}
+                                  <span class="cv-entry-name" title="{{ entry.degree | default: entry.name | escape }}">
+                                    {{- entry.subtitle | default: entry.degree | default: entry.name -}}
+                                  </span>
+                                {% endif %}
+                                {% if cv_primary_link %}</a>{% endif %}
+                              </h3>
+                              {% assign cv_org_name = entry.institution | default: entry.organization | default: '' | downcase %}
+                              {% assign cv_academic_context = false %}
+                              {% if title == 'Education'
+                                or title == 'Academic Experience'
+                                or title == 'Awards'
+                                or title == 'Manuscripts'
+                                or title == 'Completed Research'
+                                or title == 'Working Drafts & Notes'
+                                or title == 'Selected Academic Projects'
+                                or title == 'Schools'
+                                or title == 'Selected Extracurricular Activities'
+                                or title == 'Leadership'
+                              %}
+                                {% assign cv_academic_context = true %}
+                              {% endif %}
+                              {% assign cv_org_logo = null %}
+                              {% assign cv_hide_org_icon = false %}
+                              {% for cv_logo_rule in site.data.cv_organization_logos %}
+                                {% if cv_org_name contains cv_logo_rule.match %}
+                                  {% assign cv_hide_org_icon = cv_logo_rule.hide %}
+                                  {% if cv_logo_rule.issuer_key %}
+                                    {% assign cv_issuer_logo = site.data.credential_issuers[cv_logo_rule.issuer_key] %}
+                                    {% assign cv_org_logo = cv_issuer_logo.logo %}
+                                  {% elsif cv_academic_context and cv_logo_rule.academic_logo %}
+                                    {% assign cv_org_logo = cv_logo_rule.academic_logo %}
+                                  {% else %}
+                                    {% assign cv_org_logo = cv_logo_rule.logo %}
+                                  {% endif %}
+                                  {% break %}
+                                {% endif %}
+                              {% endfor %}
+                              {% assign cv_org_logo_src = cv_org_logo %}
+                              {% if cv_org_logo contains '/assets/' %}
+                                {% assign cv_org_logo_src = cv_org_logo | relative_url %}
+                              {% endif %}
+                              {% assign cv_fallback_icon = 'fa-building-columns' %}
+                              {% if cv_org_name contains 'actinver' %}
+                                {% assign cv_fallback_icon = 'fa-chart-line' %}
+                              {% elsif cv_org_name contains 'openai' or cv_org_name contains 'python library' %}
+                                {% assign cv_fallback_icon = 'fa-code' %}
+                              {% elsif cv_org_name contains 'paletas loreto' %}
+                                {% assign cv_fallback_icon = 'fa-store' %}
+                              {% elsif cv_org_name contains 'springer' or cv_org_name contains 'journal' %}
+                                {% assign cv_fallback_icon = 'fa-book-open' %}
+                              {% elsif cv_org_name contains 'research' %}
+                                {% assign cv_fallback_icon = 'fa-flask' %}
+                              {% endif %}
+                              {% if entry.institution %}
+                                <p class="cv-organization">
+                                  {% unless cv_hide_org_icon %}
+                                    <span class="cv-org-symbol" aria-hidden="true">
+                                      {% if cv_org_logo %}
+                                        <img
+                                          class="cv-org-logo"
+                                          src="{{ cv_org_logo_src | escape }}"
+                                          alt=""
+                                          width="16"
+                                          height="16"
+                                          data-cv-org-logo
+                                          hidden
+                                        >
+                                      {% endif %}
+                                      <i class="fa-solid {{ cv_fallback_icon }} cv-org-icon" aria-hidden="true"></i>
+                                    </span>
+                                  {% endunless %}
+                                  {% if entry.institution_url -%}
+                                    <a href="{{ entry.institution_url }}" target="_blank" rel="noopener noreferrer">
+                                  {%- endif %}
+                                  {{ entry.institution }}
+                                  {% if entry.institution_url %}</a>{% endif %}
+                                </p>
+                              {% endif %}
+                              {% if entry.organization %}
+                                <p class="cv-organization">
+                                  {% unless cv_hide_org_icon %}
+                                    <span class="cv-org-symbol" aria-hidden="true">
+                                      {% if cv_org_logo %}
+                                        <img
+                                          class="cv-org-logo"
+                                          src="{{ cv_org_logo_src | escape }}"
+                                          alt=""
+                                          width="16"
+                                          height="16"
+                                          data-cv-org-logo
+                                          hidden
+                                        >
+                                      {% endif %}
+                                      <i class="fa-solid {{ cv_fallback_icon }} cv-org-icon" aria-hidden="true"></i>
+                                    </span>
+                                  {% endunless %}
+                                  {% if entry.organization_url -%}
+                                    <a href="{{ entry.organization_url }}" target="_blank" rel="noopener noreferrer">
+                                  {%- endif %}
+                                  {{ entry.organization }}
+                                  {% if entry.organization_url %}</a>{% endif %}
+                                </p>
+                              {% endif %}
+                              {% if entry.links %}
+                                <p class="cv-links{% if entry.paper_hide_redundant_links %} cv-paper-redundant-links{% endif %}">
+                                  {% for link in entry.links %}
+                                    <a href="{{ link.url | escape }}" target="_blank" rel="noopener noreferrer">
+                                      {%- if link.url contains 'zenodo.org' or link.url contains 'zenodo.' -%}
+                                        <img
+                                          class="cv-zenodo-mark"
+                                          src="https://about.zenodo.org/static/img/icons/zenodo-icon-blue.svg"
+                                          alt=""
+                                          width="14"
+                                          height="14"
+                                          aria-hidden="true"
+                                          loading="lazy"
+                                        >
+                                      {%- endif -%}
+                                      {{- link.label | escape -}}
+                                      {%- if link.doi -%}
+                                        {%- unless link.label == 'DOI' %} · DOI{% endunless %}: {{ link.doi | escape -}}
+                                      {%- endif -%}
+                                    </a>
+                                  {% endfor %}
+                                </p>
+                              {% endif %}
+                            </div>
+                            <p class="cv-meta">
+                              {% if entry.date -%}
+                                <span class="cv-date">{{ entry.date }}</span>
+                              {%- endif %}
+                              {% if entry.location -%}
+                                <span class="cv-location">{{ entry.location }}</span>
+                              {%- endif %}
+                              {% if entry.credential -%}
+                                <span class="cv-credential">{{ entry.credential }}</span>
+                              {%- endif %}
+                            </p>
+                          </div>
+                          {% if entry.highlights %}
+                            <ul class="cv-highlights">
+                              {% for item in entry.highlights %}
+                                <li>{{ item | escape }}</li>
+                              {% endfor %}
+                            </ul>
+                          {% endif %}
+                        </article>
+                      {% endfor %}
+                    </div>
+                  {% endif %}
                 </div>
-                {% if entry.highlights %}
-                  <ul class="cv-highlights">
-                    {% for item in entry.highlights %}
-                      <li>{{ item | escape }}</li>
-                    {% endfor %}
-                  </ul>
-                {% endif %}
-              </article>
-            {% endfor %}
-          </div>
-        {% endif %}
-
-          </div>
-        </details>
-      </section>
-    {% endfor %}
-  </article>
+              </details>
+            </section>
+          {% endfor %}
+        </article>
       </div>
       <div class="cv-paged-preview" id="cv-paged-preview" aria-label="Page-by-page CV preview" hidden></div>
     </div>

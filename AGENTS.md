@@ -69,14 +69,13 @@ Do not rename routes or navigation labels without an explicit request.
 - For the La Catarina AbaQuant technical article, the publisher's first-listed author is Heriberto Espino Montelongo; the CV role is `First Author · Published Technical Article` (not a peer-reviewed journal paper, not sole authorship). Preserve Owen Paredes Conde as coauthor in article metadata.
 - CV semibold description emphasis should cover a complete label before the colon (e.g. `Stochastic geometry:`) at most once across the source, and should not repeat `PyTorch:` emphasis or highlight scattered software terms throughout technical skills. See `docs/CV_HANDOFF.md`.
 
-
 - The public CV is enabled at `/cv/`, linked from the homepage and top navigation.
 - The structured, public source of truth is `_data/cv.yml`. Keep claims, dates, institutions, and links backed by evidence; edit the data before editing output markup.
 - `_includes/cv/render.liquid` renders the page, `assets/js/cv-customize.js` handles chronological sorting, section selection, and print controls, and `_sass/_cv.scss` contains page-scoped styles.
 - Available printable designs are **Personal · navy**, **Harvard-inspired · classic** (not official), **Europass-inspired · European CV**, **Europass Minimal · academic**, **Modern minimal**, **Research editorial**, and **Compact professional**, all one column. Both Europass-inspired designs are independent academic styles, not official EU-issued templates. Changing fonts, accent colors, paper size, spacing, margins, content visibility, print entry inclusion, live preview mode, and included sections must not alter the underlying CV data. Titles should link to sourced resource URLs, and institution/employer links require verified YAML values.
 - Institution/organization marks on the CV are defined in `_data/cv_organization_logos.yml`; reuse `_data/credential_issuers.yml` where possible. Load logos only from documented organization sources and retain the generic accessible-name-preserving pictogram fallback when an asset is missing or blocked. The **Show icons** toggle hides both. Never invent a third-party logo.
 - The on-screen preview assembles numbered A4/Letter sheets from visible records; the original `#cv-document` remains the only printable source. The browser Print / Save as PDF dialog controls final pagination. A right-anchored name-header settings toggle opens a floating panel with a sticky print/export button; no persistent gutter is reserved. Keep all records readable without JavaScript.
-- **Academic Europass Minimal:** STIX Two Text is the default Google Font for this template; explicit font selections remain available. The name remains centered across the page, while contact links and the justified research profile share the same right-hand content column as CV entries, aligned precisely to the right of the date gutter. The date-column and gap variables are reused in reading, paper preview and native print; narrow screens retain the same two-column relationship with a responsive date gutter. The CV header retains email, LinkedIn, GitHub, ORCID and Portfolio only; Google Scholar, ResearchGate and SSRN remain in shared public identity metadata and discovery pages, not the CV header.
+- **Academic Europass Minimal:** STIX Two Text is the default Google Font for this template; explicit font selections remain available. The name remains centered across the page. Contact links and the justified research profile occupy a centered measure slightly wider than the entry content column. Equal side insets use `calc(var(--cv-date-column) - 1% + var(--cv-column-gap))`; reading view removes the reserved settings-toggle padding so the measure is centered on the document. Paper preview and native print use the same symmetric geometry, with a responsive date gutter on narrow screens. The CV header retains email, LinkedIn, GitHub, ORCID and Portfolio only; Google Scholar, ResearchGate and SSRN remain in shared public identity metadata and discovery pages, not the CV header.
 - As of 2026-11-09, all CV sections are native open-by-default disclosures. The right-anchored settings panel includes section include/exclude checkboxes plus drag and accessible Up/Down section reordering. Reorder persists only in browser `localStorage` (`cv-section-order-v2`), with Reset restoring YAML order. Paper preview and printing always contain selected entries even when their reading-view sections are collapsed. The user-confirmed expected graduation date is December 2026 for **both** Data Science and Actuarial Science; `_data/cv.yml` is canonical. Preserve Europass's default section order until manually overridden.
 - The LaTeX source and original PDF may contain private contact details and remain outside this public repository. Do not check in the uploaded source or private PDF merely to provide a downloadable CV.
 - The uploaded XeLaTeX variant uses Helvetica Neue when available and a portable font fallback otherwise; inspect every compiled page and logs after changes.
@@ -167,11 +166,11 @@ For visual work, start the Docker site and verify desktop/mobile, light/dark mod
 - The CV starts full-width with **collapsed settings**: icon-only chevron at upper left and a print icon below. Do not restore a wide button toolbar by default. Keyboard and screen-reader labels must remain functional. The theme back-to-top control is disabled site-wide in `_config.yml` (`back_to_top: false`), with CV CSS retained as defensive fallback.
 - CV icons appear **only beside institutions/organizations**, using verified logos or fallback pictograms; do not insert icons before position titles, awards, credentials, skills or languages. Preserve the `Show icons` toggle in both screen and PDF layouts.
 - The CV **Credentials** section is a curated snapshot of `_data/credentials.yml`: completed specializations first, then independent courses in exactly their source order. Do not invent statuses or copy constituent courses as new distinct specializations. When editing credentials, update both sources together or use a verified synchronization workflow.
-- The two Elsevier CV records have distinct statuses: **Under Review** at *Discrete Applied Mathematics* and **Under Revision** at *Computational Geometry*, synchronized with the current individual paper pages. Do not imply acceptance or publication.
+- The two Elsevier CV records have distinct statuses: **Under Review** at _Discrete Applied Mathematics_ and **Under Revision** at _Computational Geometry_, synchronized with the current individual paper pages. Do not imply acceptance or publication.
 
 - The owner's UDLAP crest applies to academic-section CV entries; the orange UDLAP wordmark applies to professional/nonacademic entries. Both and the owner-supplied Paletas Loreto, MAA/Putnam, FIRA and Kaxa Nuk logos are stored locally as optimized WebP assets under `assets/img/cv-organizations/`; keep fallback icons for loading failures. The redundant second "Academic Assistant in Matrix Theory Course" entry is intentionally removed.
 
-- The `/papers/` archive puts all unsubmitted manuscripts, lectures and tutorials in the **Working Drafts & Ongoing Research** section below actual submitted manuscripts; it has **no separate Featured section**. The first item in the working-draft grid is *Smoothness-Integrated Trend Distances with Nonzero Difference Drift*. Its detail page is `_pages/papers/smoothness-integrated-trend-distances.md`.
+- The `/papers/` archive puts all unsubmitted manuscripts, lectures and tutorials in the **Working Drafts & Ongoing Research** section below actual submitted manuscripts; it has **no separate Featured section**. The first item in the working-draft grid is _Smoothness-Integrated Trend Distances with Nonzero Difference Drift_. Its detail page is `_pages/papers/smoothness-integrated-trend-distances.md`.
 - The same trend-distance manuscript appears first in the CV Research section. Do not conflate its mathematical definitions and synthetic example with empirical change-point validation or a completed agricultural application. The PDF upload remains a chat attachment and is not a website asset: do not add a `pdf` link until a real public PDF is published.
 
 - Five uploaded manuscripts/learning documents (Oct 2026) and the earlier smoothness-distance draft are in the same **Working Drafts** grid, sorted by `importance`, never marked `featured: true`; the Submitted Manuscripts section remains above them. The newer JFM WTI reviewer manuscript has an owner-confirmed **Submitted** status as of 2026-11-09; that is not equivalent to Under Review or acceptance. Other working drafts have unverified submission. The 53-slide Componentwise Isomap item is a **lecture** and the seven-page Max-Cut/EVA item is a **tutorial**, not submitted papers.
@@ -219,7 +218,7 @@ For visual work, start the Docker site and verify desktop/mobile, light/dark mod
   Ongoing Research** (3 + 1 + 13 existing records). Keep the authorship
   and review statuses unchanged, and preserve section-local sorting.
 - Europass mode must follow the European Commission CV information architecture: **Work Experience → Education and Training → Personal Skills (mother tongue, other languages, digital skills) → Additional Information**. Preserve all user-selected CV sections, reorder only the Europass presentation, and show the date in a left column with qualification/role/employer to the right. Never fabricate missing CEFR subskill scores or claim the output is an official EU-issued Europass PDF. All sections must appear in the A4/Letter paper preview and browser print, and source YAML stays intact.
-- Harvard paper preview and the real print version must match the requested two-sided heading (organization/name left, city/date right) at *physical page width*, including on narrow browser windows. No excessive viewport-dependent word wrapping. The only left-header control is the settings chevron; do not reintroduce the printer icon. Browser interaction checks are in `test/visual/interactions.spec.js` and static checks in `test/style_contract.js`.
+- Harvard paper preview and the real print version must match the requested two-sided heading (organization/name left, city/date right) at _physical page width_, including on narrow browser windows. No excessive viewport-dependent word wrapping. The only left-header control is the settings chevron; do not reintroduce the printer icon. Browser interaction checks are in `test/visual/interactions.spec.js` and static checks in `test/style_contract.js`.
 
 - Wide **reading mode** (Balanced or Compact) groups each CV entry's title, organization, links, and highlights into a cohesive typographic block, with the organization more prominent than descriptive text. It also covers chronological sorting. These CSS overrides apply only at `data-cv-preview="reading"`, explicitly excluding LaTeX density, Harvard, and Europass; do not let them affect actual print or paper previews. See `docs/CV_HANDOFF.md`.
 
@@ -246,13 +245,13 @@ For visual work, start the Docker site and verify desktop/mobile, light/dark mod
 
 - **Auto-balanced CV print whitespace (2026-10-29):** See `docs/CV_HANDOFF.md`. One-page A4/Letter selections receive a measured top offset so unused paper space above/below is approximately equal, calculated under the chosen paper density, font size, print margins, and section filters; multi-page CVs retain symmetric fixed `@page` margins and native pagination. Keep offscreen measurement hidden in wide reading mode, restore density, and test both one-page and multi-page layouts.
 
-- **Scholarship-impact CV pass (2026-10-29):** Ten `_data/cv.yml` highlights now communicate verified scale and relevance in at most 81 characters each. Preserve the distinction between observed cohorts (6,627 / 3,241 students; 26,140 classroom observations / 769 classrooms), Agrocebada's 59 unobserved-target estimates, and *actual downstream impact*. Never fabricate beneficiaries, causal educational effects, deployment or community adoption. Evidence, source links and follow-up validation are documented in `docs/CV_HANDOFF.md`; retain the 94-character print contract.
+- **Scholarship-impact CV pass (2026-10-29):** Ten `_data/cv.yml` highlights now communicate verified scale and relevance in at most 81 characters each. Preserve the distinction between observed cohorts (6,627 / 3,241 students; 26,140 classroom observations / 769 classrooms), Agrocebada's 59 unobserved-target estimates, and _actual downstream impact_. Never fabricate beneficiaries, causal educational effects, deployment or community adoption. Evidence, source links and follow-up validation are documented in `docs/CV_HANDOFF.md`; retain the 94-character print contract.
 
 - **Mathematics Learning Center research leadership (2026-10-29):** User-confirmed autonomy to frame institutional research questions, independently design analyses, explain findings to technical and nontechnical leaders, and propose improvements. The CV retains its five technical bullets and adds three short leadership/translation/decision-support bullets (maximum 87 characters). Do not claim student/instructor wrongdoing, causal effects of tutoring incentives, or implemented institutional changes. See `docs/CV_HANDOFF.md`.
 
-- **CV institutional/Zenodo updates (2026-10-30):** The UDLAP directory lists `Preety Good Quantum OE` (official spelling), Spring 2026, with the owner's public UDLAP email. The President role now links to the canonical directory **without** the `#:~:text=` fragment (updated 2026-11-10), to avoid malformed/redundant printed links; printed CV pages suppress the duplicate resource line but retain the clickable role and organization. The interactive CV still displays the resource link. Match the approved quantum-cat artwork before generic UDLAP (`assets/img/cv-organizations/preety-good-quantum-cat.webp`); retain the older navy-Q asset as historical provenance; do not confuse it with AbaQuant. AbaQuant's icon uses canonical `AbaQuant/AbaQuant/docs/_static/q_dark.png`. Zenodo links get a purely decorative official icon beside accessible labels; CIMAT is credited as *presentation venue*, not research employer. Trend Estimation begins May 2026 (original repo creation); AwesomeFigures October 2026; Docling Math September 2026; all Programming Experience entries are marked ongoing at owner's request; Marp is in Visualization & Documents. See `docs/CV_HANDOFF.md`, preserve historical logos and research classification boundaries.
+- **CV institutional/Zenodo updates (2026-10-30):** The UDLAP directory lists `Preety Good Quantum OE` (official spelling), Spring 2026, with the owner's public UDLAP email. The President role now links to the canonical directory **without** the `#:~:text=` fragment (updated 2026-11-10), to avoid malformed/redundant printed links; printed CV pages suppress the duplicate resource line but retain the clickable role and organization. The interactive CV still displays the resource link. Match the approved quantum-cat artwork before generic UDLAP (`assets/img/cv-organizations/preety-good-quantum-cat.webp`); retain the older navy-Q asset as historical provenance; do not confuse it with AbaQuant. AbaQuant's icon uses canonical `AbaQuant/AbaQuant/docs/_static/q_dark.png`. Zenodo links get a purely decorative official icon beside accessible labels; CIMAT is credited as _presentation venue_, not research employer. Trend Estimation begins May 2026 (original repo creation); AwesomeFigures October 2026; Docling Math September 2026; all Programming Experience entries are marked ongoing at owner's request; Marp is in Visualization & Documents. See `docs/CV_HANDOFF.md`, preserve historical logos and research classification boundaries.
 
-- **Author-supplied SSRN/tracker links (2026-10-30):** Stepping–Stone CV links its existing SSRN abstract 7634746 (also on the canonical paper page). Unit-Region links its Elsevier Author Hub tracking page in the CV and as a *secondary* `resource_url` on the paper page, preserving the primary PDF. This UUID-bearing tracker can be a private capability link: never treat it as a publication or as evidence of a new review decision; remove/revoke if the owner discovers it exposes nonpublic editorial material. See `docs/CV_HANDOFF.md`.
+- **Author-supplied SSRN/tracker links (2026-10-30):** Stepping–Stone CV links its existing SSRN abstract 7634746 (also on the canonical paper page). Unit-Region links its Elsevier Author Hub tracking page in the CV and as a _secondary_ `resource_url` on the paper page, preserving the primary PDF. This UUID-bearing tracker can be a private capability link: never treat it as a publication or as evidence of a new review decision; remove/revoke if the owner discovers it exposes nonpublic editorial material. See `docs/CV_HANDOFF.md`.
 
 - **Academic project images (2026-10-30):** Nine course projects now use unique editable 1200×675 card SVGs and separate 794×1123 A4-overview SVGs. Exact executed notebook figures are embedded in the S&P 500, Star Wars and crypto cards; other diagrams are explicitly schematic. The A4 pages are source-derived overviews, **not scans of original first pages**. See `docs/ACADEMIC_PROJECT_VISUALS.md` for project-to-source mapping, visual limitations, and image-handling rules. Run `node scripts/validate-academic-project-visuals.mjs` and the Jekyll/browser checks after any visual changes. Do not delete the older generic SVGs because unmodified project records may still reference them.
 
@@ -268,10 +267,9 @@ For visual work, start the Docker site and verify desktop/mobile, light/dark mod
 
 - **Native CV print must use real paper-preview pages (2026-11-02):** Regression discovered that the previous `@media print` stylesheet forced `#cv-paged-preview {display:none!important}` and `#cv-document {display:block!important}`, so the Print button printed the full-width source rather than the user's A4/Letter page preview. The fixed path sets `data-cv-printing=true`, builds **all** measured pages via `renderPagedPreview(true)` (also for Ctrl+P when reading mode is selected), rasterizes only SVG graphics **inside the printable pages**, and uses `@media print` to print `#cv-paged-preview` with `#cv-document` hidden. Every generated page but the last has `break-after:page`; the user's existing dynamic `@page` size/margins remain authoritative, without a second sheet-padding margin. `afterprint` restores prior density, disclosures, bitmap imagery and reading/paper screen mode. Native-beforeprint can run after media changes: `data-cv-print-measuring=true` enforces true physical-sheet dimensions during pagination even then. Browser tests must assert displayed print clones, source hidden, page breaks, and a real PDF generated for A4 and Letter. Do not regress to merely switching density on `#cv-document`. See `docs/CV_HANDOFF.md`.
 
-
 ## JFM submitted manuscript and public evidence (2026-11-09)
 
-The user explicitly confirmed submission to Wiley's *The Journal of Futures Markets* of
+The user explicitly confirmed submission to Wiley's _The Journal of Futures Markets_ of
 **When Does Posterior Integration Change Option Values? Evidence from WTI Average Price Options**.
 It is **Submitted**, not proven to be Under Review, accepted or published.
 Update the existing canonical paper URL
@@ -299,7 +297,6 @@ left untouched, but no longer used as the newly submitted manuscript.
 The reviewer files must stay anonymized; identifying title page, editable
 source ZIP and commercial market data are **never** exported.
 
-
 ## Owner-curated Papers listing exclusions (2026-11-09)
 
 By explicit owner request, the six records listed below must **not appear as
@@ -312,6 +309,7 @@ after selecting `portfolio_type: paper` in both `_pages/papers.md`
 and `_pages/about.md`.
 
 Unlisted sources:
+
 - `privileged-template-priors-cnns.md` (direct route: `/projects/cnn-primitive-bases.html`)
 - `bayesian-parameter-uncertainty-wti.md`
 - `guerrero-penalized-trend-estimation.md` (direct route: `/projects/sp500-trend-comparison.html`)
@@ -328,7 +326,6 @@ The JFM/Wiley submission remains listed and unchanged. Production guard
 `scripts/verify-paper-archive.mjs` validates both the exclusions and
 the preserved detail routes. Historical count notes elsewhere in
 this file describe the archival state before this request.
-
 
 ## Mathematical notes consolidated into Research Drafts (2026-11-10)
 
@@ -361,10 +358,9 @@ notes, not a peer-reviewed article. Earlier PDF-upload blockers are superseded.
 The `_pages/notes.md` migration route remains to avoid breaking prior
 links, but should not be re-added to top navigation.
 
-
 ## CV layout and disclosure controls (2026-11-10; latest)
 
-The owner requested **Modern Minimal** as the *default and Reset* template,
+The owner requested **Modern Minimal** as the _default and Reset_ template,
 on both wide and mobile displays. The other five templates remain selectable.
 In the default grouped view the section order is: Education, Professional
 Experience, **Submitted Manuscripts (4)**, **Manuscripts (13)**, then
@@ -399,10 +395,10 @@ the new canonical YAML order. Europass retains its separate European
 section sequence until explicitly reordered; the underlying record fields,
 dates, PDF links and journal statuses must not change.
 
-
 ## 2026-11-10 CV metadata and quantum print-link correction
 
 Latest owner-confirmed details (supersede older screenshot/archive entries):
+
 - Springer Nature · SN Computer Science submission (Activation-Patching):
   **Oct 2026; Puebla, Mexico** (journal/review status unchanged).
 - Wiley · The Journal of Futures Markets submission (Posterior Integration):
@@ -422,8 +418,6 @@ inside `.cv-preview-paper-body` for A4/Letter screen preview and print.
 The organization/title remain clickable, and the underlining on the
 printed organization label is suppressed. Preserve this behavior in
 `test/visual/interactions.spec.js` and `test/style_contract.js`.
-
-
 
 ## Papers archive subsection split (2026-11-11)
 
@@ -453,7 +447,6 @@ in Git under `notes/notes on trend estimation.pdf`. The detail page
 points directly to it, the CV has a PDF link, and both thumbnail
 and detail preview are separate notebook-derived images. This supersedes
 the 2026-11-11 upload blocker; preserve the existing PDF bytes.
-
 
 ## Latest CV sections: Completed Research vs Working Drafts & Notes (2026-11-12)
 
@@ -520,8 +513,8 @@ Independent research **must not be assigned fictitious employers or institutions
 ## 2026-11-15 — Independent Researcher added to Professional Experience
 
 - The owner explicitly approved including independent research and all **five** scientific libraries in **Professional Experience**. The first `_data/cv.yml` Professional Experience item is `Independent Researcher & Scientific Software Developer`, displayed as `Independent Researcher · Scientific Software Developer`, dated **Aug 2024 — Present** based on the documented start of AbaQuant. This describes independent and collaborative research/software activity, **not employment by an institution**: no fictitious `organization:`, `institution:` or `context:` line.
-- Five tightly scoped experience bullets summarize the **four submitted (not accepted/published) journal manuscripts**, **TrendEstimation**, **AbaQuant**, collaborative **ProximityGraphs**, **Docling Math**, **AwesomeFigures**, and the published La Catarina article versus the **author-hosted proposed** interactive ProximityGraphs feature. The sentence about PyPI and Zenodo refers only to *selected* package releases, not to all five projects. Links point to the public Papers archive and GitHub profile.
-- Preserve the **five individual entries** and their verified authorship and links under `Programming Experience`. The OpenAI Python SDK remains a separate *Contributor* entry. Preserve all other experience, scholarly categories, PDF/print display controls, DOI/Zenodo details and release status.
+- Five tightly scoped experience bullets summarize the **four submitted (not accepted/published) journal manuscripts**, **TrendEstimation**, **AbaQuant**, collaborative **ProximityGraphs**, **Docling Math**, **AwesomeFigures**, and the published La Catarina article versus the **author-hosted proposed** interactive ProximityGraphs feature. The sentence about PyPI and Zenodo refers only to _selected_ package releases, not to all five projects. Links point to the public Papers archive and GitHub profile.
+- Preserve the **five individual entries** and their verified authorship and links under `Programming Experience`. The OpenAI Python SDK remains a separate _Contributor_ entry. Preserve all other experience, scholarly categories, PDF/print display controls, DOI/Zenodo details and release status.
 - Validation: `test/style_contract.js` checks truthful first-position and five-library coverage; `test/visual/interactions.spec.js` covers the real CV, on-screen paper preview and native print, including genuine sources and no invented institution. The extra high-level experience item must not be used to reclassify submitted papers as journal publications.
 
 ## 2026-11-15 — Per-degree free-text graduation dates in CV settings
@@ -529,7 +522,7 @@ Independent research **must not be assigned fictitious employers or institutions
 - The CV **Customize CV** panel now includes a clearly labeled `Edit expected graduation dates` disclosure, populated from the two `Education` YAML entries via `degree.subtitle | slugify`: **Data Science** and **Actuarial Science**. Each accepts any **plain text completion string**, rather than enforcing a month/year picker or auto-normalizing a date. The original enrollment-start dates are preserved.
 - The Liquid source stores a stable `data-cv-graduation-key` for each degree record; browser JS updates only the existing `.cv-date` element's `textContent`. Never use `innerHTML` or interpolate arbitrary date text into CSS, HTML attributes, DOM IDs or generated URLs. Underlying `data-cv-date` remains the trusted YAML string for chronological sorting.
 - Per-degree overrides are saved **only in the current browser** under `localStorage["cv-graduation-text-v1"]` (not the repository or other visitors' copies). When storage is blocked, in-session edits still work. Changes are used for grouped view, chronological timeline, paper preview and native print/PDF; the preview cloning process shares edited DOM content. Empty completion text displays only the original enrollment start date.
-- `Reset options` restores the source defaults for *both* degrees and clears local saved overrides. A reload restores custom values when storage is available. The source `_data/cv.yml` dates remain unchanged until explicitly edited in Git.
+- `Reset options` restores the source defaults for _both_ degrees and clears local saved overrides. A reload restores custom values when storage is available. The source `_data/cv.yml` dates remain unchanged until explicitly edited in Git.
 - Playwright test `CV graduation text can be independently edited, printed, remembered and reset` verifies arbitrary wording, both degrees, print rendering, non-HTML injection, persistence, and reset. The static source contract ensures the customization controls and true YAML dates remain in place.
 
 ## 2026-11-15 — Independent-research provenance and current research status
@@ -548,12 +541,13 @@ The first Professional Experience item now makes the scientific stage of each ou
 - The owner prefers the earlier **detailed six-category** presentation for the first Professional Experience item, with: **Mathematical research** (stochastic/computational geometry, machine-learning interpretability, quantitative finance, and separate active statistical/optimization work), **Scientific computing** (TrendEstimation statistical PLS, AbaQuant, collaborative ProximityGraphs, experimental Max-Cut/Max-k-Cut SDP workflows), **Research software engineering** (Docling Math and AwesomeFigures), **Technical writing**, **Reproducibility**, and **Research coordination** (convening meetings, writing reports, presenting progress, incorporating collaborator feedback).
 - The six `_data/cv.yml` `highlights` are now structured as `{label, detail, paper}` entries rather than one-line strings **only for this independent-research role**. All other event bullets remain unchanged. `detail` is full factual context in the reading CV; `paper` plus the label is **at most 94 characters**, respecting the existing one-line PDF constraint. **Do not truncate, clip, or force long reading narratives into printed sheets.**
 - `_includes/cv/render.liquid` emits two escaped spans per structured highlight: `.cv-highlight-detailed` and `.cv-highlight-condensed`, both with a bold category label. `_sass/_cv.scss` displays the full version in reading, the concise version in the actual paginated `.cv-preview-paper-body` for both A4/Letter and print media. Keep six list items, original markers, section controls and no-script behavior.
-- The phrase **SDP (semidefinite programming)** is distinct from **SPD (symmetric positive definite)**. Describing the owner's implementation of solver-based SDP workflows does *not* assert authorship of a new general-purpose SDP solver. Similarly, the four manuscripts are submitted to Elsevier (two), Springer Nature (one), Wiley (one) journals, **not accepted**. TrendEstimation and Max-Cut remain ongoing research, and the ProximityGraphs feature is an author-hosted draft. PyPI and Zenodo identifiers prove software distribution/archiving, not journal peer review.
+- The phrase **SDP (semidefinite programming)** is distinct from **SPD (symmetric positive definite)**. Describing the owner's implementation of solver-based SDP workflows does _not_ assert authorship of a new general-purpose SDP solver. Similarly, the four manuscripts are submitted to Elsevier (two), Springer Nature (one), Wiley (one) journals, **not accepted**. TrendEstimation and Max-Cut remain ongoing research, and the ProximityGraphs feature is an author-hosted draft. PyPI and Zenodo identifiers prove software distribution/archiving, not journal peer review.
 - Static and browser tests now require all six categories, full narrative in reading, six concise visible text entries in paper/print, links and project specifics, and no overflow under existing print guards. Older five-bullet guidance for this role is superseded.
 
 ## 2026-11-16 — Owner-supplied logos and identical research bullets in reading/print
 
 **Owner's latest instruction supersedes the earlier six structured/detailed independent-research bullets.**
+
 - In `_data/cv.yml`, the first Professional Experience entry uses **eight ordinary string highlights**, with the exact same text in reading, paged A4/Letter preview and PDF. The first three cover (1) stochastic/computational geometry, ML interpretability, and quantitative finance; (2) four manuscripts **submitted** to Elsevier (2), Springer Nature, and Wiley; (3) **ongoing** statistical penalized least-squares TrendEstimation and Max-Cut/Max-k-Cut SDP research. The five remaining bullets summarize AbaQuant/ProximityGraphs, Docling Math/AwesomeFigures, technical writing, reproducibility, and meetings/reports/presentations/feedback. All are ≤80 characters after previous Europass print overflow. `_includes/cv/render.liquid` now renders all highlights as escaped strings; the unused `cv-highlight-detailed/condensed` CSS has been removed. Do **not** restore separate reading/print bullet copy or change journal statuses. Individual detailed manuscripts/software/articles remain intact.
 - The owner provided **three exact artwork uploads** and asked for them as compact CV marks: the full square **Paletas Loreto** green-background wordmark, **NYU** (cropped precisely to the purple torch square, removing checkerboard/border and tiny NYU lettering unsuitable for 16px), and the red **IESE** shield (white background made transparent). Preserve colors/artwork; these are not inferred logos. Local optimized 144×144 WebP derivations are `assets/img/cv-organizations/{paletas-loreto-owner,nyu-torch-owner,iese-shield-owner}.webp` and are only ~1.1KB, ~1.9KB, ~4.0KB. Existing predecessor asset(s) are retained. Files were uploaded as real WebP blobs, not SVG/remote proxies.
 - Paletas is matched by `_data/cv_organization_logos.yml`. NYU and IESE are defined once in `_data/credential_issuers.yml` and reused in CV logo matching and Credentials. `_pages/credentials.md` resolves local issuer images through `relative_url` for `/al-folio/` (and custom domain root), preserving offsite issuer URLs and existing visible fallbacks. Do not replace user assets with Google favicons or introduce fake endorsements.
@@ -570,11 +564,9 @@ The first Professional Experience item now makes the scientific stage of each ou
 
 The owner has **explicitly corrected and superseded** the older handoff's assertion that the Academic Assistant merely translated existing slides. In the `Professional Experience` entry `Academic Assistant — Linear Algebra` (UDLAP, Jan–May 2023), the owner authored **full-course LaTeX Beamer presentations**, covering systems of linear equations, vector spaces, linear transformations, eigenvalues, and complex numbers; presented the slides and revised them in response to feedback. Exactly **three concise string highlights** are required, each ≤80 printable characters. Preserve the original employer, dates and title. Do not reintroduce the obsolete “translated existing LaTeX slides” description. Keep `test/style_contract.js` and the Playwright reading/paper/print test in sync with the user-confirmed version, and do not infer a separate formal lecturer position.
 
-
 - **CV print whitespace correction (2026-11-19):** A user-provided six-page A4 PDF showed a page-1 top offset of about 38.5 mm and underfilled middle pages. The paginator measured paper clones at larger screen fonts and gaps than the compact PDF used, so pages broke early. For CV-only printing, reset outer main/post top offsets, offer tighter margin presets (7/5/10/15 mm for latex/narrow/standard/wide), and keep LaTeX-density paper measurement typography exactly matched to the PDF. Preserve the real selectable text, hyperlinks, whole-entry pagination and A4/Letter controls. See `docs/CV_HANDOFF.md` and regression checks.
 
 - **CV native print pagination correction (2026-11-19; supersedes prior forced-break advice):** The owner's latest PDF contained two nearly empty physical pages because screen-approximate `renderPagedPreview` page breaks were FORCED again inside browser print. Never force `break-after:page` on `.cv-preview-page`. Build all selected records as ONE continuous print clone with `renderPagedPreview(true)` and let Chromium paginate naturally using `@page` margins. The on-screen Paper preview remains approximate, not authoritative for actual physical breaks. Preserve all CV content, entry integrity, template and A4/Letter controls, links, SVG rasterization, screen pagination, and restoration. See `docs/CV_HANDOFF.md` and Playwright PDF page-count regression.
-
 
 ## 2026-11-20 — Edit both education dates in the existing CV panel
 
@@ -589,7 +581,7 @@ The owner has **explicitly corrected and superseded** the older handoff's assert
   `cv-graduation-start-text-v1`. Older saved graduation dates must load with
   the published start dates unless the user explicitly edits those starts.
 - `syncGraduationDates()` writes only existing education `.cv-date.textContent`,
-  joining nonempty values with ` — ` and never parsing user input as HTML.
+  joining nonempty values with `—` and never parsing user input as HTML.
   Published `data-cv-date` remains unchanged for the chronological sort.
   Grouped CV, chronology, screen paper preview, and native PDF clone the
   edited source. Browser reload restores both independent overrides, and
@@ -597,7 +589,6 @@ The owner has **explicitly corrected and superseded** the older handoff's assert
 - See `docs/CV_HANDOFF.md`, `test/style_contract.js` and the Playwright
   graduation-date editing and legacy-key regression tests. The 2026-11-15
   note describing immutable start dates has been superseded.
-
 
 ## 2026-11-24 — Elsevier Stepping-Stone paper published (supersedes earlier Under Revision notes)
 
@@ -607,7 +598,6 @@ The owner has **explicitly corrected and superseded** the older handoff's assert
 - Do not infer a final volume/issue or exact day from the DOI. Journal online publication in 2026 may be assigned to a later 2027 issue; the user-provided publisher link and DOI are authoritative. Do not remove the preprint or numerical-validation resources, or promote unrelated manuscripts.
 - Update source/Playwright, archive-verification, and structured-metadata contracts with this reclassification; see `docs/CV_HANDOFF.md`.
 
-
 ## 2026-11-24 — CV Manuscripts includes the published Stepping-Stone article (supersedes earlier CV relocation)
 
 - **Latest owner instruction:** Keep the published Elsevier Stepping-Stone paper **in its original CV position**, alongside the three still-pending journal manuscripts. Rename the CV section from `Submitted Manuscripts` to **`Manuscripts`** (four records: one published, three pending) immediately after Professional Experience. This supersedes the earlier 2026-11-24 direction to put it under CV `Published Articles & Technical Writing`. Preserve the `Published` organization/status, first-author credit, publisher URL, official journal DOI `10.1016/j.comgeo.2026.102287`, SSRN, manuscript PDF, portfolio and **Zenodo validation DOI `10.5281/zenodo.21291269`** with no missing or duplicated record.
@@ -615,13 +605,11 @@ The owner has **explicitly corrected and superseded** the older handoff's assert
 - Update all data-driven CV section references in `_data/cv.yml`, `_includes/cv/render.liquid`, `assets/js/cv-customize.js`, CV source/browser tests and handoff. The new canonical CV section slug is `manuscripts`. Browser-local `cv-section-order-v3` arrays containing the old `submitted-manuscripts` slug are mapped in memory to `manuscripts`, preserving user-specified order. Do not reset saved filters or user PDF settings.
 - Future agents: do **not** move a published record out of the CV Manuscripts section merely because it was published; the owner explicitly wants mixed peer-reviewed stages in that CV grouping. Do not misrepresent the three pending works as published.
 
-
 ## 2026-11-24 — Manuscript display order (latest CV instruction)
 
 - The owner explicitly requests **Stepping-Stone first, then Unit-Region Factorization** in the CV `Manuscripts` section. The actual YAML order in `_data/cv.yml` is (1) published Stepping-Stone, (2) Unit-Region Factorization, (3) Activation-Patching, (4) Wiley WTI options. This supersedes the immediately preceding note's order, not its section name or published status.
 - Preserve each full entry and its journal DOI, Zenodo validation DOI, preprint, PDFs, and links. The separate Papers archive uses its own stage-based organization and must remain unchanged. Browser chronological sorting remains user-selectable; the default grouped CV follows YAML order.
 - Keep a source-order invariant in `test/style_contract.js` and a displayed-order check in `test/visual/interactions.spec.js`.
-
 
 - **Europass Minimal / Google Fonts:** Preserve the existing Europass and Modern Minimal templates. The independent date-left academic variant uses European ordering/labels, a centered narrower content measure, regular headings and no heavy rules. Six Google Fonts are available for all templates, requested only on selection; EB Garamond is the new variant's template default. Keep fallback fonts, font-load repagination, native print flow, source CV data, and existing controls intact. See `docs/CV_HANDOFF.md` for details and regression testing.
 

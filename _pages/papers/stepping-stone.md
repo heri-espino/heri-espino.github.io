@@ -38,6 +38,6 @@ contributions:
   - Gives a stable quadrature formula and validates it independently by rejection sampling.
 ---
 
-**Published journal article:** Espino-Montelongo, H., & Maravillo, H. (2026). *Geometry and volume of stepping-stone diversion neighborhoods in Euclidean spaces of arbitrary dimension*. *Computational Geometry*, Article 102287. [DOI: 10.1016/j.comgeo.2026.102287](https://doi.org/10.1016/j.comgeo.2026.102287).
+**Published journal article:** Espino-Montelongo, H., & Maravillo, H. (2026). _Geometry and volume of stepping-stone diversion neighborhoods in Euclidean spaces of arbitrary dimension_. _Computational Geometry_, Article 102287. [DOI: 10.1016/j.comgeo.2026.102287](https://doi.org/10.1016/j.comgeo.2026.102287).
 
 The [SSRN preprint](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7634746) and the author-hosted manuscript PDF remain available for comparison and reproducibility. The authoritative published version is hosted by Elsevier.

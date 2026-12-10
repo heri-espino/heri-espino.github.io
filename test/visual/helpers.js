@@ -137,14 +137,22 @@ async function compareWithBaseline(context, currentPage, route, themeSetting, op
 
   const baselinePage = await context.newPage();
   await preparePage(baselinePage, themeSetting);
-  await baselinePage.goto(baselineTarget, { waitUntil: "networkidle" });
-  await stabilizeVisuals(baselinePage);
-  await baselinePage.waitForTimeout(500);
+  // External font and analytics requests can keep Playwright's network-idle
+  // heuristic open indefinitely. The fixture is local and deterministic, so
+  // wait for DOM readiness and bound font readiness explicitly instead.
+  const navigateAndSettle = async (page, target) => {
+    await page.goto(target, { waitUntil: "domcontentloaded", timeout: 30000 });
+    await page.evaluate(async () => {
+      await Promise.race([document.fonts.ready, new Promise((resolve) => setTimeout(resolve, 5000))]);
+    });
+    await stabilizeVisuals(page);
+    await page.waitForTimeout(500);
+  };
+
+  await navigateAndSettle(baselinePage, baselineTarget);
   const baselineBuffer = await captureParityScreenshot(baselinePage);
 
-  await currentPage.goto(normalizedRoute, { waitUntil: "networkidle" });
-  await stabilizeVisuals(currentPage);
-  await currentPage.waitForTimeout(500);
+  await navigateAndSettle(currentPage, normalizedRoute);
   const currentBuffer = await captureParityScreenshot(currentPage);
 
   await baselinePage.close();

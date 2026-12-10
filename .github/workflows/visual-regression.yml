@@ -59,21 +59,43 @@ jobs:
       - name: Install JS deps 📦
         run: npm ci
 
-      - name: Prepare baseline worktree (v0.16.3) 🧱
+      - name: Setup Python for Jupyter notebook conversion 🐍
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Jupyter notebook converter 📓
+        run: python -m pip install jupyter nbconvert
+
+      - name: Fetch upstream baseline and prepare worktree (v0.16.3) 🧱
         run: |
-          git worktree add ../al-folio-baseline v0.16.3
+          git fetch --no-tags https://github.com/alshedivat/al-folio.git refs/tags/v0.16.3:refs/tags/upstream/v0.16.3
+          git worktree add ../al-folio-baseline refs/tags/upstream/v0.16.3
           (cd ../al-folio-baseline && bundle install && npm ci)
 
-      - name: Install Jupyter + ImageMagick runtime deps 🧰
+      - name: Mirror upstream Distill fixture for parity tests 🧪
         run: |
-          sudo apt-get update
-          sudo apt-get install -y imagemagick python3-pip
-          pip3 install --user jupyter nbconvert
+          mkdir -p _posts assets/bibliography assets/plotly assets/img
+          cp ../al-folio-baseline/_posts/2018-12-22-distill.md _posts/2018-12-22-distill.md
+          cp ../al-folio-baseline/assets/bibliography/2018-12-22-distill.bib assets/bibliography/
+          cp ../al-folio-baseline/assets/plotly/demo.html assets/plotly/
+          cp ../al-folio-baseline/assets/img/rhino.png assets/img/
+
+      - name: Enable Distill only in the candidate test build 🧪
+        run: |
+          cat > /tmp/visual-override.yml <<'YAML'
+          al_folio:
+            features:
+              distill:
+                enabled: true
+            distill:
+              allow_remote_loader: false
+          YAML
 
       - name: Install Playwright browser 🧪
         run: npx playwright install --with-deps chromium webkit
 
-      - name: Run visual parity checks 👀
+      - name: Run Distill visual parity checks 👀
         env:
           BASELINE_URL: http://127.0.0.1:4100
           NO_WEBSERVER: "1"
@@ -81,9 +103,9 @@ jobs:
           set -euo pipefail
           export PATH="$HOME/.local/bin:$PATH"
 
-          (cd ../al-folio-baseline && bundle exec jekyll serve --host 127.0.0.1 --port 4100 --baseurl /al-folio --quiet > /tmp/jekyll-baseline.log 2>&1) &
+          (cd ../al-folio-baseline && bundle exec jekyll serve --no-watch --host 127.0.0.1 --port 4100 --baseurl /al-folio --quiet > /tmp/jekyll-baseline.log 2>&1) &
           BASELINE_PID=$!
-          (bundle exec jekyll serve --host 127.0.0.1 --port 4000 --baseurl /al-folio --quiet > /tmp/jekyll-candidate.log 2>&1) &
+          (bundle exec jekyll serve --no-watch --config "_config.yml,/tmp/visual-override.yml" --host 127.0.0.1 --port 4000 --baseurl /al-folio --quiet > /tmp/jekyll-candidate.log 2>&1) &
           CANDIDATE_PID=$!
 
           cleanup() {
@@ -118,14 +140,18 @@ jobs:
             exit 1
           fi
 
-          npm run test:visual -- --reporter=line
+          # The personal site intentionally diverges from the stock theme on its home, projects, publications, and repositories pages.
+          # CV has a dedicated browser workflow; this upstream comparison is limited to the shared Distill integration surface.
+          npx playwright test --config=test/visual/playwright.config.js test/visual/distill.spec.js --reporter=line
 
-      - name: Upload Playwright report 📄
+      - name: Upload Playwright report and failure traces 📄
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: playwright-report
-          path: playwright-report
+          path: |
+            playwright-report/
+            test-results/
           if-no-files-found: ignore
 
       - name: Upload Jekyll logs 📄

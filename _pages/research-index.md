@@ -12,7 +12,7 @@ This is a **public, source-linked index** of the research and academic work of *
 
 For degree timelines, research software, professional experience, presentations, affiliations, and name variants, see the [expanded academic biography]({{ '/about-me/' | relative_url }}) and [public CV]({{ '/cv/' | relative_url }}).
 
-**Publication-status key:** *Under Review* means submitted and undergoing editorial or peer review, **not** accepted or published. *Under Revision* indicates a revision stage, not acceptance. *Working Draft*, *Research Lecture*, and *Research Tutorial* are not journal publications. The status displayed on each individual record is authoritative for that record; discrepancies should be reconciled with documented evidence, not guessed.
+**Publication-status key:** _Under Review_ means submitted and undergoing editorial or peer review, **not** accepted or published. _Under Revision_ indicates a revision stage, not acceptance. _Working Draft_, _Research Lecture_, and _Research Tutorial_ are not journal publications. The status displayed on each individual record is authoritative for that record; discrepancies should be reconciled with documented evidence, not guessed.
 
 For machines and research agents: [structured JSON catalog]({{ '/research-catalog.json' | relative_url }}) · [AI reading guide]({{ '/llms.txt' | relative_url }}) · [public CV]({{ '/cv/' | relative_url }}) · [papers archive]({{ '/papers/' | relative_url }}).
 
@@ -25,37 +25,42 @@ For machines and research agents: [structured JSON catalog]({{ '/research-catalo
 {% for item in research_papers %}
 {% assign item_status = item.label | downcase %}
 {% if item_status contains 'review' or item_status contains 'revision' %}
+
 - [**{{ item.title }}**]({{ item.url | relative_url }}) — **{{ item.label }}**; {{ item.status }}{% if item.authors %}; {{ item.authors }}{% endif %}. {{ item.summary | strip_html }}
-{% endif %}
-{% endfor %}
+  {% endif %}
+  {% endfor %}
 
 ## Published articles and technical writing
 
 {% assign published_technical_articles = site.pages | where: "portfolio_type", "article" | sort: "importance" %}
 {% for item in published_technical_articles %}
+
 - [**{{ item.title }}**]({{ item.url | relative_url }}) — **Published technical writing**{% if item.authors %}; {{ item.authors }}{% endif %}. {{ item.summary | strip_html }}
-{% endfor %}
+  {% endfor %}
 
 ## Other manuscripts, working drafts, lectures, and tutorials
 
 {% for item in research_papers %}
 {% assign item_status = item.label | downcase %}
 {% unless item_status contains 'review' or item_status contains 'revision' %}
+
 - [**{{ item.title }}**]({{ item.url | relative_url }}) — **{{ item.label }}**{% if item.card_kind %} ({{ item.card_kind }}){% endif %}{% if item.status %}; {{ item.status }}{% endif %}. {{ item.summary | strip_html }}
-{% endunless %}
-{% endfor %}
+  {% endunless %}
+  {% endfor %}
 
 ## Research, software, applied, and academic projects
 
 {% for item in research_projects %}
+
 - [**{{ item.title }}**]({{ item.url | relative_url }}) — {{ item.portfolio_section | default: 'project' }}{% if item.label %}; {{ item.label }}{% endif %}. {{ item.summary | strip_html }}
-{% endfor %}
+  {% endfor %}
 
 ## Mathematical notes
 
 {% for item in research_notes %}
+
 - [**{{ item.title }}**]({{ item.url | relative_url }}){% if item.summary %} — {{ item.summary | strip_html }}{% endif %}
-{% endfor %}
+  {% endfor %}
 
 ## Education, presentations, credentials, and recognition
 

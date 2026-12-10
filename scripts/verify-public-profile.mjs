@@ -15,10 +15,7 @@ const index = read("research-index/index.html");
 const sitemap = read("sitemap.xml");
 
 const jsonLdById = (html, id) => {
-  const match = html.match(new RegExp(
-    '<script\\b(?=[^>]*\\bid=["\\\']' + id + '["\\\'])[^>]*>([\\s\\S]*?)<\\/script>',
-    "i"
-  ));
+  const match = html.match(new RegExp("<script\\b(?=[^>]*\\bid=[\"\\']" + id + "[\"\\'])[^>]*>([\\s\\S]*?)<\\/script>", "i"));
   assert(match, "Missing JSON-LD script: " + id);
   return JSON.parse(match[1]);
 };
@@ -48,7 +45,7 @@ for (const token of [
   "IMEF Universitario",
   "ProximityGraphs",
   "Under Review",
-  "about-me/"
+  "about-me/",
 ]) {
   assert(llms.includes(token), "Rendered llms.txt missing: " + token);
 }
@@ -102,29 +99,52 @@ const cvSection = (name) => {
 };
 assert(cvSection("professional-experience").includes("Lead Research Data Scientist"), "Updated Mathematics Learning Center role missing");
 const manuscripts = cvSection("manuscripts");
-assert(manuscripts.includes("Spectral algorithms for smoothness-indexed penalized least-squares selection") && manuscripts.includes("Computational Statistics") && manuscripts.includes("Dec 2026") && manuscripts.includes("espino_2026_spectral-algorithms-pls-selection.pdf"), "CSDA manuscript missing from CV");
+assert(
+  manuscripts.includes("Spectral algorithms for smoothness-indexed penalized least-squares selection") &&
+    manuscripts.includes("Computational Statistics") &&
+    manuscripts.includes("Dec 2026") &&
+    manuscripts.includes("espino_2026_spectral-algorithms-pls-selection.pdf"),
+  "CSDA manuscript missing from CV"
+);
 const awards = cvSection("awards");
 assert.equal((awards.match(/>Academic Scholarship<\/span>/g) || []).length, 2, "Both degree scholarships must appear under Honours and Awards");
-assert(awards.includes("Inaugural Mexican Cohort") && awards.includes("top 10 Putnam representatives in 2024 and 2025"), "Putnam inaugural cohort selection honour missing");
+assert(
+  awards.includes("Inaugural Mexican Cohort") && awards.includes("top 10 Putnam representatives in 2024 and 2025"),
+  "Putnam inaugural cohort selection honour missing"
+);
 const firstHonours = [...awards.matchAll(/<article\b[\s\S]*?<\/article>/g)].slice(0, 3).map((match) => match[0]);
 assert.equal(firstHonours.length, 3, "Expected three leading honours");
-assert(firstHonours[0].includes("Inaugural Mexican Cohort") && firstHonours[0].includes("Dec 2024, Dec 2025"), "Putnam selection must lead the honours and show both years");
+assert(
+  firstHonours[0].includes("Inaugural Mexican Cohort") && firstHonours[0].includes("Dec 2024, Dec 2025"),
+  "Putnam selection must lead the honours and show both years"
+);
 assert(firstHonours[1].includes("Actuarial Science") && firstHonours[2].includes("Data Science"), "Scholarship order must follow Putnam");
-assert(firstHonours.every((record) => record.includes('class="cv-location">Puebla, Mexico</span>')), "All three leading honours must show Puebla, Mexico");
+assert(
+  firstHonours.every((record) => record.includes('class="cv-location">Puebla, Mexico</span>')),
+  "All three leading honours must show Puebla, Mexico"
+);
 assert.equal((awards.match(/data-cv-scholarship-key="/g) || []).length, 2, "Scholarships must be linked to degree editor");
 assert.equal((awards.match(/class="cv-date">Aug 2021 — Dec 2026<\/span>/g) || []).length, 2, "Both default scholarship dates must match");
-const competitionRecords = [...cvSection("selected-extracurricular-activities").matchAll(/<article\b[\s\S]*?<\/article>/g)].map(match => match[0]);
+const competitionRecords = [...cvSection("selected-extracurricular-activities").matchAll(/<article\b[\s\S]*?<\/article>/g)].map((match) => match[0]);
 for (const [title, date] of [
   ["William Lowell Putnam Mathematical Competition", "Dec 2024, Dec 2025"],
   ["Olimpiada Mexicana Universitaria de Matemáticas (OMUM)", "Jun 2025, May 2026"],
 ]) {
-  const record = competitionRecords.find(item => item.includes(title));
+  const record = competitionRecords.find((item) => item.includes(title));
   assert(record && record.includes(date) && record.includes("Competitor"), "Missing official competition name or dates: " + title);
-  assert(record.includes('>' + title + '</span>'), "Official competition name must be visible, not only in metadata: " + title);
+  assert(record.includes(">" + title + "</span>"), "Official competition name must be visible, not only in metadata: " + title);
 }
-assert(cvSection("selected-extracurricular-activities").includes("solved undergraduate problems using rigorous proof techniques"), "Putnam activity must describe problem solving");
-const oimu = [...cvSection("selected-extracurricular-activities").matchAll(/<article\b[\s\S]*?<\/article>/g)].map(match => match[0]).find(record => record.includes("XXIX Olimpiada Iberoamericana de Matemática Universitaria (OIMU)"));
-assert(oimu && oimu.includes("Dec 2026") && oimu.includes("Competitor") && oimu.includes("https://oimu.eventos.cimat.mx/"), "OIMU December 2026 participation must appear in extracurricular activities");
+assert(
+  cvSection("selected-extracurricular-activities").includes("solved undergraduate problems using rigorous proof techniques"),
+  "Putnam activity must describe problem solving"
+);
+const oimu = [...cvSection("selected-extracurricular-activities").matchAll(/<article\b[\s\S]*?<\/article>/g)]
+  .map((match) => match[0])
+  .find((record) => record.includes("XXIX Olimpiada Iberoamericana de Matemática Universitaria (OIMU)"));
+assert(
+  oimu && oimu.includes("Dec 2026") && oimu.includes("Competitor") && oimu.includes("https://oimu.eventos.cimat.mx/"),
+  "OIMU December 2026 participation must appear in extracurricular activities"
+);
 assert(cvRecord.includes("enable retrieval-augmented generation over organized research papers"), "Docling Math RAG objective missing");
 assert(cvRecord.includes('id="cv-short-skills"'), "Short Skills control missing");
 assert(!cvSection("education").includes("Scholarship: 40%"), "Scholarships must not be repeated under Education");
@@ -139,10 +159,15 @@ assert(!cvSection("selected-extracurricular-activities").includes("IMEF Universi
 assert(!cvRecord.includes('class="cv-context"'), "Standalone research context must not render in the CV");
 assert(!cvRecord.includes("Independent research software · numerical validation"), "Remove redundant Stepping-Stone explanation");
 assert(cvRecord.includes("Stepping-Stone Volume Validation"), "Keep independent research record");
-assert(cvRecord.includes('href="https://github.com/heri-espino/Stepping-Stone-Volume-Constants"'), "Stepping-Stone GitHub source link must survive context removal");
+assert(
+  cvRecord.includes('href="https://github.com/heri-espino/Stepping-Stone-Volume-Constants"'),
+  "Stepping-Stone GitHub source link must survive context removal"
+);
 assert(riskRecord.includes("Jan–Mar 2026"), "Latent-risk project date not synchronized");
 
 assert(cvRecord.replace(/<[^>]+>/g, "").includes("First Author · Published Technical Article"), "AbaQuant must indicate first author");
-assert(!cvRecord.includes("Technical writing: coauthored an AbaQuant article with Owen Paredes Conde."),
-  "Remove redundant coauthoring bullet from the CV");
+assert(
+  !cvRecord.includes("Technical writing: coauthored an AbaQuant article with Owen Paredes Conde."),
+  "Remove redundant coauthoring bullet from the CV"
+);
 console.log("Verified profile HTML/JSON-LD, biography, identity aliases, llms.txt, catalog, and sitemap.");

@@ -241,7 +241,6 @@
   }
 }
 
-
 // CV personalization is scoped to this page. Site-wide typography, palettes,
 // and navigation remain unchanged.
 .cv-page {
@@ -554,10 +553,18 @@
 }
 
 // An explicitly selected font always overrides the chosen template's default.
-.cv-page[data-cv-font="arial"] { --cv-font-stack: Arial, Helvetica, sans-serif; }
-.cv-page[data-cv-font="georgia"] { --cv-font-stack: Georgia, "Times New Roman", serif; }
-.cv-page[data-cv-font="times"] { --cv-font-stack: "Times New Roman", Times, serif; }
-.cv-page[data-cv-font="garamond"] { --cv-font-stack: Garamond, "EB Garamond", Georgia, serif; }
+.cv-page[data-cv-font="arial"] {
+  --cv-font-stack: Arial, Helvetica, sans-serif;
+}
+.cv-page[data-cv-font="georgia"] {
+  --cv-font-stack: Georgia, "Times New Roman", serif;
+}
+.cv-page[data-cv-font="times"] {
+  --cv-font-stack: "Times New Roman", Times, serif;
+}
+.cv-page[data-cv-font="garamond"] {
+  --cv-font-stack: Garamond, "EB Garamond", Georgia, serif;
+}
 
 @media print {
   @page {
@@ -1250,7 +1257,6 @@
   }
 }
 
-
 /* Screen-only page-by-page print approximation. The canonical browser print
    document is #cv-document, never these cloned sheets. */
 .cv-page {
@@ -1377,8 +1383,12 @@
     text-align: left;
   }
 
-  .cv-page[data-cv-text-size="small"] .cv-preview-sheet { font-size: 8.5pt; }
-  .cv-page[data-cv-text-size="large"] .cv-preview-sheet { font-size: 10.5pt; }
+  .cv-page[data-cv-text-size="small"] .cv-preview-sheet {
+    font-size: 8.5pt;
+  }
+  .cv-page[data-cv-text-size="large"] .cv-preview-sheet {
+    font-size: 10.5pt;
+  }
 
   .cv-page[data-cv-show-urls="true"] .cv-preview-sheet .cv-links a::after {
     content: " (" attr(href) ")";
@@ -1407,7 +1417,6 @@
     display: block !important;
   }
 }
-
 
 /* Independent Europass-inspired design. The modern official Europass builder
    offers several layouts; this intentionally retains the site's single-column
@@ -1577,7 +1586,6 @@
   }
 }
 
-
 /* CV settings stay to the left of the paper on wide screens and collapse
    without hiding the export shortcut. No site-wide navbar changes. */
 @media screen {
@@ -1709,7 +1717,6 @@
     display: none !important;
   }
 }
-
 
 /* Reference typography from the owner's private LaTeX CV:
    7.3pt/8.4pt base, 6.5pt/7.6pt descriptions, navy #00104c,
@@ -1971,7 +1978,6 @@
   }
 }
 
-
 /* Respect the user's print-text-size control even in extra-compact mode.
    The supplied LaTeX sizes describe the regular preset, not a forced size. */
 @media print {
@@ -2014,7 +2020,6 @@
   }
 }
 
-
 /* Unlike the old personal template, LaTeX mode keeps the date opposite the
    role/title, matching the uploaded \\resumeActivity layout. */
 .cv-page[data-cv-density="latex"][data-cv-template="personal"] .cv-entry-heading {
@@ -2051,7 +2056,6 @@
     text-align: right !important;
   }
 }
-
 
 /* CV-only icon rail. Collapsed by default: minimal left-hand chevron,
    with the print icon directly below it. The open panel keeps its controls. */
@@ -2152,13 +2156,9 @@
    labels (.cv-org-symbol). Job titles, skills, credentials and languages
    remain typographic text; the Show icons control hides the logos/fallbacks. */
 
-
-
 /* The owner-provided Actinver monogram and all library marks have a
    square aspect ratio. The base .cv-org-logo rule scales them consistently
    on screen and in PDF; no special wide-wordmark layout is needed. */
-
-
 
 /* Harvard-inspired four-corner experience header.
    Left:  organization (logo included), role/title.
@@ -2252,7 +2252,6 @@
   }
 }
 
-
 /* CV controls belong to the name/header, NOT the viewport.
    No persistent left rail or fixed overlay steals width from the body.
    The shortcuts remain together in exactly the same place when settings
@@ -2341,8 +2340,6 @@
   }
 }
 
-
-
 /* CV paper preview: render at true A4/Letter CSS dimensions, even on narrow
    browser windows. The preview may scroll horizontally instead of reflowing
    the page into an incorrect, mobile-width paper layout. */
@@ -2404,10 +2401,18 @@
     max-width: none;
     font-size: 8pt;
   }
-  .cv-page[data-cv-template="harvard"] .cv-preview-paper-body .cv-location { order: -2; }
-  .cv-page[data-cv-template="harvard"] .cv-preview-paper-body .cv-date { order: -1; }
-  .cv-page[data-cv-template="harvard"] .cv-preview-paper-body .cv-organization { order: -2; }
-  .cv-page[data-cv-template="harvard"] .cv-preview-paper-body h3 { order: -1; }
+  .cv-page[data-cv-template="harvard"] .cv-preview-paper-body .cv-location {
+    order: -2;
+  }
+  .cv-page[data-cv-template="harvard"] .cv-preview-paper-body .cv-date {
+    order: -1;
+  }
+  .cv-page[data-cv-template="harvard"] .cv-preview-paper-body .cv-organization {
+    order: -2;
+  }
+  .cv-page[data-cv-template="harvard"] .cv-preview-paper-body h3 {
+    order: -1;
+  }
 }
 @media print {
   .cv-page[data-cv-template="harvard"] .cv-entry-heading {
@@ -2561,20 +2566,27 @@
   }
 }
 
-
 /* Unified type and rhythm for the default wide CV reading view.
    Every adjacent row (title, institution/context, source links, description)
    uses one typeface, one size, one line-height and one vertical interval.
    Hierarchy comes from weight and color, not arbitrary size or spacing.
    Keep LaTeX/paper/print, Harvard and Europass layouts unchanged. */
 @media screen {
-  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]):not([data-cv-template="europass-minimal"]) {
+  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]):not(
+      [data-cv-template="europass-minimal"]
+    ) {
     --cv-reading-row-gap: 0.24rem;
     --cv-reading-font-size: 0.96rem;
     --cv-reading-line-height: 1.36;
   }
 
-  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]):not([data-cv-template="europass-minimal"]) :is(#cv-document, #cv-timeline) :is(.cv-entry, .cv-compact-entry) .cv-entry-heading > div {
+  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]):not(
+      [data-cv-template="europass-minimal"]
+    )
+    :is(#cv-document, #cv-timeline)
+    :is(.cv-entry, .cv-compact-entry)
+    .cv-entry-heading
+    > div {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -2584,39 +2596,82 @@
 
   /* The title, organization, links and description share a size
      and the selected template font family, including their anchors. */
-  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]):not([data-cv-template="europass-minimal"]) :is(#cv-document, #cv-timeline) :is(.cv-entry, .cv-compact-entry) :is(.cv-entry-heading h3, .cv-organization, .cv-links, .cv-highlights, .cv-meta) {
+  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]):not(
+      [data-cv-template="europass-minimal"]
+    )
+    :is(#cv-document, #cv-timeline)
+    :is(.cv-entry, .cv-compact-entry)
+    :is(.cv-entry-heading h3, .cv-organization, .cv-links, .cv-highlights, .cv-meta) {
     font-family: var(--cv-font-stack);
     font-size: var(--cv-reading-font-size);
     line-height: var(--cv-reading-line-height);
   }
 
-  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]):not([data-cv-template="europass-minimal"]) :is(#cv-document, #cv-timeline) :is(.cv-entry, .cv-compact-entry) :is(.cv-entry-heading h3, .cv-organization, .cv-links) {
+  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]):not(
+      [data-cv-template="europass-minimal"]
+    )
+    :is(#cv-document, #cv-timeline)
+    :is(.cv-entry, .cv-compact-entry)
+    :is(.cv-entry-heading h3, .cv-organization, .cv-links) {
     margin: 0;
   }
 
   /* Consistent hierarchy by weight, without shrinking supporting rows. */
-  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]):not([data-cv-template="europass-minimal"]) :is(#cv-document, #cv-timeline) :is(.cv-entry, .cv-compact-entry) .cv-entry-heading h3 {
+  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]):not(
+      [data-cv-template="europass-minimal"]
+    )
+    :is(#cv-document, #cv-timeline)
+    :is(.cv-entry, .cv-compact-entry)
+    .cv-entry-heading
+    h3 {
     font-weight: 750;
   }
-  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]):not([data-cv-template="europass-minimal"]) :is(#cv-document, #cv-timeline) :is(.cv-entry, .cv-compact-entry) .cv-organization {
+  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]):not(
+      [data-cv-template="europass-minimal"]
+    )
+    :is(#cv-document, #cv-timeline)
+    :is(.cv-entry, .cv-compact-entry)
+    .cv-organization {
     font-weight: 600;
   }
-  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]):not([data-cv-template="europass-minimal"]) :is(#cv-document, #cv-timeline) :is(.cv-entry, .cv-compact-entry) :is(.cv-links, .cv-highlights) {
+  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]):not(
+      [data-cv-template="europass-minimal"]
+    )
+    :is(#cv-document, #cv-timeline)
+    :is(.cv-entry, .cv-compact-entry)
+    :is(.cv-links, .cv-highlights) {
     font-weight: 400;
   }
 
   /* Multiple links retain lateral spacing; wrapped rows use the same gap. */
-  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]):not([data-cv-template="europass-minimal"]) :is(#cv-document, #cv-timeline) :is(.cv-entry, .cv-compact-entry) .cv-links {
+  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]):not(
+      [data-cv-template="europass-minimal"]
+    )
+    :is(#cv-document, #cv-timeline)
+    :is(.cv-entry, .cv-compact-entry)
+    .cv-links {
     gap: var(--cv-reading-row-gap) 0.7rem;
   }
 
   /* The heading-to-description interval equals title-to-institution and
      institution-to-links; successive highlights follow the same cadence. */
-  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]):not([data-cv-template="europass-minimal"]) :is(#cv-document, #cv-timeline) :is(.cv-entry, .cv-compact-entry) .cv-highlights {
+  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]):not(
+      [data-cv-template="europass-minimal"]
+    )
+    :is(#cv-document, #cv-timeline)
+    :is(.cv-entry, .cv-compact-entry)
+    .cv-highlights {
     margin: var(--cv-reading-row-gap) 0 0;
     color: var(--cv-description, var(--global-text-color-light));
   }
-  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]):not([data-cv-template="europass-minimal"]) :is(#cv-document, #cv-timeline) :is(.cv-entry, .cv-compact-entry) .cv-highlights li + li {
+  .cv-page[data-cv-preview="reading"]:not([data-cv-density="latex"]):not([data-cv-template="harvard"]):not([data-cv-template="europass"]):not(
+      [data-cv-template="europass-minimal"]
+    )
+    :is(#cv-document, #cv-timeline)
+    :is(.cv-entry, .cv-compact-entry)
+    .cv-highlights
+    li
+    + li {
     margin-top: var(--cv-reading-row-gap);
   }
 }
@@ -2706,7 +2761,6 @@
     display: none !important;
   }
 }
-
 
 /* PRINT = CONTINUOUS CV FLOW in the paper-preview typography:
    Screen preview estimates sheet breaks, but Chrome's PDF layout has slightly
@@ -2859,10 +2913,18 @@
     max-width: none;
     font-size: 8pt;
   }
-  .cv-page[data-cv-printing="true"][data-cv-template="harvard"] .cv-preview-paper-body .cv-location { order: -2; }
-  .cv-page[data-cv-printing="true"][data-cv-template="harvard"] .cv-preview-paper-body .cv-date { order: -1; }
-  .cv-page[data-cv-printing="true"][data-cv-template="harvard"] .cv-preview-paper-body .cv-organization { order: -2; }
-  .cv-page[data-cv-printing="true"][data-cv-template="harvard"] .cv-preview-paper-body h3 { order: -1; }
+  .cv-page[data-cv-printing="true"][data-cv-template="harvard"] .cv-preview-paper-body .cv-location {
+    order: -2;
+  }
+  .cv-page[data-cv-printing="true"][data-cv-template="harvard"] .cv-preview-paper-body .cv-date {
+    order: -1;
+  }
+  .cv-page[data-cv-printing="true"][data-cv-template="harvard"] .cv-preview-paper-body .cv-organization {
+    order: -2;
+  }
+  .cv-page[data-cv-printing="true"][data-cv-template="harvard"] .cv-preview-paper-body h3 {
+    order: -1;
+  }
 
   .cv-page[data-cv-printing="true"][data-cv-template="europass"] .cv-preview-paper-body .cv-entry,
   .cv-page[data-cv-printing="true"][data-cv-template="europass"] .cv-preview-paper-body .cv-compact-entry {
@@ -2877,8 +2939,12 @@
     align-items: flex-end;
     text-align: right;
   }
-  .cv-page[data-cv-printing="true"][data-cv-text-size="small"] .cv-preview-sheet { font-size: 8.5pt; }
-  .cv-page[data-cv-printing="true"][data-cv-text-size="large"] .cv-preview-sheet { font-size: 10.5pt; }
+  .cv-page[data-cv-printing="true"][data-cv-text-size="small"] .cv-preview-sheet {
+    font-size: 8.5pt;
+  }
+  .cv-page[data-cv-printing="true"][data-cv-text-size="large"] .cv-preview-sheet {
+    font-size: 10.5pt;
+  }
 
   /* beforeprint can run after print media becomes active (native Ctrl+P).
      Temporarily reconstruct screen-sized measurement sheets so the paginator
@@ -2911,7 +2977,6 @@
     padding: var(--cv-print-margin, 13mm);
   }
 }
-
 
 /* User-arrangeable CV sections. These controls apply only to the live
    reading view; the paper preview and print use ordinary section headings. */
@@ -3024,13 +3089,25 @@
    paper preview and printing. Reduced-motion users see no animation. */
 @media screen {
   @keyframes cv-section-enter {
-    from { opacity: 0; transform: translateY(-0.35rem); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+      opacity: 0;
+      transform: translateY(-0.35rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   @keyframes cv-section-exit {
-    from { opacity: 1; transform: translateY(0); }
-    to { opacity: 0; transform: translateY(-0.2rem); }
+    from {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-0.2rem);
+    }
   }
 
   .cv-page[data-cv-preview="reading"] .cv-details[data-cv-interaction="opening"] > .cv-details-body {
@@ -3061,7 +3138,6 @@
   }
 }
 
-
 /* A student organization record can link its heading and organization to
    the same official directory. In paper/print, keep those clickable links
    but omit the duplicate single-resource line and the web-only underline.
@@ -3089,7 +3165,6 @@
   line-height: inherit !important;
   text-decoration: none !important;
 }
-
 
 /* Compact PDF geometry (2026-11-19).
    The uploaded A4 PDF showed a first-page offset and large blank lower areas.
@@ -3209,24 +3284,48 @@
   }
 }
 
-
 /* Europass Minimal — independent academic layout inspired by a date-gutter
    CV. Keep paper size, vertical margins, native pagination and all content
-   controls unchanged; the central text measure is narrower in both media. */
+   controls unchanged; the introduction uses a symmetric inset in both media. */
 .cv-page[data-cv-template="europass-minimal"][data-cv-font="site"] {
   --cv-font-stack: "STIX Two Text", Georgia, "Times New Roman", serif;
 }
-.cv-page[data-cv-font="dm-serif-display"] { --cv-font-stack: "DM Serif Display", Georgia, "Times New Roman", serif; }
-.cv-page[data-cv-font="eb-garamond"] { --cv-font-stack: "EB Garamond", Georgia, "Times New Roman", serif; }
-.cv-page[data-cv-font="fraunces"] { --cv-font-stack: "Fraunces", Georgia, "Times New Roman", serif; }
-.cv-page[data-cv-font="libre-baskerville"] { --cv-font-stack: "Libre Baskerville", Georgia, "Times New Roman", serif; }
-.cv-page[data-cv-font="newsreader"] { --cv-font-stack: "Newsreader", Georgia, "Times New Roman", serif; }
-.cv-page[data-cv-font="pt-serif"] { --cv-font-stack: "PT Serif", Georgia, "Times New Roman", serif; }
-.cv-page[data-cv-font="stix-two-text"] { --cv-font-stack: "STIX Two Text", Georgia, "Times New Roman", serif; }
+.cv-page[data-cv-font="dm-serif-display"] {
+  --cv-font-stack: "DM Serif Display", Georgia, "Times New Roman", serif;
+}
+.cv-page[data-cv-font="eb-garamond"] {
+  --cv-font-stack: "EB Garamond", Georgia, "Times New Roman", serif;
+}
+.cv-page[data-cv-font="fraunces"] {
+  --cv-font-stack: "Fraunces", Georgia, "Times New Roman", serif;
+}
+.cv-page[data-cv-font="libre-baskerville"] {
+  --cv-font-stack: "Libre Baskerville", Georgia, "Times New Roman", serif;
+}
+.cv-page[data-cv-font="newsreader"] {
+  --cv-font-stack: "Newsreader", Georgia, "Times New Roman", serif;
+}
+.cv-page[data-cv-font="pt-serif"] {
+  --cv-font-stack: "PT Serif", Georgia, "Times New Roman", serif;
+}
+.cv-page[data-cv-font="stix-two-text"] {
+  --cv-font-stack: "STIX Two Text", Georgia, "Times New Roman", serif;
+}
 
 /* Webfont choices apply to every template, including paper clones. Do not
    override icon fonts or the site's navigation. */
-.cv-page:is([data-cv-template="europass-minimal"], [data-cv-font="dm-serif-display"], [data-cv-font="eb-garamond"], [data-cv-font="fraunces"], [data-cv-font="libre-baskerville"], [data-cv-font="newsreader"], [data-cv-font="pt-serif"], [data-cv-font="stix-two-text"]) :is(#cv-document, .cv-preview-paper-body) :is(h1, h2, h3, summary, p, li, dt, dd, table, caption) {
+.cv-page:is(
+    [data-cv-template="europass-minimal"],
+    [data-cv-font="dm-serif-display"],
+    [data-cv-font="eb-garamond"],
+    [data-cv-font="fraunces"],
+    [data-cv-font="libre-baskerville"],
+    [data-cv-font="newsreader"],
+    [data-cv-font="pt-serif"],
+    [data-cv-font="stix-two-text"]
+  )
+  :is(#cv-document, .cv-preview-paper-body)
+  :is(h1, h2, h3, summary, p, li, dt, dd, table, caption) {
   font-family: var(--cv-font-stack);
   font-optical-sizing: auto;
 }
@@ -3253,6 +3352,9 @@
   padding-bottom: 0;
   box-shadow: none;
 }
+.cv-page[data-cv-template="europass-minimal"][data-cv-preview="reading"] .cv-intro {
+  padding-right: 0;
+}
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-intro h1.post-title {
   font-weight: 400 !important;
   letter-spacing: 0;
@@ -3267,7 +3369,9 @@
   margin-inline: auto;
   text-align: left;
 }
-.cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) :is(.cv-section > h2, .cv-details > summary, .cv-timeline > h2) {
+.cv-page[data-cv-template="europass-minimal"]
+  :is(#cv-document, .cv-preview-paper-body)
+  :is(.cv-section > h2, .cv-details > summary, .cv-timeline > h2) {
   border: 0 !important;
   padding: 0;
   background: transparent;
@@ -3311,13 +3415,19 @@
   font-weight: 400;
   color: var(--cv-muted);
 }
-.cv-page[data-cv-template="europass-minimal"] .cv-date { order: -2; }
-.cv-page[data-cv-template="europass-minimal"] .cv-location { order: -1; }
+.cv-page[data-cv-template="europass-minimal"] .cv-date {
+  order: -2;
+}
+.cv-page[data-cv-template="europass-minimal"] .cv-location {
+  order: -1;
+}
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) :is(.cv-highlights, .cv-timeline-category) {
   grid-column: 2;
   min-width: 0;
 }
-.cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) :is(h3, .cv-entry-role, .cv-entry-name, .cv-organization, .cv-organization a, .cv-date, .cv-credential, .cv-skills dt, .cv-inline-list strong) {
+.cv-page[data-cv-template="europass-minimal"]
+  :is(#cv-document, .cv-preview-paper-body)
+  :is(h3, .cv-entry-role, .cv-entry-name, .cv-organization, .cv-organization a, .cv-date, .cv-credential, .cv-skills dt, .cv-inline-list strong) {
   font-weight: 400 !important;
   color: inherit;
 }
@@ -3344,7 +3454,6 @@
 .cv-page[data-cv-template="europass-minimal"] .cv-preview-paper-body .cv-section > h2 {
   break-after: avoid;
 }
-
 
 /* Europass Minimal: dates stay in their left-hand gutter, but align at
    the right edge next to the corresponding record. Increased whitespace
@@ -3377,7 +3486,6 @@
   white-space: normal;
   overflow-wrap: anywhere;
 }
-
 
 /* Skills: shared label/value grid, fixed across all rows (including language
    skills). Preserve real text and wrapping, and use the same paper geometry
@@ -3417,7 +3525,6 @@
   }
 }
 
-
 /* Let a comprehensive Skills inventory flow across pages, keeping each
    category/value row together and retaining the same column alignment.
    The outer list is normal block flow; only individual rows are grids. */
@@ -3444,18 +3551,21 @@
 }
 
 /* Hide filtered-out skill rows even where a template sets display:grid. */
-.cv-page .cv-skills > div[hidden] { display: none !important; }
-.cv-page .cv-skills-view-control { margin-block: 0.75rem; }
+.cv-page .cv-skills > div[hidden] {
+  display: none !important;
+}
+.cv-page .cv-skills-view-control {
+  margin-block: 0.75rem;
+}
 
-
-/* Academic Europass Minimal: align contacts and the research statement with
-   the main entry column, immediately to the right of the date gutter. Reuse
-   the exact date-column and gap variables used by every CV entry. */
+/* Academic Europass Minimal: center the introduction in a slightly wider
+   measure than the entry column, with equal insets on both sides. */
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-intro-content {
-  width: calc(100% - var(--cv-date-column) - var(--cv-column-gap));
+  --cv-intro-inset: calc(var(--cv-date-column) - 1% + var(--cv-column-gap));
+  width: calc(100% - var(--cv-intro-inset) - var(--cv-intro-inset));
   max-width: none;
-  margin-left: calc(var(--cv-date-column) + var(--cv-column-gap));
-  margin-right: 0;
+  margin-left: var(--cv-intro-inset);
+  margin-right: var(--cv-intro-inset);
   box-sizing: border-box;
 }
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-contact {

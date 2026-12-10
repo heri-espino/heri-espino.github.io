@@ -28,6 +28,6 @@ contributions:
   - "Provides 100-block architecture and spatial-control comparisons, paired inferential analyses, and a reproducibility archive."
 ---
 
-The **compiled manuscript PDF** and its **Supplementary Information PDF** are both hosted on this website. They belong to the same research paper. The article is under review at *SN Computer Science* (Springer Nature).
+The **compiled manuscript PDF** and its **Supplementary Information PDF** are both hosted on this website. They belong to the same research paper. The article is under review at _SN Computer Science_ (Springer Nature).
 
 The <a href="https://doi.org/10.5281/zenodo.23432463" target="_blank" rel="noopener noreferrer">versioned reproducibility archive (Zenodo DOI: 10.5281/zenodo.23432463)</a> contains archived experimental code, protocols, and results for the manuscript's figures and selected numerical checks.

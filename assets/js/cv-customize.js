@@ -81,7 +81,8 @@
     !profileParagraph ||
     !sectionOrderList ||
     sectionOrderRows.length !== sections.length
-  ) return;
+  )
+    return;
 
   // Animate disclosure height without replacing native <details>/<summary>.
   // The user can still activate every section by keyboard, and reduced-motion
@@ -92,8 +93,7 @@
     if (!summary) return;
     let motion = null;
     summary.addEventListener("click", (event) => {
-      if (root.dataset.cvPreview !== "reading" ||
-          root.dataset.cvPrinting === "true" || reducedMotion.matches) return;
+      if (root.dataset.cvPreview !== "reading" || root.dataset.cvPrinting === "true" || reducedMotion.matches) return;
       event.preventDefault();
       if (motion) motion.finish();
       const opening = !detail.open;
@@ -102,26 +102,40 @@
       const endHeight = opening ? detail.scrollHeight : summary.getBoundingClientRect().height;
       detail.dataset.cvInteraction = opening ? "opening" : "closing";
       detail.style.overflow = "hidden";
-      const animation = detail.animate(
-        [{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
-        { duration: 280, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" }
-      );
+      const animation = detail.animate([{ height: `${startHeight}px` }, { height: `${endHeight}px` }], {
+        duration: 280,
+        easing: "cubic-bezier(0.2, 0.7, 0.2, 1)",
+      });
       motion = animation;
-      animation.addEventListener("finish", () => {
-        if (motion !== animation) return;
-        if (!opening) detail.open = false;
-        detail.style.overflow = "";
-        delete detail.dataset.cvInteraction;
-        motion = null;
-      }, { once: true });
+      animation.addEventListener(
+        "finish",
+        () => {
+          if (motion !== animation) return;
+          if (!opening) detail.open = false;
+          detail.style.overflow = "";
+          delete detail.dataset.cvInteraction;
+          motion = null;
+        },
+        { once: true }
+      );
     });
   });
 
   // Sort by the first calendar date, not by the present-day end of an ongoing role.
   // This is also correct for date ranges such as "Aug 2023 — Dec 2026 (expected)".
   const months = {
-    jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5,
-    jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11,
+    jan: 0,
+    feb: 1,
+    mar: 2,
+    apr: 3,
+    may: 4,
+    jun: 5,
+    jul: 6,
+    aug: 7,
+    sep: 8,
+    oct: 9,
+    nov: 10,
+    dec: 11,
   };
   const parseStartDate = (value) => {
     const raw = String(value || "");
@@ -204,16 +218,15 @@
   const graduationStartStorageKey = "cv-graduation-start-text-v1";
   const graduationInputs = Array.from(root.querySelectorAll("[data-cv-graduation-input]"));
   const graduationStartInputs = Array.from(root.querySelectorAll("[data-cv-graduation-start-input]"));
-  const graduationStartFields = new Map(
-    graduationStartInputs.map((input) => [input.dataset.cvGraduationStartInput, input])
-  );
+  const graduationStartFields = new Map(graduationStartInputs.map((input) => [input.dataset.cvGraduationStartInput, input]));
   const graduationRecords = new Map(
-    Array.from(sourceDocument.querySelectorAll('[data-cv-section="education"] [data-cv-graduation-key]'))
-      .map((entry) => [entry.dataset.cvGraduationKey, entry])
+    Array.from(sourceDocument.querySelectorAll('[data-cv-section="education"] [data-cv-graduation-key]')).map((entry) => [
+      entry.dataset.cvGraduationKey,
+      entry,
+    ])
   );
   const scholarshipRecords = new Map(
-    Array.from(sourceDocument.querySelectorAll("[data-cv-scholarship-key]"))
-      .map((entry) => [entry.dataset.cvScholarshipKey, entry])
+    Array.from(sourceDocument.querySelectorAll("[data-cv-scholarship-key]")).map((entry) => [entry.dataset.cvScholarshipKey, entry])
   );
   const syncGraduationDates = () => {
     for (const input of graduationInputs) {
@@ -227,8 +240,7 @@
       if (scholarshipDate) {
         // Both awards started Aug 2021. Keep published degree enrollment
         // dates independent. Only the default expected suffix is suppressed.
-        const endDate = input.value === input.defaultValue
-          ? input.defaultValue.replace(/\s*\(expected\)$/, "") : input.value;
+        const endDate = input.value === input.defaultValue ? input.defaultValue.replace(/\s*\(expected\)$/, "") : input.value;
         scholarshipDate.textContent = ["Aug 2021", endDate].filter(Boolean).join(" — ");
       }
     }
@@ -315,17 +327,16 @@
   const googleFonts = {
     "dm-serif-display": "DM+Serif+Display:ital@0;1",
     "eb-garamond": "EB+Garamond:ital,wght@0,400..800;1,400..800",
-    "fraunces": "Fraunces:ital,wght@0,100..900;1,100..900",
+    fraunces: "Fraunces:ital,wght@0,100..900;1,100..900",
     "libre-baskerville": "Libre+Baskerville:ital,wght@0,400..700;1,400..700",
-    "newsreader": "Newsreader:ital,wght@0,200..800;1,200..800",
+    newsreader: "Newsreader:ital,wght@0,200..800;1,200..800",
     "pt-serif": "PT+Serif:ital,wght@0,400;0,700;1,400;1,700",
     "stix-two-text": "STIX+Two+Text:ital,wght@0,400..700;1,400..700",
   };
   const requestedGoogleFonts = new Map();
   let pendingFont = Promise.resolve();
   const loadSelectedGoogleFont = () => {
-    const selected = controls.font.value === "site" && controls.template.value === "europass-minimal"
-      ? "stix-two-text" : controls.font.value;
+    const selected = controls.font.value === "site" && controls.template.value === "europass-minimal" ? "stix-two-text" : controls.font.value;
     if (!Object.hasOwn(googleFonts, selected)) {
       pendingFont = Promise.resolve();
       return;
@@ -338,26 +349,46 @@
     stylesheet.rel = "stylesheet";
     stylesheet.href = "https://fonts.googleapis.com/css2?family=" + googleFonts[selected] + "&display=swap";
     pendingFont = new Promise((resolve) => {
-      stylesheet.addEventListener("load", () => {
-        // Recalculate page breaks with the newly available face. Do not
-        // rebuild the continuous native-print DOM during an active print.
-        if (!printWasPrepared) renderPagedPreview();
-        const faceName = selected.split("-").map((word) => word[0].toUpperCase() + word.slice(1)).join(" ");
-        const fontFamily = selected === "eb-garamond" ? "EB Garamond" :
-          selected === "dm-serif-display" ? "DM Serif Display" :
-          selected === "pt-serif" ? "PT Serif" :
-          selected === "stix-two-text" ? "STIX Two Text" : faceName;
-        const fontReady = document.fonts?.load('400 12px "' + fontFamily + '"');
-        Promise.resolve(fontReady).catch(() => {}).then(() => document.fonts?.ready).then(() => {
+      stylesheet.addEventListener(
+        "load",
+        () => {
+          // Recalculate page breaks with the newly available face. Do not
+          // rebuild the continuous native-print DOM during an active print.
           if (!printWasPrepared) renderPagedPreview();
+          const faceName = selected
+            .split("-")
+            .map((word) => word[0].toUpperCase() + word.slice(1))
+            .join(" ");
+          const fontFamily =
+            selected === "eb-garamond"
+              ? "EB Garamond"
+              : selected === "dm-serif-display"
+                ? "DM Serif Display"
+                : selected === "pt-serif"
+                  ? "PT Serif"
+                  : selected === "stix-two-text"
+                    ? "STIX Two Text"
+                    : faceName;
+          const fontReady = document.fonts?.load('400 12px "' + fontFamily + '"');
+          Promise.resolve(fontReady)
+            .catch(() => {})
+            .then(() => document.fonts?.ready)
+            .then(() => {
+              if (!printWasPrepared) renderPagedPreview();
+              resolve();
+            });
+        },
+        { once: true }
+      );
+      stylesheet.addEventListener(
+        "error",
+        () => {
+          requestedGoogleFonts.delete(selected);
+          stylesheet.remove();
           resolve();
-        });
-      }, { once: true });
-      stylesheet.addEventListener("error", () => {
-        requestedGoogleFonts.delete(selected);
-        stylesheet.remove();
-        resolve();
-      }, { once: true });
+        },
+        { once: true }
+      );
     });
     requestedGoogleFonts.set(selected, pendingFont);
     document.head.appendChild(stylesheet);
@@ -392,7 +423,9 @@
         detail.open = true;
       });
     } else {
-      paperDisclosureState.forEach((wasOpen, detail) => { detail.open = wasOpen; });
+      paperDisclosureState.forEach((wasOpen, detail) => {
+        detail.open = wasOpen;
+      });
       paperDisclosureState.clear();
     }
     previewButton.textContent = paper ? "Full-width view" : "Paper preview";
@@ -407,18 +440,18 @@
 
   // Europass-inspired headings are presentation labels, not edits to CV YAML.
   const europassLabels = {
-    "Education": "Education and training",
+    Education: "Education and training",
     "Professional Experience": "Work experience",
     "Academic Experience": "Academic work experience",
     "Programming Experience": "Software development experience",
-    "Manuscripts": "Manuscripts",
+    Manuscripts: "Manuscripts",
     "Completed Research": "Completed Research",
     "Working Drafts & Notes": "Working Drafts & Notes",
     "Technical Skills": "Skills",
-    "Credentials": "Certificates and credentials",
+    Credentials: "Certificates and credentials",
     "Published Articles & Technical Writing": "Publications",
     "Selected Academic Projects": "Projects",
-    "Awards": "Honours and awards",
+    Awards: "Honours and awards",
   };
   // The EU's standard order puts work experience before education/training,
   // followed by personal skills and optional additional information.
@@ -426,11 +459,21 @@
   // independently selected inclusions.
   const sectionContainer = sourceDocument.querySelector("#cv-sections");
   const europassOrder = [
-    "Professional Experience", "Programming Experience", "Academic Experience",
-    "Education", "Credentials", "Schools",
-    "Technical Skills", "Manuscripts", "Completed Research", "Working Drafts & Notes",
-    "Published Articles & Technical Writing", "Selected Academic Projects",
-    "Leadership", "Awards", "Selected Extracurricular Activities"
+    "Professional Experience",
+    "Programming Experience",
+    "Academic Experience",
+    "Education",
+    "Credentials",
+    "Schools",
+    "Technical Skills",
+    "Manuscripts",
+    "Completed Research",
+    "Working Drafts & Notes",
+    "Published Articles & Technical Writing",
+    "Selected Academic Projects",
+    "Leadership",
+    "Awards",
+    "Selected Extracurricular Activities",
   ];
   // A custom order is a browser-local preference. Keep YAML untouched and
   // respect the Europass default sequence until the reader customizes it.
@@ -443,11 +486,14 @@
     // Rename the old browser-only section ID without discarding the user's
     // customized ordering or introducing a duplicate section.
     const normalized = Array.isArray(saved)
-      ? saved.filter((id) => id !== "languages").map((id) => id === "submitted-manuscripts" ? "manuscripts" : id)
+      ? saved.filter((id) => id !== "languages").map((id) => (id === "submitted-manuscripts" ? "manuscripts" : id))
       : null;
-    if (normalized && normalized.length === defaultSectionIds.length &&
-        new Set(normalized).size === normalized.length &&
-        normalized.every((id) => sectionById.has(id))) {
+    if (
+      normalized &&
+      normalized.length === defaultSectionIds.length &&
+      new Set(normalized).size === normalized.length &&
+      normalized.every((id) => sectionById.has(id))
+    ) {
       customSectionIds = normalized;
     }
   } catch (_error) {
@@ -525,15 +571,19 @@
     });
     row.addEventListener("dragend", clearDraggedSection);
   });
-  const europassGroup = (section) => ({
-    "Technical Skills": "PERSONAL SKILLS",
-    "Manuscripts": "ADDITIONAL INFORMATION"
-  })[section.dataset.cvTitle] || "";
+  const europassGroup = (section) =>
+    ({
+      "Technical Skills": "PERSONAL SKILLS",
+      Manuscripts: "ADDITIONAL INFORMATION",
+    })[section.dataset.cvTitle] || "";
   const syncSectionOrder = () => {
     sectionContainer.querySelectorAll(":scope > .cv-europass-group-heading").forEach((heading) => heading.remove());
     for (const section of orderedSections()) {
-      if (root.dataset.cvTemplate === "europass" && controls.order.value === "sections" &&
-          toggles.some((toggle) => toggle.dataset.cvSectionToggle === section.dataset.cvSection && toggle.checked)) {
+      if (
+        root.dataset.cvTemplate === "europass" &&
+        controls.order.value === "sections" &&
+        toggles.some((toggle) => toggle.dataset.cvSectionToggle === section.dataset.cvSection && toggle.checked)
+      ) {
         const group = europassGroup(section);
         if (group) {
           const heading = document.createElement("h2");
@@ -546,10 +596,14 @@
     }
   };
 
-  const displayTitle = (section) => section.dataset.cvTitle === "Technical Skills" ? "Skills" :
-    section.dataset.cvTitle === "Awards" ? "Honours and Awards" : usesEuropeanOrder()
-    ? (europassLabels[section.dataset.cvTitle] || section.dataset.cvTitle)
-    : section.dataset.cvTitle;
+  const displayTitle = (section) =>
+    section.dataset.cvTitle === "Technical Skills"
+      ? "Skills"
+      : section.dataset.cvTitle === "Awards"
+        ? "Honours and Awards"
+        : usesEuropeanOrder()
+          ? europassLabels[section.dataset.cvTitle] || section.dataset.cvTitle
+          : section.dataset.cvTitle;
   const updateSectionTitles = () => {
     for (const section of sections) {
       const heading = section.querySelector(":scope > h2, :scope > details > summary > span");
@@ -641,9 +695,7 @@
       if (section.hidden) continue;
       const originalList = section.querySelector(".cv-entry-list, .cv-compact-grid, .cv-skills, .cv-inline-list");
       if (!originalList) continue;
-      const items = Array.from(originalList.children).filter(
-        (item) => item.dataset.cvIncluded !== "false"
-      );
+      const items = Array.from(originalList.children).filter((item) => item.dataset.cvIncluded !== "false");
       if (!items.length) continue;
       groups.push({
         title: displayTitle(section) || "Section",
@@ -703,8 +755,7 @@
     // A one-page selection retains natural whitespace BELOW its contents.
     // Do not add top padding to either the preview sheet or the print source.
     const fitsOneSheet = page.body.scrollHeight <= page.body.clientHeight + 2;
-    root.dataset.cvSinglePage = pageNumber === 1 && !overlongBlocks && (!forPrinting || fitsOneSheet)
-      ? "true" : "false";
+    root.dataset.cvSinglePage = pageNumber === 1 && !overlongBlocks && (!forPrinting || fitsOneSheet) ? "true" : "false";
 
     // Paper preview and browser print share the same top-aligned layout.
     // In reading mode the measuring sheets must never become visible.
@@ -721,8 +772,11 @@
       root.dataset.cvDensity = screenDensity;
       return;
     }
-    previewHelp.textContent = pageNumber + " approximate " +
-      (pageNumber === 1 ? "page" : "pages") + " (" +
+    previewHelp.textContent =
+      pageNumber +
+      " approximate " +
+      (pageNumber === 1 ? "page" : "pages") +
+      " (" +
       (controls.paper.value === "letter" ? "US Letter" : "A4") +
       "). Page breaks can differ in the browser's Print dialog." +
       (overlongBlocks ? " Some long entries may span a printed page." : "");
@@ -749,7 +803,7 @@
       if (text.trim()) visible += 1;
     }
     const count = skillSection?.querySelector(".cv-details-count");
-    if (count) count.textContent = (visible + (skillSection.querySelector(".cv-language-skills") ? 1 : 0)) + " categories";
+    if (count) count.textContent = visible + (skillSection.querySelector(".cv-language-skills") ? 1 : 0) + " categories";
   };
 
   const render = () => {
@@ -768,8 +822,9 @@
     root.dataset.cvShowUrls = controls.printUrls.checked ? "true" : "false";
     root.dataset.cvTextSize = controls.size.value;
     for (const toggle of printToggles) {
-      root.dataset["cvShow" + toggle.dataset.cvPrintToggle[0].toUpperCase() + toggle.dataset.cvPrintToggle.slice(1)] =
-        toggle.checked ? "true" : "false";
+      root.dataset["cvShow" + toggle.dataset.cvPrintToggle[0].toUpperCase() + toggle.dataset.cvPrintToggle.slice(1)] = toggle.checked
+        ? "true"
+        : "false";
     }
     const chosenMargin = pageMargins[controls.margin.value] || pageMargins.standard;
     root.style.setProperty("--cv-print-margin", chosenMargin);
@@ -779,14 +834,13 @@
     entryCount.textContent = "(" + entries.filter((item) => item.included).length + " / " + entries.length + ")";
     const selectedPalette = controls.palette.value;
     controls.accent.disabled = selectedPalette !== "custom";
-    const color = selectedPalette === "custom"
-      ? controls.accent.value
-      : paletteColors[selectedPalette] || templateDefaults[controls.template.value] || paletteColors.velvet;
+    const color =
+      selectedPalette === "custom"
+        ? controls.accent.value
+        : paletteColors[selectedPalette] || templateDefaults[controls.template.value] || paletteColors.velvet;
     // Strictly validate hex color; do not interpolate arbitrary strings into CSS.
     root.style.setProperty("--cv-accent", /^#[0-9a-f]{6}$/i.test(color) ? color : paletteColors.velvet);
-    pageStyle.textContent =
-      "@page { size: " + (pageSizes[controls.paper.value] || "A4") +
-      "; margin: " + chosenMargin + "; }";
+    pageStyle.textContent = "@page { size: " + (pageSizes[controls.paper.value] || "A4") + "; margin: " + chosenMargin + "; }";
 
     // Keep undated sections in their authored place after the dynamic timeline.
     sections.forEach((section) => {
@@ -802,8 +856,11 @@
     if (order === "sections") {
       timeline.hidden = true;
       timelineItems.replaceChildren();
-      status.textContent = entries.filter((item) => item.included && included(item.section)).length +
-        " entries selected across " + toggles.filter((toggle) => toggle.checked).length + " sections";
+      status.textContent =
+        entries.filter((item) => item.included && included(item.section)).length +
+        " entries selected across " +
+        toggles.filter((toggle) => toggle.checked).length +
+        " sections";
       renderPagedPreview();
       return;
     }
@@ -834,7 +891,9 @@
     renderPagedPreview();
   };
 
-  Object.entries(controls).filter(([key]) => key !== "template").forEach(([, control]) => control.addEventListener("change", render));
+  Object.entries(controls)
+    .filter(([key]) => key !== "template")
+    .forEach(([, control]) => control.addEventListener("change", render));
   controls.template.addEventListener("change", () => {
     // Europass uses grouped sections by default, while users remain free to
     // choose the chronological timeline afterwards. STIX Two Text is the
@@ -863,10 +922,7 @@
   entrySearch.addEventListener("input", () => {
     const query = entrySearch.value.trim().toLocaleLowerCase();
     for (const [item, control] of entryControls) {
-      control.label.hidden = !(
-        item.label.toLocaleLowerCase().includes(query) ||
-        item.section.dataset.cvTitle.toLocaleLowerCase().includes(query)
-      );
+      control.label.hidden = !(item.label.toLocaleLowerCase().includes(query) || item.section.dataset.cvTitle.toLocaleLowerCase().includes(query));
     }
     for (const group of entryOptions.querySelectorAll("fieldset")) {
       group.hidden = !Array.from(group.querySelectorAll(".cv-entry-option")).some((label) => !label.hidden);
@@ -912,17 +968,31 @@
     shortSkills = false;
     controls.order.value = "sections";
     customSectionIds = null;
-    try { window.localStorage.removeItem(sectionOrderStorageKey); } catch (_error) { /* Storage disabled. */ }
+    try {
+      window.localStorage.removeItem(sectionOrderStorageKey);
+    } catch (_error) {
+      /* Storage disabled. */
+    }
     profileInput.value = profileInput.defaultValue;
     syncProfile();
-    try { window.localStorage.removeItem(profileStorageKey); } catch (_error) { /* Storage disabled. */ }
-    graduationInputs.forEach((input) => { input.value = input.defaultValue; });
-    graduationStartInputs.forEach((input) => { input.value = input.defaultValue; });
+    try {
+      window.localStorage.removeItem(profileStorageKey);
+    } catch (_error) {
+      /* Storage disabled. */
+    }
+    graduationInputs.forEach((input) => {
+      input.value = input.defaultValue;
+    });
+    graduationStartInputs.forEach((input) => {
+      input.value = input.defaultValue;
+    });
     syncGraduationDates();
     try {
       window.localStorage.removeItem(graduationStorageKey);
       window.localStorage.removeItem(graduationStartStorageKey);
-    } catch (_error) { /* Storage disabled. */ }
+    } catch (_error) {
+      /* Storage disabled. */
+    }
     controls.template.value = "minimal";
     controls.font.value = "site";
     controls.paper.value = "a4";
@@ -935,7 +1005,9 @@
     controls.printUrls.checked = false;
     controls.size.value = "regular";
     controls.margin.value = "latex";
-    printToggles.forEach((toggle) => { toggle.checked = true; });
+    printToggles.forEach((toggle) => {
+      toggle.checked = true;
+    });
     for (const [item, control] of entryControls) {
       item.included = true;
       control.checkbox.checked = true;
@@ -948,10 +1020,11 @@
     viewDensity.reading = "balanced";
     viewDensity.paper = "latex";
     controls.density.value = "balanced";
-    toggles.forEach((toggle) => { toggle.checked = true; });
+    toggles.forEach((toggle) => {
+      toggle.checked = true;
+    });
     render();
   });
-
 
   // Keep CV text and hyperlinks selectable. Before native printing, draw
   // SVG graphics into bounded bitmap canvases and swap only those image
@@ -964,8 +1037,7 @@
     // paper pages; otherwise printed SVGs remain untouched and may be heavy.
     pagedPreview.querySelectorAll("img").forEach((img) => {
       const src = img.currentSrc || img.getAttribute("src") || "";
-      if (!/\.svg(?:[?#]|$)/i.test(src) || !img.complete || !img.naturalWidth ||
-          img.hidden || printGraphics.has(img)) return;
+      if (!/\.svg(?:[?#]|$)/i.test(src) || !img.complete || !img.naturalWidth || img.hidden || printGraphics.has(img)) return;
       const box = img.getBoundingClientRect();
       if (!box.width || !box.height) return;
       const scale = Math.min(2, 960 / Math.max(box.width, box.height));
@@ -1001,9 +1073,10 @@
     if (printWasPrepared) return; // button click also fires beforeprint
     printWasPrepared = true;
     screenDensityBeforePrint = root.dataset.cvDensity;
-    previouslyOpen = Array.from(root.querySelectorAll("details.cv-details"))
-      .filter((item) => item.open);
-    root.querySelectorAll("details.cv-details").forEach((item) => { item.open = true; });
+    previouslyOpen = Array.from(root.querySelectorAll("details.cv-details")).filter((item) => item.open);
+    root.querySelectorAll("details.cv-details").forEach((item) => {
+      item.open = true;
+    });
     root.dataset.cvDensity = viewDensity.paper;
     root.dataset.cvPrinting = "true";
 
