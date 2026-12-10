@@ -61,6 +61,8 @@
   const datePositionPanel = document.getElementById("cv-date-position-panel");
   const dateOffsetInput = document.getElementById("cv-date-offset");
   const dateOffsetOutput = document.getElementById("cv-date-offset-value");
+  const leftMarginInput = document.getElementById("cv-left-page-margin");
+  const leftMarginOutput = document.getElementById("cv-left-page-margin-value");
 
   if (
     Object.values(controls).some((element) => !element) ||
@@ -88,6 +90,8 @@
     !datePositionPanel ||
     !dateOffsetInput ||
     !dateOffsetOutput ||
+    !leftMarginInput ||
+    !leftMarginOutput ||
     !sectionOrderList ||
     sectionOrderPresetButtons.length !== 2 ||
     sectionOrderRows.length !== sections.length
@@ -361,6 +365,39 @@
   // Only whitelisted values can alter @page. Never insert arbitrary user strings into CSS.
   const pageSizes = { a4: "A4", letter: "letter" };
   const pageMargins = { latex: "7mm", narrow: "5mm", standard: "10mm", wide: "15mm" };
+  const leftPageMarginStorageKey = "cv-left-page-margin-v1";
+  const defaultLeftPageMargin = 5;
+  const syncLeftPageMargin = () => {
+    const requested = Number(leftMarginInput.value);
+    const margin = Number.isFinite(requested) ? Math.max(0, Math.min(15, Math.round(requested))) : defaultLeftPageMargin;
+    leftMarginInput.value = String(margin);
+    leftMarginOutput.textContent = margin + " mm";
+    leftMarginInput.disabled = controls.template.value !== "europass-minimal";
+    const selectedMargin = pageMargins[controls.margin.value] || pageMargins.standard;
+    return controls.template.value === "europass-minimal" ? margin + "mm" : selectedMargin;
+  };
+  const restoreLeftPageMargin = () => {
+    try {
+      const stored = window.localStorage.getItem(leftPageMarginStorageKey);
+      const margin = stored === null ? defaultLeftPageMargin : Number(stored);
+      if (Number.isInteger(margin) && margin >= 0 && margin <= 15) leftMarginInput.value = String(margin);
+    } catch (_error) {
+      // Storage disabled; the live control remains available.
+    }
+    syncLeftPageMargin();
+  };
+  const persistLeftPageMargin = () => {
+    try {
+      if (Number(leftMarginInput.value) === defaultLeftPageMargin) {
+        window.localStorage.removeItem(leftPageMarginStorageKey);
+      } else {
+        window.localStorage.setItem(leftPageMarginStorageKey, leftMarginInput.value);
+      }
+    } catch (_error) {
+      // The visual adjustment remains active for this session.
+    }
+  };
+  restoreLeftPageMargin();
   const paletteColors = {
     velvet: "#00166c",
     sapphire: "#123b63",
@@ -886,7 +923,9 @@
         : "false";
     }
     const chosenMargin = pageMargins[controls.margin.value] || pageMargins.standard;
+    const chosenLeftMargin = syncLeftPageMargin();
     root.style.setProperty("--cv-print-margin", chosenMargin);
+    root.style.setProperty("--cv-print-margin-left", chosenLeftMargin);
     entries.forEach((item) => {
       item.element.dataset.cvIncluded = item.included ? "true" : "false";
     });
@@ -899,7 +938,18 @@
         : paletteColors[selectedPalette] || templateDefaults[controls.template.value] || paletteColors.velvet;
     // Strictly validate hex color; do not interpolate arbitrary strings into CSS.
     root.style.setProperty("--cv-accent", /^#[0-9a-f]{6}$/i.test(color) ? color : paletteColors.velvet);
-    pageStyle.textContent = "@page { size: " + (pageSizes[controls.paper.value] || "A4") + "; margin: " + chosenMargin + "; }";
+    pageStyle.textContent =
+      "@page { size: " +
+      (pageSizes[controls.paper.value] || "A4") +
+      "; margin: " +
+      chosenMargin +
+      " " +
+      chosenMargin +
+      " " +
+      chosenMargin +
+      " " +
+      chosenLeftMargin +
+      "; }";
 
     // Keep undated sections in their authored place after the dynamic timeline.
     sections.forEach((section) => {
@@ -1030,6 +1080,11 @@
     persistDateOffset();
     render();
   });
+  leftMarginInput.addEventListener("input", () => {
+    syncLeftPageMargin();
+    persistLeftPageMargin();
+    render();
+  });
 
   resetButton.addEventListener("click", () => {
     shortSkills = false;
@@ -1061,15 +1116,18 @@
       /* Storage disabled. */
     }
     controls.template.value = "minimal";
+    leftMarginInput.value = String(defaultLeftPageMargin);
     dateOffsetInput.value = "0";
     datePositionPanel.hidden = true;
     datePositionToggle.setAttribute("aria-expanded", "false");
     try {
       window.localStorage.removeItem(dateOffsetStorageKey);
+      window.localStorage.removeItem(leftPageMarginStorageKey);
     } catch (_error) {
       /* Storage disabled. */
     }
     syncDateOffset();
+    syncLeftPageMargin();
     controls.font.value = "site";
     controls.paper.value = "a4";
     viewDensity.reading = "balanced";
