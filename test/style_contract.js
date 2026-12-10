@@ -1878,9 +1878,7 @@ if (exists("_pages/cv.md")) {
     !css.includes("justify-content: center;") ||
     !script.includes('stored === "Dec 2027 (expected)"')
   ) {
-    failures.push(
-      "Academic Europass Minimal must use STIX Two Text, a full-width justified introduction and left-aligned printable date gutter."
-    );
+    failures.push("Academic Europass Minimal must use STIX Two Text, a full-width justified introduction and left-aligned printable date gutter.");
   }
 }
 
