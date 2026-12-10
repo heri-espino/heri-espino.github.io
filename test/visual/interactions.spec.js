@@ -1630,9 +1630,7 @@ test("CV Europass Minimal uses full paper margins for its intro and flush-left d
     const intro = paper.locator(".cv-intro").first();
     await expect(intro.locator(".cv-research-profile")).toHaveCSS("text-align", "justify");
     await expect(intro.locator(".cv-contact")).toHaveCSS("justify-content", "center");
-    await expect(intro.locator(".cv-contact a")).toHaveText([
-      "heriberto.espinomo@udlap.mx", "LinkedIn", "GitHub", "ORCID", "Portfolio",
-    ]);
+    await expect(intro.locator(".cv-contact a")).toHaveText(["heriberto.espinomo@udlap.mx", "LinkedIn", "GitHub", "ORCID", "Portfolio"]);
     const geometry = await intro.evaluate((node) => {
       const body = node.closest(".cv-preview-paper-body");
       const sheet = node.closest(".cv-preview-sheet");
@@ -1679,14 +1677,17 @@ test("CV Europass Minimal uses full paper margins for its intro and flush-left d
 
 test("CV migrates the old Data Science expected date while preserving manual graduation edits", async ({ page }) => {
   await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
-  await page.evaluate(() => localStorage.setItem("cv-graduation-text-v1", JSON.stringify({
-    "data-science": "Dec 2027 (expected)",
-    "actuarial-science": "Dec 2026 (expected)",
-  })));
+  await page.evaluate(() =>
+    localStorage.setItem(
+      "cv-graduation-text-v1",
+      JSON.stringify({
+        "data-science": "Dec 2027 (expected)",
+        "actuarial-science": "Dec 2026 (expected)",
+      })
+    )
+  );
   await page.reload({ waitUntil: "networkidle" });
-  await expect(page.locator('#cv-document [data-cv-section="education"] .cv-date')).toHaveText([
-    "Aug 2023 — Dec 2026", "Aug 2021 — Dec 2026",
-  ]);
+  await expect(page.locator('#cv-document [data-cv-section="education"] .cv-date')).toHaveText(["Aug 2023 — Dec 2026", "Aug 2021 — Dec 2026"]);
 });
 
 test("CV Skills uses plain comma-separated categories and includes languages in every template", async ({ page }) => {
