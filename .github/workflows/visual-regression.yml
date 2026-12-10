@@ -59,6 +59,14 @@ jobs:
       - name: Install JS deps 📦
         run: npm ci
 
+      - name: Setup Python for Jupyter notebook conversion 🐍
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Jupyter notebook converter 📓
+        run: python -m pip install jupyter nbconvert
+
       - name: Fetch upstream baseline and prepare worktree (v0.16.3) 🧱
         run: |
           git fetch --no-tags https://github.com/alshedivat/al-folio.git refs/tags/v0.16.3:refs/tags/upstream/v0.16.3
