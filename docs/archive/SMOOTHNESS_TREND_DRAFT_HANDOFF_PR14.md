@@ -12,7 +12,7 @@
 
 ## Source and limitations
 
-The primary source supplied in the conversation is the five-page PDF `trend_comparison_two_column.pdf`, titled *Smoothness-Integrated Trend Distances with Nonzero Difference Drift: Mathematical Formulation and Numerical Implications*.
+The primary source supplied in the conversation is the five-page PDF `trend_comparison_two_column.pdf`, titled _Smoothness-Integrated Trend Distances with Nonzero Difference Drift: Mathematical Formulation and Numerical Implications_.
 
 The new website entry captures the central definitions, scope, and synthetic example. Its SVG is an original diagram of the numerical vectors and rolling statistics described in the note, **not** a PDF first-page preview or an empirical plot. The note's example vectors are illustrations, not calculated PLS outputs. The agricultural NDMI monitoring discussion is an application proposal, not a validated detector.
 
@@ -33,4 +33,3 @@ Replace the synthetic `detail_image` with a separately generated preview of the 
 5. Run the repository's Docker/Jekyll build, Prettier check, and `test/style_contract.js` before merge (connector environment does not provide local repository dependencies).
 
 No claim of journal submission, accepted publication, confirmed change-point detection, or online validation is made.
-
