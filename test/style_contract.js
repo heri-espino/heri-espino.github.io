@@ -1884,10 +1884,12 @@ if (exists("_pages/cv.md")) {
     !script.includes('const dateOffsetStorageKey = "cv-date-horizontal-offset-v1";') ||
     !script.includes('root.style.setProperty("--cv-date-horizontal-offset"') ||
     !script.includes('dateOffsetInput.addEventListener("input"') ||
-    !script.includes('window.localStorage.removeItem(dateOffsetStorageKey)') ||
+    !script.includes("window.localStorage.removeItem(dateOffsetStorageKey)") ||
     !css.includes("transform: translateX(var(--cv-date-horizontal-offset, 0mm));")
   ) {
-    failures.push("Academic Europass Minimal must use STIX Two Text, a full-width justified introduction and an adjustable left-aligned date gutter.");
+    failures.push(
+      "Academic Europass Minimal must use STIX Two Text, a full-width justified introduction and an adjustable left-aligned date gutter."
+    );
   }
 }
 

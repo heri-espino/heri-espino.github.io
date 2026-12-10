@@ -639,7 +639,6 @@ The owner has **explicitly corrected and superseded** the older handoff's assert
 
 - **Official mathematics contest names:** Display the full official titles for Putnam and OMUM in Selected Extracurricular Activities; do not replace them with generic subject subtitles. Preserve OIMU, original dates, organizations, descriptions and honours. MAA and CIMAT edition links identify the events, not personal results. Verify deployment.
 
-
 ## 2026-12-10 — Shared degree-date defaults and adjustable Europass date margin
 
 - The canonical Education defaults in `_data/cv.yml` are **Aug 2021 — Dec 2026** for both Data Science and Actuarial Science, without an expected qualifier. Keep `scripts/verify-public-profile.mjs`, `test/style_contract.js`, and the Playwright date assertions synchronized with both values.

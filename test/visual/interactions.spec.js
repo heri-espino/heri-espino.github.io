@@ -1632,8 +1632,7 @@ test("CV date margin control moves the Europass gutter and persists through prev
   await page.locator("#cv-template").selectOption("europass-minimal");
   await expect(slider).toBeEnabled();
   await expect(slider).toHaveValue("0");
-  const translateX = (locator) =>
-    locator.evaluate((element) => new DOMMatrixReadOnly(getComputedStyle(element).transform).m41);
+  const translateX = (locator) => locator.evaluate((element) => new DOMMatrixReadOnly(getComputedStyle(element).transform).m41);
   const sourceMeta = page.locator('#cv-document [data-cv-section="education"] [data-cv-record]').first().locator(".cv-meta");
   expect(await translateX(sourceMeta)).toBeCloseTo(0, 2);
 
@@ -1647,7 +1646,10 @@ test("CV date margin control moves the Europass gutter and persists through prev
   expect(await page.evaluate(() => localStorage.getItem("cv-date-horizontal-offset-v1"))).toBe("5");
 
   await page.locator("#cv-preview").click();
-  const paperMeta = page.locator('#cv-paged-preview .cv-preview-paper-body [data-cv-section="education"] [data-cv-record]').first().locator(".cv-meta");
+  const paperMeta = page
+    .locator('#cv-paged-preview .cv-preview-paper-body [data-cv-section="education"] [data-cv-record]')
+    .first()
+    .locator(".cv-meta");
   await expect.poll(() => translateX(paperMeta)).toBeGreaterThan(15);
 
   await page.reload({ waitUntil: "networkidle" });
@@ -1658,7 +1660,10 @@ test("CV date margin control moves the Europass gutter and persists through prev
   const reloadedMeta = page.locator('#cv-document [data-cv-section="education"] [data-cv-record]').first().locator(".cv-meta");
   await expect.poll(() => translateX(reloadedMeta)).toBeGreaterThan(15);
   await page.locator("#cv-preview").click();
-  const printMeta = page.locator('#cv-paged-preview .cv-preview-paper-body [data-cv-section="education"] [data-cv-record]').first().locator(".cv-meta");
+  const printMeta = page
+    .locator('#cv-paged-preview .cv-preview-paper-body [data-cv-section="education"] [data-cv-record]')
+    .first()
+    .locator(".cv-meta");
 
   await page.emulateMedia({ media: "print" });
   await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));

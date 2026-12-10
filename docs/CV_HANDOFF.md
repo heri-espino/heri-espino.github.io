@@ -1949,7 +1949,6 @@ Supersedes the previous symmetric-introduction layout: the name and contacts sta
 - Dates (and corresponding location metadata) are flush-left in the left gutter. On paper previews and native print, their left edge is the real printable margin, while the main text and section-heading alignment remains unchanged. Geometry uses the 90% centered record width to expand header width by `1 / 0.9` and the left-gutter rows to 95% of the sheet.
 - Regression coverage: `test/style_contract.js` and `test/visual/interactions.spec.js` for date wording, page geometry on A4/Letter, and print-media parity. Do not change unrelated templates or page-margin settings.
 
-
 ## 2026-12-10 — Shared degree-date defaults and adjustable Europass date margin
 
 The owner set both public CV Education defaults to **Aug 2021 — Dec 2026**:
