@@ -1863,8 +1863,10 @@ if (exists("_pages/cv.md")) {
   const intro = renderer.split('<header class="post-header cv-intro">')[1]?.split("</header>")[0] || "";
   const contactRule =
     css.match(/\.cv-page\[data-cv-template="europass-minimal"\] :is\(#cv-document, \.cv-preview-paper-body\) \.cv-contact \{([^}]*)\}/)?.[1] || "";
-  const dateRule =
-    css.match(/\.cv-page\[data-cv-template="europass-minimal"\] :is\(#cv-document, \.cv-preview-paper-body\) \.cv-entry-heading \.cv-meta \{([^}]*)\}/)?.[1] || "";
+  const dateRuleMatches = [
+    ...css.matchAll(/\.cv-page\[data-cv-template="europass-minimal"\] :is\(#cv-document, \.cv-preview-paper-body\) \.cv-entry-heading \.cv-meta \{([^}]*)\}/g),
+  ];
+  const dateRule = dateRuleMatches.at(-1)?.[1] || "";
   if (
     !intro.includes('<div class="cv-intro-content">') ||
     !intro.includes('<nav class="cv-contact"') ||
