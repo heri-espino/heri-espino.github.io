@@ -16,7 +16,7 @@ PR #56 was subsequently closed without merging. Its branch, `fix/cv-print-wysiwy
 
 ## Orphaned deployment branch
 
-The first cleanup pass left `fix/web_deploy`, which has no associated pull request and no common Git ancestor with `main`. It contains a single 2026-02-24 commit (`7cf2779bb26583b0f79ce48378c16d03777baea5`) adding a Sphinx-oriented `requirements.txt`. The dependency list is archived at `docs/archive/requirements-fix-web-deploy.txt`; the orphan branch can now be pruned.
+The first cleanup pass left `fix/web_deploy`, which has no associated pull request and no common Git ancestor with `main`. It contains a single 2026-02-24 commit (`7cf2779bb26583b0f79ce48378c16d03777baea5`) adding a Sphinx-oriented `requirements.txt`. The dependency list is archived at `docs/archive/requirements-fix-web-deploy.txt`. The original commit is also retained on the intentional archival ref `archive/fix-web-deploy-legacy`; the working branch `fix/web_deploy` was pruned.
 
 ## Cleanup mechanism and final inventory
 
@@ -28,4 +28,4 @@ The first cleanup pass left `fix/web_deploy`, which has no associated pull reque
 
 The workflow fetches the open and closed PR inventories before deleting anything; an API failure stops the job. It is path-filtered to run when its own file or this inventory document changes on `main`, and can also be run manually with `workflow_dispatch`. Already-absent or protected refs are reported and skipped.
 
-After the final cleanup pass, the expected branch inventory is `main`, `gh-pages`, `fix/cv-print-wysiwyg-physical-sheets` (PR #56 legacy work), and `fix/europass-minimal-header-and-graduation` (open PR #107).
+After the final cleanup pass, the expected branch inventory is `main`, `gh-pages`, `archive/fix-web-deploy-legacy` (intentional archive), `fix/cv-print-wysiwyg-physical-sheets` (PR #56 legacy work), and `fix/europass-minimal-header-and-graduation` (open PR #107).

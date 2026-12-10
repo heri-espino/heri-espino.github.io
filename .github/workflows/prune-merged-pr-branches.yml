@@ -61,8 +61,8 @@ jobs:
             [[ -n "${branch}" ]] || continue
 
             case "${branch}" in
-              main|gh-pages)
-                echo "Preserving permanent branch: ${branch}"
+              main|gh-pages|archive/fix-web-deploy-legacy)
+                echo "Preserving permanent or archival branch: ${branch}"
                 skipped=$((skipped + 1))
                 continue
                 ;;
