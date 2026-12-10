@@ -1526,7 +1526,9 @@ if (exists("_pages/cv.md")) {
   if (
     !script.includes("root.dataset.cvSinglePage = pageNumber === 1") ||
     !script.includes("root.dataset.cvDensity = viewDensity.paper;") ||
-    !script.includes('"; margin: " + chosenMargin + "; }"') ||
+    !script.includes(
+      "chosenMargin +\n      \" \" +\n      chosenMargin +\n      \" \" +\n      chosenMargin +\n      \" \" +\n      chosenLeftMargin +"
+    ) ||
     script.includes("topBalance = Math.floor") ||
     script.includes('root.style.setProperty("--cv-print-top-balance"') ||
     css.includes("padding-top: var(--cv-print-top-balance, 0px) !important;") ||
