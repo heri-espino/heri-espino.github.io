@@ -65,6 +65,14 @@ jobs:
           git worktree add ../al-folio-baseline refs/tags/upstream/v0.16.3
           (cd ../al-folio-baseline && bundle install && npm ci)
 
+      - name: Mirror upstream Distill fixture for parity tests 🧪
+        run: |
+          mkdir -p _posts assets/bibliography assets/plotly assets/img
+          cp ../al-folio-baseline/_posts/2018-12-22-distill.md _posts/2018-12-22-distill.md
+          cp ../al-folio-baseline/assets/bibliography/2018-12-22-distill.bib assets/bibliography/
+          cp ../al-folio-baseline/assets/plotly/demo.html assets/plotly/
+          cp ../al-folio-baseline/assets/img/rhino.png assets/img/
+
       - name: Install Jupyter + ImageMagick runtime deps 🧰
         run: |
           sudo apt-get update
