@@ -3581,7 +3581,7 @@
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-contact {
   width: calc(100% - var(--cv-intro-inset));
   max-width: none;
-  margin: 0 0 0 var(--cv-intro-inset);
+  margin-left: var(--cv-intro-inset);
   justify-content: flex-start;
   align-items: flex-start;
   flex-direction: row;
