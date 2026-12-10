@@ -5,6 +5,14 @@ const root = process.cwd();
 
 const read = (relPath) => fs.readFileSync(path.join(root, relPath), "utf8");
 const exists = (relPath) => fs.existsSync(path.join(root, relPath));
+const normalizeWhitespace = (value) => value.replace(/\s+/g, " ").trim();
+const extractSection = (source, heading, nextHeading) => {
+  const marker = `    ${heading}:`;
+  const start = source.indexOf(marker);
+  if (start < 0) return "";
+  const end = source.indexOf(`\n    ${nextHeading}:`, start + marker.length);
+  return source.slice(start, end < 0 ? undefined : end);
+};
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const listFiles = (relPath) => {
   if (!exists(relPath)) return [];
@@ -176,6 +184,10 @@ if (exists("_pages/cv.md")) {
   const cvRenderer = read("_includes/cv/render.liquid");
   const cvScript = read("assets/js/cv-customize.js");
   const cvStyles = read("_sass/_cv.scss");
+  // Structural contracts should not depend on Prettier line wrapping.
+  const cvRendererNormalized = normalizeWhitespace(cvRenderer);
+  const cvScriptNormalized = normalizeWhitespace(cvScript);
+  const cvStylesNormalized = normalizeWhitespace(cvStyles);
   if (/^published:\s*false\s*$/m.test(cvPage)) failures.push("The CV page should remain public.");
   for (const id of [
     "cv-order",
@@ -305,7 +317,7 @@ if (exists("_pages/cv.md")) {
   }
   if (
     !cvRenderer.includes("language.values | escape") ||
-    !cvScript.includes('"Professional Experience", "Programming Experience", "Academic Experience"') ||
+    !cvScriptNormalized.includes('"Professional Experience", "Programming Experience", "Academic Experience"') ||
     !cvScript.includes('"Education", "Credentials", "Schools"') ||
     cvScript.includes('"Volunteering",')
   ) {
@@ -352,11 +364,11 @@ if (exists("_pages/cv.md")) {
   // Default presentation is Modern Minimal, with the settings chevron on
   // the right side of the owner's name and no persistent sidebar.
   if (
-    !cvRenderer.includes('data-cv-template="minimal" data-cv-font="site"') ||
-    !cvRenderer.includes('<option value="minimal" selected>Modern minimal</option>') ||
+    !cvRendererNormalized.includes('data-cv-template="minimal" data-cv-font="site"') ||
+    !cvRendererNormalized.includes('<option value="minimal" selected>Modern minimal</option>') ||
     !cvScript.includes('controls.template.value = "minimal";') ||
-    !cvScript.includes('chevron.classList.toggle("fa-chevron-left", !open)') ||
-    !cvScript.includes('chevron.classList.toggle("fa-chevron-right", open)')
+    !cvScriptNormalized.includes('chevron.classList.toggle("fa-chevron-left", !open)') ||
+    !cvScriptNormalized.includes('chevron.classList.toggle("fa-chevron-right", open)')
   ) {
     failures.push("Modern Minimal must be the initial and reset view, with a right-side toggle.");
   }
@@ -451,23 +463,23 @@ if (exists("_pages/cv.md")) {
   // Browser changes do not alter the published YAML or original sort keys.
   // Preserve old cv-graduation-text-v1 completion overrides when upgrading.
   if (
-    !cvRenderer.includes('id="cv-graduation-editor"') ||
-    !cvRenderer.includes('<fieldset class="cv-graduation-degree">') ||
-    !cvRenderer.includes('data-cv-graduation-start-input="{{ degree.subtitle | slugify }}"') ||
-    !cvRenderer.includes('data-cv-graduation-input="{{ degree.subtitle | slugify }}"') ||
-    !cvRenderer.includes('data-cv-graduation-key="{{ entry.subtitle | slugify }}"') ||
-    !cvRenderer.includes("degree.date | split: ' — ' | first | escape") ||
-    !cvRenderer.includes("degree.date | split: ' — ' | last | escape") ||
-    !cvScript.includes('const graduationStorageKey = "cv-graduation-text-v1";') ||
-    !cvScript.includes('const graduationStartStorageKey = "cv-graduation-start-text-v1";') ||
-    !cvScript.includes('restoreDegreeDates(graduationInputs, graduationStorageKey, "cvGraduationInput")') ||
-    !cvScript.includes('restoreDegreeDates(graduationStartInputs, graduationStartStorageKey, "cvGraduationStartInput")') ||
-    !cvScript.includes('graduationInputs.forEach((input) => input.addEventListener("input", onDegreeDateInput))') ||
-    !cvScript.includes('graduationStartInputs.forEach((input) => input.addEventListener("input", onDegreeDateInput))') ||
-    !cvScript.includes("span.textContent = [startDate, input.value].filter(") ||
-    !cvScript.includes("graduationInputs.forEach((input) => { input.value = input.defaultValue; });") ||
-    !cvScript.includes("graduationStartInputs.forEach((input) => { input.value = input.defaultValue; });") ||
-    !cvScript.includes("window.localStorage.removeItem(graduationStartStorageKey)") ||
+    !cvRendererNormalized.includes('id="cv-graduation-editor"') ||
+    !cvRendererNormalized.includes('<fieldset class="cv-graduation-degree">') ||
+    !cvRendererNormalized.includes('data-cv-graduation-start-input="{{ degree.subtitle | slugify }}"') ||
+    !cvRendererNormalized.includes('data-cv-graduation-input="{{ degree.subtitle | slugify }}"') ||
+    !cvRendererNormalized.includes('data-cv-graduation-key="{{ entry.subtitle | slugify }}"') ||
+    !cvRendererNormalized.includes("degree.date | split: ' — ' | first | escape") ||
+    !cvRendererNormalized.includes("degree.date | split: ' — ' | last | escape") ||
+    !cvScriptNormalized.includes('const graduationStorageKey = "cv-graduation-text-v1";') ||
+    !cvScriptNormalized.includes('const graduationStartStorageKey = "cv-graduation-start-text-v1";') ||
+    !cvScriptNormalized.includes('restoreDegreeDates(graduationInputs, graduationStorageKey, "cvGraduationInput")') ||
+    !cvScriptNormalized.includes('restoreDegreeDates(graduationStartInputs, graduationStartStorageKey, "cvGraduationStartInput")') ||
+    !cvScriptNormalized.includes('graduationInputs.forEach((input) => input.addEventListener("input", onDegreeDateInput))') ||
+    !cvScriptNormalized.includes('graduationStartInputs.forEach((input) => input.addEventListener("input", onDegreeDateInput))') ||
+    !cvScriptNormalized.includes("span.textContent = [startDate, input.value].filter(") ||
+    !cvScriptNormalized.includes("graduationInputs.forEach((input) => { input.value = input.defaultValue; });") ||
+    !cvScriptNormalized.includes("graduationStartInputs.forEach((input) => { input.value = input.defaultValue; });") ||
+    !cvScriptNormalized.includes("window.localStorage.removeItem(graduationStartStorageKey)") ||
     !cvStyles.includes('.cv-graduation-fields input[type="text"]') ||
     !cvStyles.includes(".cv-graduation-date-pair {")
   ) {
@@ -545,7 +557,7 @@ if (exists("_pages/cv.md")) {
   if (!cvRenderer.includes('<option value="balanced" selected>') || !cvStyles.includes('data-cv-density="latex"')) {
     failures.push("The CV must default to balanced reading spacing while retaining LaTeX compact print styling.");
   }
-  if (!cvRenderer.includes('data-cv-density="balanced" data-cv-preview="reading"')) {
+  if (!cvRendererNormalized.includes('data-cv-density="balanced" data-cv-preview="reading"')) {
     failures.push("The CV page must open in balanced full-width reading mode.");
   }
   if (
@@ -1149,9 +1161,9 @@ if (exists("_pages/cv.md")) {
     !cvRenderer.includes("title == 'Completed Research'") ||
     !cvRenderer.includes("title == 'Working Drafts & Notes'") ||
     !cvRenderer.includes("title == 'Manuscripts'") ||
-    !cvScript.includes('"Completed Research": "Completed Research"') ||
-    !cvScript.includes('"Working Drafts & Notes": "Working Drafts & Notes"') ||
-    !cvScript.includes('"Manuscripts": "Manuscripts"')
+    !cvScriptNormalized.includes('"Completed Research": "Completed Research"') ||
+    !cvScriptNormalized.includes('"Working Drafts & Notes": "Working Drafts & Notes"') ||
+    !cvScriptNormalized.includes('"Manuscripts": "Manuscripts"')
   ) {
     failures.push("Submitted, completed and working research must remain separate printable and selectable CV sections.");
   }
@@ -1326,21 +1338,21 @@ if (exists("_pages/cv.md")) {
   // Wide reading has one font/size, line-height and vertical gap between
   // title, organization, links, description, and successive highlights.
   // The extra-compact print density, Harvard, and Europass remain untouched.
-  if (cvStyles.includes(".cv-context") || cvRenderer.includes("entry.context") || cvSources.includes("        context:")) {
+  if (cvStylesNormalized.includes(".cv-context") || cvRenderer.includes("entry.context") || cvSources.includes("        context:")) {
     failures.push("No separate research-context rows should appear in screen or print CV layouts.");
   }
   if (
-    !cvStyles.includes("--cv-reading-row-gap: 0.24rem") ||
-    !cvStyles.includes("--cv-reading-font-size: 0.96rem") ||
-    !cvStyles.includes("--cv-reading-line-height: 1.36") ||
-    !cvStyles.includes("font-family: var(--cv-font-stack);") ||
-    !cvStyles.includes("font-size: var(--cv-reading-font-size);") ||
-    !cvStyles.includes("gap: var(--cv-reading-row-gap);") ||
-    !cvStyles.includes("margin: var(--cv-reading-row-gap) 0 0;") ||
-    !cvStyles.includes("margin-top: var(--cv-reading-row-gap);") ||
-    !cvStyles.includes('data-cv-preview="reading"]:not([data-cv-density="latex"])') ||
-    !cvStyles.includes(':not([data-cv-template="harvard"]):not([data-cv-template="europass"])') ||
-    !cvStyles.includes(":is(#cv-document, #cv-timeline) :is(.cv-entry, .cv-compact-entry)")
+    !cvStylesNormalized.includes("--cv-reading-row-gap: 0.24rem") ||
+    !cvStylesNormalized.includes("--cv-reading-font-size: 0.96rem") ||
+    !cvStylesNormalized.includes("--cv-reading-line-height: 1.36") ||
+    !cvStylesNormalized.includes("font-family: var(--cv-font-stack);") ||
+    !cvStylesNormalized.includes("font-size: var(--cv-reading-font-size);") ||
+    !cvStylesNormalized.includes("gap: var(--cv-reading-row-gap);") ||
+    !cvStylesNormalized.includes("margin: var(--cv-reading-row-gap) 0 0;") ||
+    !cvStylesNormalized.includes("margin-top: var(--cv-reading-row-gap);") ||
+    !cvStylesNormalized.includes('data-cv-preview="reading"]:not([data-cv-density="latex"])') ||
+    !cvStylesNormalized.includes(':not([data-cv-template="harvard"]):not([data-cv-template="europass"])') ||
+    !cvStylesNormalized.includes(":is(#cv-document, #cv-timeline) :is(.cv-entry, .cv-compact-entry)")
   ) {
     failures.push("Wide CV must use a shared font, size and equal gaps without changing print or special layouts.");
   }
@@ -1647,7 +1659,7 @@ if (exists("_pages/cv.md")) {
     !source.includes("https://doi.org/10.5281/zenodo.21291269") ||
     !renderer.includes('class="cv-zenodo-mark"') ||
     !renderer.includes("if link.doi") ||
-    !renderer.includes("{{ link.doi | escape }}") ||
+    !/\{\{\s*-?\s*link\.doi\s*\|\s*escape\s*-?\s*\}\}/.test(renderer) ||
     !renderer.includes("zenodo-icon-blue.svg") ||
     !css.includes(".cv-zenodo-mark")
   ) {
@@ -1799,9 +1811,9 @@ if (exists("_pages/cv.md")) {
 // Master CV skills must never silently disappear during layout revisions.
 {
   const source = read("_data/cv.yml");
-  const skills = source.match(/^    Technical Skills:\n(?:      - .*\n)+/m)?.[0] || "";
+  const skills = extractSection(source, "Technical Skills", "Languages");
   if (
-    (skills.match(/name: /g) || []).length !== 18 ||
+    (skills.match(/^\s+name:/gm) || []).length !== 18 ||
     ![
       "Mapper",
       "Bloomberg Terminal",
@@ -1824,11 +1836,11 @@ if (exists("_pages/cv.md")) {
 // Short Skills must be a non-destructive view of the complete inventory.
 {
   const source = read("_data/cv.yml");
-  const skills = source.match(/^    Technical Skills:\n(?:      - .*\n)+/m)?.[0] || "";
+  const skills = extractSection(source, "Technical Skills", "Languages");
   const renderer = read("_includes/cv/render.liquid");
   const js = read("assets/js/cv-customize.js");
   if (
-    (skills.match(/short_values:/g) || []).length !== 18 ||
+    (skills.match(/^\s+short_values:/gm) || []).length !== 18 ||
     !renderer.includes('id="cv-short-skills"') ||
     !renderer.includes("data-cv-scholarship-key") ||
     !js.includes("syncSkillView()") ||
