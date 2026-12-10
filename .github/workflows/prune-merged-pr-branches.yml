@@ -50,7 +50,7 @@ jobs:
               printf '%s\n' \
                 "feat/smoothness-integrated-trend-distances-draft" \
                 "feat/research-discoverability-and-agent-index" \
-                "feat/handwritten-trend-pdf-previews" \\
+                "feat/handwritten-trend-pdf-previews" \
                 "fix/web_deploy"
             } | sort -u
           )
