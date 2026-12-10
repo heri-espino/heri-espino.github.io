@@ -1863,6 +1863,8 @@ if (exists("_pages/cv.md")) {
   const intro = renderer.split('<header class="post-header cv-intro">')[1]?.split("</header>")[0] || "";
   const contactRule =
     css.match(/\.cv-page\[data-cv-template="europass-minimal"\] :is\(#cv-document, \.cv-preview-paper-body\) \.cv-contact \{([^}]*)\}/)?.[1] || "";
+  const dateRule =
+    css.match(/\.cv-page\[data-cv-template="europass-minimal"\] :is\(#cv-document, \.cv-preview-paper-body\) \.cv-entry-heading \.cv-meta \{([^}]*)\}/)?.[1] || "";
   if (
     !intro.includes('<div class="cv-intro-content">') ||
     !intro.includes('<nav class="cv-contact"') ||
@@ -1886,6 +1888,16 @@ if (exists("_pages/cv.md")) {
     !css.includes("justify-content: flex-start;") ||
     !contactRule.includes("margin-left: var(--cv-intro-inset);") ||
     contactRule.includes("margin: 0 0 0 var(--cv-intro-inset);") ||
+    !dateRule.includes("align-items: flex-end;") ||
+    !dateRule.includes("text-align: right !important;") ||
+    !renderer.includes('id="cv-left-page-margin"') ||
+    !renderer.includes('id="cv-left-page-margin-value"') ||
+    !script.includes('const leftPageMarginStorageKey = "cv-left-page-margin-v1";') ||
+    !script.includes("leftMarginInput.disabled = controls.template.value !== \"europass-minimal\";") ||
+    !script.includes('leftMarginInput.addEventListener("input"') ||
+    !script.includes("const chosenLeftMargin = syncLeftPageMargin();") ||
+    !script.includes('"; margin: " +') ||
+    !css.includes("var(--cv-print-margin-left, var(--cv-print-margin, 13mm))") ||
     !script.includes('stored === "Dec 2027 (expected)"') ||
     !renderer.includes('id="cv-date-position-toggle"') ||
     !renderer.includes('id="cv-date-position-panel"') ||
@@ -1897,7 +1909,7 @@ if (exists("_pages/cv.md")) {
     !css.includes("transform: translateX(var(--cv-date-horizontal-offset, 0mm));")
   ) {
     failures.push(
-      "Academic Europass Minimal must use STIX Two Text, left-aligned name and links, a justified introduction, and an adjustable date gutter."
+      "Academic Europass Minimal must align its header with the entry column, right-align dates, justify the introduction, and expose independent date and left-page-margin controls."
     );
   }
 }
