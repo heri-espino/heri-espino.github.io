@@ -64,14 +64,24 @@ if [[ ! -f "${distill_page}" ]]; then
   exit 1
 fi
 
-grep -q 'd-front-matter' "${distill_page}"
-grep -q '/assets/js/distillpub/template.v2.js' "${distill_page}"
-grep -q '/assets/js/distillpub/transforms.v2.js' "${distill_page}"
-grep -q '/assets/js/distillpub/overrides.js' "${distill_page}"
-grep -q '/assets/al_charts/js/mermaid-setup.js' "${distill_page}"
-grep -q 'https://cdn.jsdelivr.net/npm/@planktimerr/tikzjax@1.0.8/dist/fonts.css' "${distill_page}"
-grep -q 'https://cdn.jsdelivr.net/npm/@planktimerr/tikzjax@1.0.8/dist/tikzjax.js' "${distill_page}"
-grep -q 'id="giscus_thread"' "${distill_page}"
+require_match() {
+  local label="$1"
+  local pattern="$2"
+  if ! grep -Fq "${pattern}" "${distill_page}"; then
+    echo "missing ${label} in ${distill_page}: ${pattern}" >&2
+    grep -E 'd-front-matter|distillpub|mermaid|tikzjax|giscus' "${distill_page}" | head -40 >&2 || true
+    exit 1
+  fi
+}
+
+require_match "Distill front matter" "d-front-matter"
+require_match "Distill template runtime" "/assets/js/distillpub/template.v2.js"
+require_match "Distill transforms runtime" "/assets/js/distillpub/transforms.v2.js"
+require_match "Distill overrides runtime" "/assets/js/distillpub/overrides.js"
+require_match "Mermaid setup runtime" "/assets/al_charts/js/mermaid-setup.js"
+require_match "TikZJax fonts" "https://cdn.jsdelivr.net/npm/@planktimerr/tikzjax@1.0.8/dist/fonts.css"
+require_match "TikZJax runtime" "https://cdn.jsdelivr.net/npm/@planktimerr/tikzjax@1.0.8/dist/tikzjax.js"
+require_match "Giscus thread" 'id="giscus_thread"'
 
 transforms_runtime="${tmp_site}/assets/js/distillpub/transforms.v2.js"
 distill_runtime="$(PATH="$HOME/.rbenv/shims:$PATH" bundle exec ruby -e 'spec = Gem.loaded_specs["al_folio_distill"]; puts(spec ? File.join(spec.full_gem_path, "assets/js/distillpub/transforms.v2.js") : "")')"
