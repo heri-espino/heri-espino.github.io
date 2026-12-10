@@ -650,10 +650,9 @@ The owner has **explicitly corrected and superseded** the older handoff's assert
 ## 2026-12-10 — Repository branch cleanup
 
 - The reviewed branch inventory and cleanup policy are recorded in `docs/BRANCH_CLEANUP.md`.
-- `.github/workflows/prune-merged-pr-branches.yml` removes refs for merged PRs and the three explicitly reviewed superseded branches (#14, #29, #78). It preserves `main`, `gh-pages`, and every branch referenced by an open PR.
+- `.github/workflows/prune-merged-pr-branches.yml` removes refs for merged PRs and the four explicitly reviewed superseded/orphan branches (#14, #29, #78, and `fix/web_deploy`). It preserves `main`, `gh-pages`, and every branch referenced by an open PR.
 - PR #14's unique older mathematical draft, synthetic illustration, and handoff are archived under `docs/archive/` and `assets/img/portfolio/smoothness-integrated-trend-distances-pr14.svg` before its branch is pruned.
 - PR #29's research-discovery material and PR #78's handwritten-trend preview generator/assets are already superseded by the current `main` versions.
 - PR #56 is closed unmerged; preserve `fix/cv-print-wysiwyg-physical-sheets` because it contains a separate 21-commit, seven-file WYSIWYG print proposal that has not been reconciled with current `main`. Do not merge or delete it as part of cleanup.
 - PR #107 remains open on `fix/europass-minimal-header-and-graduation`. It proposes moving the name/contact/profile block into the main text column, which differs from the full-width header currently deployed. Its desktop/mobile CV browser suite currently has five failures. Preserve the branch; do not merge until the owner confirms the intended header geometry and the checks pass.
-
 - `fix/web_deploy` was an orphaned no-PR branch. Its historical Sphinx dependency list is archived in `docs/archive/requirements-fix-web-deploy.txt` before the branch is pruned.
