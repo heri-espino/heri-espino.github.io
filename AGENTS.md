@@ -655,3 +655,4 @@ The owner has **explicitly corrected and superseded** the older handoff's assert
 - PR #14's unique older mathematical draft, synthetic illustration, and handoff are archived under `docs/archive/` and `assets/img/portfolio/smoothness-integrated-trend-distances-pr14.svg` before its branch is pruned.
 - PR #29's research-discovery material and PR #78's handwritten-trend preview generator/assets are already superseded by the current `main` versions.
 - PR #56 remains open and is intentionally preserved. Do not merge or delete its branch as part of this cleanup.
+- PR #107 is a concurrent, open CV header-alignment follow-up on the same branch name as merged PR #106. Preserve it; do not merge or delete it until the owner confirms whether the header should align with the main text column or span the full paper width.
