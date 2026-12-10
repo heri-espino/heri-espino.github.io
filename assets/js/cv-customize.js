@@ -56,6 +56,7 @@
   const profileParagraph = sourceDocument?.querySelector(".cv-research-profile");
   const sectionOrderList = document.getElementById("cv-section-order-list");
   const sectionOrderRows = Array.from(sectionOrderList?.querySelectorAll("[data-cv-order-item]") || []);
+  const sectionOrderPresetButtons = Array.from(root.querySelectorAll("[data-cv-order-preset]"));
 
   if (
     Object.values(controls).some((element) => !element) ||
@@ -80,6 +81,7 @@
     !profileInput ||
     !profileParagraph ||
     !sectionOrderList ||
+    sectionOrderPresetButtons.length !== 2 ||
     sectionOrderRows.length !== sections.length
   )
     return;
@@ -238,10 +240,8 @@
       const scholarship = scholarshipRecords.get(input.dataset.cvGraduationInput);
       const scholarshipDate = scholarship?.querySelector(".cv-date");
       if (scholarshipDate) {
-        // Both awards started Aug 2021. Keep published degree enrollment
-        // dates independent. Only the default expected suffix is suppressed.
-        const endDate = input.value === input.defaultValue ? input.defaultValue.replace(/\s*\(expected\)$/, "") : input.value;
-        scholarshipDate.textContent = ["Aug 2021", endDate].filter(Boolean).join(" — ");
+        // Both awards started Aug 2021; their end dates follow the corresponding degree.
+        scholarshipDate.textContent = ["Aug 2021", input.value].filter(Boolean).join(" — ");
       }
     }
   };
@@ -251,7 +251,10 @@
       if (saved && typeof saved === "object" && !Array.isArray(saved)) {
         for (const input of inputs) {
           const stored = saved[input.dataset[datasetKey]];
-          if (typeof stored === "string" && stored.length <= 300) input.value = stored;
+          if (typeof stored === "string" && stored.length <= 300) {
+            // Migrate the former published default without discarding other manually entered dates.
+            input.value = storageKey === graduationStorageKey && stored === "Dec 2026 (expected)" ? input.defaultValue : stored;
+          }
         }
       }
     } catch (_error) {
@@ -475,8 +478,8 @@
     "Awards",
     "Selected Extracurricular Activities",
   ];
-  // A custom order is a browser-local preference. Keep YAML untouched and
-  // respect the Europass default sequence until the reader customizes it.
+  // Ordering is independent of typography/template. Use the authored YAML
+  // sequence by default; explicit presets and manual moves are browser-local.
   const sectionOrderStorageKey = "cv-section-order-v3";
   const defaultSectionIds = sections.map((section) => section.dataset.cvSection);
   const sectionById = new Map(sections.map((section) => [section.dataset.cvSection, section]));
@@ -499,18 +502,22 @@
   } catch (_error) {
     // Storage can be disabled; reordering still works during this visit.
   }
-  const usesEuropeanOrder = () => ["europass", "europass-minimal"].includes(root.dataset.cvTemplate);
-  const orderedSections = () => {
-    if (customSectionIds) return customSectionIds.map((id) => sectionById.get(id));
-    if (!usesEuropeanOrder()) return sections;
-    return [...sections].sort((a, b) => {
+  const usesEuropeanLabels = () => ["europass", "europass-minimal"].includes(root.dataset.cvTemplate);
+  const europassSectionIds = [...sections]
+    .sort((a, b) => {
       const ai = europassOrder.indexOf(a.dataset.cvTitle);
       const bi = europassOrder.indexOf(b.dataset.cvTitle);
       return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi);
-    });
-  };
+    })
+    .map((section) => section.dataset.cvSection);
+  const orderPresets = { original: defaultSectionIds, europass: europassSectionIds };
+  const orderedSections = () => (customSectionIds || defaultSectionIds).map((id) => sectionById.get(id));
   const renderSectionOrderControls = () => {
     const ids = orderedSections().map((section) => section.dataset.cvSection);
+    for (const button of sectionOrderPresetButtons) {
+      const preset = orderPresets[button.dataset.cvOrderPreset];
+      button.setAttribute("aria-pressed", String(preset.every((id, index) => id === ids[index])));
+    }
     ids.forEach((id, index) => {
       const row = sectionOrderRows.find((candidate) => candidate.dataset.cvOrderItem === id);
       if (!row) return;
@@ -528,6 +535,12 @@
     }
     render();
   };
+  sectionOrderPresetButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      controls.order.value = "sections";
+      saveSectionOrder(orderPresets[button.dataset.cvOrderPreset]);
+    });
+  });
   let draggedSectionId = null;
   const clearDraggedSection = () => {
     draggedSectionId = null;
@@ -601,7 +614,7 @@
       ? "Skills"
       : section.dataset.cvTitle === "Awards"
         ? "Honours and Awards"
-        : usesEuropeanOrder()
+        : usesEuropeanLabels()
           ? europassLabels[section.dataset.cvTitle] || section.dataset.cvTitle
           : section.dataset.cvTitle;
   const updateSectionTitles = () => {
@@ -895,11 +908,9 @@
     .filter(([key]) => key !== "template")
     .forEach(([, control]) => control.addEventListener("change", render));
   controls.template.addEventListener("change", () => {
-    // Europass uses grouped sections by default, while users remain free to
-    // choose the chronological timeline afterwards. STIX Two Text is the
-    // explicit default when Academic Europass Minimal is selected; a font
-    // the user has already chosen is preserved.
-    if (controls.template.value === "europass" || controls.template.value === "europass-minimal") controls.order.value = "sections";
+    // Changing templates must not change section or chronological ordering.
+    // STIX Two Text is the explicit default for Academic Europass Minimal;
+    // preserve a font the user has already chosen.
     if (controls.template.value === "europass-minimal" && controls.font.value === "site") {
       controls.font.value = "stix-two-text";
     }

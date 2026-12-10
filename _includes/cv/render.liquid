@@ -122,6 +122,10 @@
             <input type="color" id="cv-custom-accent" value="#00104c" disabled aria-label="Choose a custom CV accent color">
           </label>
         </div>
+        <div class="cv-actions" role="group" aria-label="Section order presets">
+          <button type="button" class="cv-secondary-action" data-cv-order-preset="original" aria-pressed="true">Original order</button>
+          <button type="button" class="cv-secondary-action" data-cv-order-preset="europass" aria-pressed="false">Europass order</button>
+        </div>
         <div class="cv-skills-view-control">
           <button type="button" id="cv-short-skills" class="cv-secondary-action" aria-pressed="false" aria-controls="technical-skills-heading">
             Short skills
@@ -154,7 +158,7 @@
                     >
                   </label>
                   <label for="cv-graduation-{{ degree.subtitle | slugify }}"
-                    >Expected graduation
+                    >Graduation date
                     <input
                       type="text"
                       id="cv-graduation-{{ degree.subtitle | slugify }}"
@@ -162,7 +166,7 @@
                       value="{{ degree.date | split: ' — ' | last | escape }}"
                       autocomplete="off"
                       spellcheck="false"
-                      aria-label="Expected graduation for {{ degree.subtitle | escape }}"
+                      aria-label="Graduation date for {{ degree.subtitle | escape }}"
                     >
                   </label>
                 </div>

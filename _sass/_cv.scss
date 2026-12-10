@@ -3558,14 +3558,12 @@
   margin-block: 0.75rem;
 }
 
-/* Academic Europass Minimal: center the introduction in a slightly wider
-   measure than the entry column, with equal insets on both sides. */
+/* Academic Europass Minimal: center the name and contact links, but align
+   the research paragraph exactly with the right-hand entry content column. */
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-intro-content {
-  --cv-intro-inset: calc(var(--cv-date-column) - 1% + var(--cv-column-gap));
-  width: calc(100% - var(--cv-intro-inset) - var(--cv-intro-inset));
+  width: 100%;
   max-width: none;
-  margin-left: var(--cv-intro-inset);
-  margin-right: var(--cv-intro-inset);
+  margin: 0;
   box-sizing: border-box;
 }
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-contact {
@@ -3578,9 +3576,11 @@
   text-align: center;
 }
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-research-profile {
-  width: 100%;
+  --cv-intro-inset: calc(var(--cv-date-column) + var(--cv-column-gap));
+  width: calc(100% - var(--cv-intro-inset));
   max-width: none;
-  margin: 0.65rem 0 0;
+  margin: 0.65rem 0 0 var(--cv-intro-inset);
+  box-sizing: border-box;
   text-align: justify;
   text-justify: inter-word;
   text-align-last: left;
