@@ -1,10 +1,11 @@
 # Archived draft — Smoothness-Integrated Trend Distances
 
-> Archived on 2026-12-10 from closed PR #14. This is a historical website draft, not the current public page. The current record is `_pages/papers/smoothness-integrated-trend-distances.md`. The original synthetic illustration is retained at `assets/img/portfolio/smoothness-integrated-trend-distances-pr14.svg`.
+> Archived on 2026-12-10 from closed PR #14. This is a historical website draft, not the current public page. The current record is `_pages/papers/smoothness-integrated-trend-distances.md`. The original synthetic illustration is retained at `assets/img/portfolio/smoothness-integrated-trend-distances-pr14.svg`. The source below is preserved verbatim except for the SVG path, which points to the archived copy.
 
-## Original front matter
+## Original page source
 
-```yaml
+`````text
+---
 layout: portfolio-item
 permalink: /papers/smoothness-integrated-trend-distances.html
 portfolio_type: paper
@@ -29,10 +30,7 @@ contributions:
   - 'Defines a global Hilbert-space distance and decomposes discrepancy into level and shape components without assuming zero mean difference.'
   - 'Provides spectral expressions for shared versus unequal reference drifts, retaining the unequal-drift correction.'
   - 'Develops rolling, smoothness-integrated and scale–time comparisons with efficient cumulative-sum evaluation and explicit cautions about future-data leakage.'
-```
-
-## Original draft body
-
+---
 
 ## Mathematical formulation
 
@@ -111,3 +109,4 @@ The note proposes agricultural monitoring using vegetation indices such as NDMI,
 
 **Source note:** *Smoothness-Integrated Trend Distances with Nonzero Difference Drift: Mathematical Formulation and Numerical Implications* (five-page working research note supplied October 2026). The full PDF is not yet hosted as a public website asset.
 
+`````
