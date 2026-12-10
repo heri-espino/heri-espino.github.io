@@ -8,3 +8,5 @@ This directory preserves selected historical drafts and handoffs from closed pul
 - The current public page remains `_pages/papers/smoothness-integrated-trend-distances.md`.
 
 Other reviewed branches were already superseded in `main`: PR #29's research-discovery material is represented by the current research index, `llms.txt`, catalog and validator; PR #78's handwritten-trend preview generator and image assets are already present in `main`.
+
+- `requirements-fix-web-deploy.txt` preserves the Sphinx dependency list from the orphaned `fix/web_deploy` branch. It is historical and is not used by the current Jekyll build.
