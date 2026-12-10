@@ -36,7 +36,11 @@ assert.equal(catalog.person["@id"], expectedId);
 assert(catalog.person.alternate_names.includes("Heriberto Espino-Montelongo"));
 assert.equal(catalog.person.public_profile, "https://heri-espino.github.io/about-me/");
 assert(catalog.person.education.length === 2, "Degree programs must come from public CV");
-assert(catalog.person.education.every((e) => e.date_display.includes("expected")));
+assert.deepEqual(
+  catalog.person.education.map((e) => e.date_display),
+  ["Aug 2023 — Dec 2026", "Aug 2021 — Dec 2026"],
+  "Both published degree dates must reflect December 2026 completion"
+);
 assert(catalog.person.research_interests.length >= 5);
 
 for (const token of [

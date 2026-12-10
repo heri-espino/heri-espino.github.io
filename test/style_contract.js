@@ -305,7 +305,10 @@ if (exists("_pages/cv.md")) {
     !cvScript.includes("europassOrder") ||
     !cvScript.includes("orderedSections()") ||
     !cvScript.includes("syncSectionOrder()") ||
-    !cvScript.includes('controls.template.value === "europass"') ||
+    !cvScript.includes("const orderPresets = { original: defaultSectionIds, europass: europassSectionIds };") ||
+    !cvScript.includes("(customSectionIds || defaultSectionIds).map(") ||
+    !cvRenderer.includes('data-cv-order-preset="original"') ||
+    !cvRenderer.includes('data-cv-order-preset="europass"') ||
     !cvScript.includes("sectionContainer.appendChild(section)") ||
     !cvRenderer.includes('class="cv-language-skills"') ||
     !cvRenderer.includes("cv.sections.Languages") ||
@@ -313,7 +316,7 @@ if (exists("_pages/cv.md")) {
     !cvStyles.includes("display: contents;") ||
     !cvStyles.includes('.cv-page[data-cv-template="europass"] .cv-entry-heading .cv-meta')
   ) {
-    failures.push("Europass must reorder work/education/skills and display dates left of entry content with honest language data.");
+    failures.push("CV ordering presets must be independent of templates; Europass must keep dates left of entries and honest language data.");
   }
   if (
     !cvRenderer.includes("language.values | escape") ||
@@ -321,7 +324,7 @@ if (exists("_pages/cv.md")) {
     !cvScriptNormalized.includes('"Education", "Credentials", "Schools"') ||
     cvScript.includes('"Volunteering",')
   ) {
-    failures.push("Europass must preserve reported overall language levels and prioritize work before education.");
+    failures.push("The optional Europass order must prioritize work before education and preserve reported overall language levels.");
   }
   if (
     !cvStyles.includes('[data-cv-paginated="true"][data-cv-preview="paper"]') ||
@@ -488,7 +491,7 @@ if (exists("_pages/cv.md")) {
   // Edits affect display text only; both authentic enrollment start dates
   // remain source-driven for sorting and research/application evidence.
   const educationSource = read("_data/cv.yml").split("    Education:")[1]?.split("    Professional Experience:")[0] || "";
-  if (!educationSource.includes("date: Aug 2023 — Dec 2026 (expected)") || !educationSource.includes("date: Aug 2021 — Dec 2026 (expected)")) {
+  if (!educationSource.includes("date: Aug 2023 — Dec 2026") || !educationSource.includes("date: Aug 2021 — Dec 2026")) {
     failures.push("The graduation text editor must not silently rewrite published degree dates.");
   }
   // Three manuscripts remain under editorial consideration; the Elsevier journal
@@ -521,8 +524,8 @@ if (exists("_pages/cv.md")) {
     failures.push("CV disclosures require animated open/close plus reduced-motion and print fallbacks.");
   }
   const degreeSource = read("_data/cv.yml");
-  if (!degreeSource.includes("date: Aug 2023 — Dec 2026 (expected)") || !degreeSource.includes("date: Aug 2021 — Dec 2026 (expected)")) {
-    failures.push("Both bachelor's degrees must indicate December 2026 expected completion.");
+  if (!degreeSource.includes("date: Aug 2023 — Dec 2026") || !degreeSource.includes("date: Aug 2021 — Dec 2026")) {
+    failures.push("Both bachelor's degrees must indicate December 2026 completion.");
   }
   // Closing settings must free the entire CV width, with no reserved rail.
   const nameAnchored = cvStyles.split("/* CV controls belong to the name/header, NOT the viewport.")[1] || "";
@@ -1850,8 +1853,8 @@ if (exists("_pages/cv.md")) {
   }
 }
 
-// Academic Europass Minimal keeps STIX Two Text and centers its intro with
-// slightly reduced, equal left and right insets.
+// Academic Europass Minimal keeps STIX Two Text, with the research paragraph
+// aligned to the entry column and the name/contact links centered.
 {
   const renderer = read("_includes/cv/render.liquid");
   const script = read("assets/js/cv-customize.js");
@@ -1864,17 +1867,16 @@ if (exists("_pages/cv.md")) {
     !script.includes('? "stix-two-text" : controls.font.value;') ||
     !script.includes('controls.font.value = "stix-two-text";') ||
     !css.includes('--cv-font-stack: "STIX Two Text", Georgia, "Times New Roman", serif;') ||
-    !css.includes("--cv-intro-inset: calc(var(--cv-date-column) - 1% + var(--cv-column-gap));") ||
+    !css.includes("--cv-intro-inset: calc(var(--cv-date-column) + var(--cv-column-gap));") ||
     !css.includes('.cv-page[data-cv-template="europass-minimal"][data-cv-preview="reading"] .cv-intro {\n  padding-right: 0;\n}') ||
-    !css.includes("width: calc(100% - var(--cv-intro-inset) - var(--cv-intro-inset));") ||
-    !css.includes("margin-left: var(--cv-intro-inset);") ||
-    !css.includes("margin-right: var(--cv-intro-inset);") ||
+    !css.includes("width: calc(100% - var(--cv-intro-inset));") ||
+    !css.includes("margin: 0.65rem 0 0 var(--cv-intro-inset);") ||
     !css.includes("text-align: justify;") ||
     !css.includes("text-align-last: left;") ||
     !css.includes("justify-content: center;")
   ) {
     failures.push(
-      "Academic Europass Minimal must use STIX Two Text and a centered, justified intro with equal, slightly reduced side margins and no reserved reading-view header inset."
+      "Academic Europass Minimal must use STIX Two Text and align its justified intro to the entry content column without reserved header padding."
     );
   }
 }
