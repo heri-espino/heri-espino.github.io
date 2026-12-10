@@ -16,12 +16,7 @@ const slugs = [
   "multi-leg-derivative-strategies",
   "actuarial-risk-analysis-portfolio",
 ];
-const old = new Set([
-  "academic-network-preview.svg",
-  "academic-ml-preview.svg",
-  "academic-risk-preview.svg",
-  "academic-derivatives-preview.svg",
-]);
+const old = new Set(["academic-network-preview.svg", "academic-ml-preview.svg", "academic-risk-preview.svg", "academic-derivatives-preview.svg"]);
 let errors = [];
 for (const slug of slugs) {
   const page = fs.readFileSync(path.join(root, "_projects", slug + ".md"), "utf8");
@@ -32,7 +27,10 @@ for (const slug of slugs) {
   for (const [name, rel] of expected) {
     if (!page.includes(`${name}: ${rel}`)) errors.push(`${slug}: missing ${name}`);
     const full = path.join(root, rel.slice(1));
-    if (!fs.existsSync(full)) { errors.push(`missing ${rel}`); continue; }
+    if (!fs.existsSync(full)) {
+      errors.push(`missing ${rel}`);
+      continue;
+    }
     const svg = fs.readFileSync(full, "utf8");
     if (!svg.startsWith("<svg ") || !svg.trimEnd().endsWith("</svg>") || !svg.includes('role="img"')) {
       errors.push(`invalid basic SVG document in ${rel}`);
@@ -44,7 +42,7 @@ for (const slug of slugs) {
     }
   }
   if (!page.includes("image_alt:") || !page.includes("detail_image_alt:")) errors.push(`missing alt text: ${slug}`);
-  if ([...old].some(t => page.includes(`image: /assets/img/portfolio/${t}`))) {
+  if ([...old].some((t) => page.includes(`image: /assets/img/portfolio/${t}`))) {
     errors.push(`generic preview remains: ${slug}`);
   }
 }

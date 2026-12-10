@@ -20,7 +20,7 @@
   :root {
     --max-content-width: 930px;
   }
-</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/favicon.ico?v=03a91e18f9d617a4fab77c0869f07fc5"> <link rel="stylesheet" href="/assets/css/main.css?v=f0b101217084a90093badfe99ff9a7d1"> <link rel="canonical" href="https://heri-espino.github.io/papers/spectral-algorithms-pls-selection.html"> <script src="/assets/js/theme.js?v=558f01172325f31793282845b9bdd342"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/favicon.ico?v=03a91e18f9d617a4fab77c0869f07fc5"> <link rel="stylesheet" href="/assets/css/main.css?v=f0b101217084a90093badfe99ff9a7d1"> <link rel="canonical" href="https://heri-espino.github.io/papers/spectral-algorithms-pls-selection.html"> <script src="/assets/js/theme.js?v=a2e25a1925a518ece2d90e6562814cfb"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
     initTheme();
   </script> </head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" aria-label="Primary navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> Heriberto <span class="font-weight-bold">Espino Montelongo</span> </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/papers/">Papers</a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">Projects</a> </li> <li class="nav-item "> <a class="nav-link" href="/academic-projects/">Academics</a> </li> <li class="nav-item "> <a class="nav-link" href="/presentations/">Posters</a> </li> <li class="nav-item "> <a class="nav-link" href="/press/">Press</a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV</a> </li> <li class="nav-item "> <a class="nav-link" href="/contact/">Contact</a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link"><kbd>Ctrl K</kbd> <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"><span class="progress-bar"></span></progress> </header> <script>
     document.addEventListener("DOMContentLoaded", () => {
@@ -126,46 +126,46 @@
           : entry);
       ninja.data = [...navigation, ...pressResults];
     });
-  </script> <div class="container mt-5" role="main"> <article class="portfolio-detail"> <header class="portfolio-detail-header"> <div class="portfolio-detail-classification"> <span class="portfolio-label">Under Review</span> <span>Elsevier · Computational Statistics &amp; Data Analysis · Under Review</span> </div> <h1>Spectral algorithms for smoothness-indexed penalized least-squares selection</h1> <div class="portfolio-detail-meta"> <p class="portfolio-authors">Heriberto Espino-Montelongo and Daniela Cortés-Toto</p> <p class="portfolio-meta">Dec 2026</p> </div> </header> <div class="portfolio-detail-grid"> <aside class="portfolio-detail-aside"> <img class="portfolio-detail-preview" src="/assets/img/portfolio/csda-spectral-pls-noisy-sine.png" alt="Reproducible noisy-sine illustration of the two local CV minima, corresponding to Figure 1" loading="eager"> <div class="portfolio-actions"> <a class="portfolio-button portfolio-button-primary" href="/papers/espino_2026_spectral-algorithms-pls-selection.pdf"> Open PDF <span aria-hidden="true">↗</span></a> <a class="portfolio-button portfolio-button-primary" href="https://github.com/heri-espino/trendestimation" rel="external nofollow noopener" target="_blank"> <span class="portfolio-button-label"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</span> <span aria-hidden="true">↗</span> </a> </div> <p class="portfolio-aside-label">Topics</p> <div class="portfolio-tags" aria-label="Topics"> <span>Penalized least squares</span><span>Spectral decomposition</span><span>Cross-validation</span><span>Smoothness index</span><span>Numerical optimization</span> </div> </aside> <div class="portfolio-detail-content"> <section class="portfolio-reading-section"> <h2>Summary</h2> <p>Develops an exact spectral formulation of finite-difference penalized least squares with a fixed, potentially nonzero reference. A rank-normalized smoothness coordinate and one reusable singular value decomposition support exact conditional cross-validation, generalized cross-validation and other selection scores.</p> </section> <section class="portfolio-reading-section"> <h2>Context</h2> <p>The paper derives analytic CV derivatives and algebraic stationarity conditions, establishes that CV is not generally convex in normalized smoothness, and compares complete-workload complexity with structured banded methods. A selected noisy-sine example illustrates two local minima; the results do not establish universal runtime or forecasting superiority.</p> </section> <section class="portfolio-reading-section"> <h2>Main contributions</h2> <ul> <li>Derives shift-free spectral reconstruction for arbitrary finite-difference order and fixed numeric reference.</li> <li>Normalizes the historical trace-based smoothness index to a bounded, strictly monotone coordinate with exact endpoints.</li> <li>Obtains residual norms, leverage complements, effective degrees of freedom and exact conditional CV and GCV from retained spectral factors.</li> <li>Derives analytic CV derivatives, a nonconvexity counterexample and an algebraic characterization of stationary points.</li> <li>Distinguishes full-workload costs of spectral reuse and banded methods; illustrates broad-grid search and local refinement.</li> </ul> </section> <p><strong>Journal:</strong> <em>Computational Statistics &amp; Data Analysis</em> (Elsevier). Under review, as reported by the author; not accepted or published.</p> <p><strong>Authors:</strong> Heriberto Espino-Montelongo (first and corresponding author) and Daniela Cortés-Toto.</p> <p><a href="/papers/espino_2026_spectral-algorithms-pls-selection.pdf">Read the author manuscript (PDF, 12 pages)</a> · <a href="https://github.com/heri-espino/trendestimation/tree/main/paper/csda-numerical-methods-for-cv-I" rel="external nofollow noopener" target="_blank">Reproducibility files</a> · <a href="https://github.com/heri-espino/trendestimation/commit/f170eb48f80822609ef1ec946e85dfc6e3ae6d42" rel="external nofollow noopener" target="_blank">Implementation commit</a>.</p> <p>The author-supplied PDF is reproduced unchanged. The accompanying illustration corresponds to Figure 1 on page 9: two detected local CV minima at normalized smoothness approximately 0.3214 and 0.9602. This selected realization demonstrates the need for multiple candidate basins, not a general statistical-risk ranking or a certified global optimum. The manuscript establishes exact finite-sample identities and theoretical computational costs, not measured runtime superiority.</p> </div> </div> </article> <script type="application/ld+json" id="academic-work-jsonld">
-{
-  "@context": "https://schema.org",
-  "@type": "ScholarlyArticle",
-  "@id": "https://heri-espino.github.io/papers/spectral-algorithms-pls-selection.html#work",
-  "headline": "Spectral algorithms for smoothness-indexed penalized least-squares selection",
-  "url": "https://heri-espino.github.io/papers/spectral-algorithms-pls-selection.html",
-  "mainEntityOfPage": "https://heri-espino.github.io/papers/spectral-algorithms-pls-selection.html",
-  "description": "Develops an exact spectral formulation of finite-difference penalized least squares with a fixed, potentially nonzero reference. A rank-normalized smoothness coordinate and one reusable singular value decomposition support exact conditional cross-validation, generalized cross-validation and other selection scores.",
-  "creativeWorkStatus": "Under Review",
-  "additionalProperty": {
-    "@type": "PropertyValue",
-    "name": "Research or editorial stage",
-    "value": "Elsevier · Computational Statistics \u0026 Data Analysis · Under Review"
-  },
-  "keywords": ["Penalized least squares","Spectral decomposition","Cross-validation","Smoothness index","Numerical optimization"],
-  "inLanguage": "en",
-  "author": [
-    
-    
+  </script> <div class="container mt-5" role="main"> <article class="portfolio-detail"> <header class="portfolio-detail-header"> <div class="portfolio-detail-classification"> <span class="portfolio-label">Under Review</span> <span>Elsevier · Computational Statistics &amp; Data Analysis · Under Review</span> </div> <h1>Spectral algorithms for smoothness-indexed penalized least-squares selection</h1> <div class="portfolio-detail-meta"> <p class="portfolio-authors">Heriberto Espino-Montelongo and Daniela Cortés-Toto</p> <p class="portfolio-meta"> Dec 2026 </p> </div> </header> <div class="portfolio-detail-grid"> <aside class="portfolio-detail-aside"> <img class="portfolio-detail-preview" src="/assets/img/portfolio/csda-spectral-pls-noisy-sine.png" alt="Reproducible noisy-sine illustration of the two local CV minima, corresponding to Figure 1" loading="eager"> <div class="portfolio-actions"> <a class="portfolio-button portfolio-button-primary" href="/papers/espino_2026_spectral-algorithms-pls-selection.pdf"> Open PDF <span aria-hidden="true">↗</span></a> <a class="portfolio-button portfolio-button-primary" href="https://github.com/heri-espino/trendestimation" rel="external nofollow noopener" target="_blank"> <span class="portfolio-button-label"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</span> <span aria-hidden="true">↗</span> </a> </div> <p class="portfolio-aside-label">Topics</p> <div class="portfolio-tags" aria-label="Topics"> <span>Penalized least squares</span><span>Spectral decomposition</span><span>Cross-validation</span><span>Smoothness index</span><span>Numerical optimization</span> </div> </aside> <div class="portfolio-detail-content"> <section class="portfolio-reading-section"> <h2>Summary</h2> <p>Develops an exact spectral formulation of finite-difference penalized least squares with a fixed, potentially nonzero reference. A rank-normalized smoothness coordinate and one reusable singular value decomposition support exact conditional cross-validation, generalized cross-validation and other selection scores.</p> </section> <section class="portfolio-reading-section"> <h2>Context</h2> <p>The paper derives analytic CV derivatives and algebraic stationarity conditions, establishes that CV is not generally convex in normalized smoothness, and compares complete-workload complexity with structured banded methods. A selected noisy-sine example illustrates two local minima; the results do not establish universal runtime or forecasting superiority.</p> </section> <section class="portfolio-reading-section"> <h2>Main contributions</h2> <ul> <li>Derives shift-free spectral reconstruction for arbitrary finite-difference order and fixed numeric reference.</li> <li>Normalizes the historical trace-based smoothness index to a bounded, strictly monotone coordinate with exact endpoints.</li> <li>Obtains residual norms, leverage complements, effective degrees of freedom and exact conditional CV and GCV from retained spectral factors.</li> <li>Derives analytic CV derivatives, a nonconvexity counterexample and an algebraic characterization of stationary points.</li> <li>Distinguishes full-workload costs of spectral reuse and banded methods; illustrates broad-grid search and local refinement.</li> </ul> </section> <p><strong>Journal:</strong> <em>Computational Statistics &amp; Data Analysis</em> (Elsevier). Under review, as reported by the author; not accepted or published.</p> <p><strong>Authors:</strong> Heriberto Espino-Montelongo (first and corresponding author) and Daniela Cortés-Toto.</p> <p><a href="/papers/espino_2026_spectral-algorithms-pls-selection.pdf">Read the author manuscript (PDF, 12 pages)</a> · <a href="https://github.com/heri-espino/trendestimation/tree/main/paper/csda-numerical-methods-for-cv-I" rel="external nofollow noopener" target="_blank">Reproducibility files</a> · <a href="https://github.com/heri-espino/trendestimation/commit/f170eb48f80822609ef1ec946e85dfc6e3ae6d42" rel="external nofollow noopener" target="_blank">Implementation commit</a>.</p> <p>The author-supplied PDF is reproduced unchanged. The accompanying illustration corresponds to Figure 1 on page 9: two detected local CV minima at normalized smoothness approximately 0.3214 and 0.9602. This selected realization demonstrates the need for multiple candidate basins, not a general statistical-risk ranking or a certified global optimum. The manuscript establishes exact finite-sample identities and theoretical computational costs, not measured runtime superiority.</p> </div> </div> </article> <script type="application/ld+json" id="academic-work-jsonld">
     {
-      "@type": "Person",
-      "name": "Heriberto Espino-Montelongo",
-      "url": "https://heri-espino.github.io/",
-      "sameAs": "https://orcid.org/0009-0009-1230-2931"
-    },
-    
-    {
-      "@type": "Person",
-      "name": "Daniela Cortés-Toto"
+      "@context": "https://schema.org",
+      "@type": "ScholarlyArticle",
+      "@id": "https://heri-espino.github.io/papers/spectral-algorithms-pls-selection.html#work",
+      "headline": "Spectral algorithms for smoothness-indexed penalized least-squares selection",
+      "url": "https://heri-espino.github.io/papers/spectral-algorithms-pls-selection.html",
+      "mainEntityOfPage": "https://heri-espino.github.io/papers/spectral-algorithms-pls-selection.html",
+      "description": "Develops an exact spectral formulation of finite-difference penalized least squares with a fixed, potentially nonzero reference. A rank-normalized smoothness coordinate and one reusable singular value decomposition support exact conditional cross-validation, generalized cross-validation and other selection scores.",
+      "creativeWorkStatus": "Under Review",
+      "additionalProperty": {
+        "@type": "PropertyValue",
+        "name": "Research or editorial stage",
+        "value": "Elsevier · Computational Statistics \u0026 Data Analysis · Under Review"
+      },
+      "keywords": ["Penalized least squares","Spectral decomposition","Cross-validation","Smoothness index","Numerical optimization"],
+      "inLanguage": "en",
+      "author": [
+        
+        
+        {
+          "@type": "Person",
+          "name": "Heriberto Espino-Montelongo",
+          "url": "https://heri-espino.github.io/",
+          "sameAs": "https://orcid.org/0009-0009-1230-2931"
+        },
+        
+        {
+          "@type": "Person",
+          "name": "Daniela Cortés-Toto"
+        }
+        
+      ],
+      "encoding": {
+        "@type": "MediaObject",
+        "encodingFormat": "application/pdf",
+        "contentUrl": "https://heri-espino.github.io/papers/espino_2026_spectral-algorithms-pls-selection.pdf"
+      }
     }
-    
-  ],
-  "encoding": {
-    "@type": "MediaObject",
-    "encodingFormat": "application/pdf",
-    "contentUrl": "https://heri-espino.github.io/papers/espino_2026_spectral-algorithms-pls-selection.pdf"
-  }
-}
-</script> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © Copyright 2026 Heriberto Espino Montelongo. Academic portfolio of Heriberto Espino Montelongo. </div> </footer> <script>
+  </script> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © Copyright 2026 Heriberto Espino Montelongo. Academic portfolio of Heriberto Espino Montelongo. </div> </footer> <script>
   window.alFolio = {
     compatBootstrap: false
   };
