@@ -143,10 +143,7 @@ async function compareWithBaseline(context, currentPage, route, themeSetting, op
   const navigateAndSettle = async (page, target) => {
     await page.goto(target, { waitUntil: "domcontentloaded", timeout: 30000 });
     await page.evaluate(async () => {
-      await Promise.race([
-        document.fonts.ready,
-        new Promise((resolve) => setTimeout(resolve, 5000)),
-      ]);
+      await Promise.race([document.fonts.ready, new Promise((resolve) => setTimeout(resolve, 5000))]);
     });
     await stabilizeVisuals(page);
     await page.waitForTimeout(500);
