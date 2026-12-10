@@ -3558,9 +3558,20 @@
   margin-block: 0.75rem;
 }
 
-/* Academic Europass Minimal: the introductory paragraph, centered name,
-   and contact links occupy the full paper content width. The main CV records
-   retain their narrower, centered 90% paper measure. */
+/* Academic Europass Minimal: keep the header container at the physical page
+   margins, but align its name, contact links and research paragraph with the
+   main text column, immediately to the right of the date/location gutter. */
+.cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-intro {
+  --cv-intro-inset: calc(var(--cv-date-column) + var(--cv-column-gap));
+  text-align: left;
+}
+.cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-intro h1.post-title {
+  width: calc(100% - var(--cv-intro-inset));
+  max-width: none;
+  margin-left: var(--cv-intro-inset);
+  box-sizing: border-box;
+  text-align: left;
+}
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-intro-content {
   width: 100%;
   max-width: none;
@@ -3568,18 +3579,18 @@
   box-sizing: border-box;
 }
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-contact {
-  width: 100%;
+  width: calc(100% - var(--cv-intro-inset));
   max-width: none;
-  margin: 0;
-  justify-content: center;
-  align-items: center;
+  margin: 0 0 0 var(--cv-intro-inset);
+  justify-content: flex-start;
+  align-items: flex-start;
   flex-direction: row;
-  text-align: center;
+  text-align: left;
 }
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-research-profile {
-  width: 100%;
+  width: calc(100% - var(--cv-intro-inset));
   max-width: none;
-  margin: 0.65rem 0 0;
+  margin: 0.65rem 0 0 var(--cv-intro-inset);
   box-sizing: border-box;
   text-align: justify;
   text-justify: inter-word;
@@ -3617,13 +3628,15 @@
   accent-color: var(--cv-accent);
 }
 
-/* The paper-body width is 90% of the physical content box. Expand only its
-   heading by 1/0.9, giving the name, contact links and introductory paragraph
-   exactly the left/right margins selected in the Print settings. */
+/* The paper-body width is 90% of the physical content box. Expand the intro
+   container to the page margins, then use the 25.7% inset (5% outer inset +
+   23% of the centered 90% record width) to place its content to the right of
+   the date/location gutter, in the same right-hand text region as the entries. */
 .cv-page[data-cv-template="europass-minimal"] .cv-preview-paper-body .cv-intro {
   width: 111.111111%;
   max-width: none;
   margin-left: -5.555556%;
+  --cv-intro-inset: calc(25.7% + var(--cv-column-gap));
 }
 
 /* Reach the physical left margin with the date gutter without moving the main

@@ -1945,7 +1945,7 @@ Supersedes the previous symmetric-introduction layout: the name and contacts sta
 ## 2026-12-09 — Full-width Europass Minimal header and completed degree dates
 
 - Owner reconfirmed that both undergraduate programs ended in **December 2026** and should not show an "expected" qualifier. The canonical `_data/cv.yml` already has those exact dates. Historical browser-local defaults for Data Science (`Dec 2027 (expected)`) and Actuarial Science (`Dec 2026 (expected)`) now migrate to the published `Dec 2026` date. Nondefault user-entered text remains unchanged.
-- For **Europass Minimal · academic**, keep the main records centered at 90% of the physical paper content box. The name, five contact links, and justified research introduction instead extend across 100% of that box.
+- For **Europass Minimal · academic**, keep the main records centered at 90% of the physical paper content box. The header container reaches the physical paper margins, but the name, five contact links, and justified research introduction share the left edge and width of the main text column to the right of the date/location gutter. They are not centered.
 - Dates (and corresponding location metadata) are flush-left in the left gutter. On paper previews and native print, their left edge is the real printable margin, while the main text and section-heading alignment remains unchanged. Geometry uses the 90% centered record width to expand header width by `1 / 0.9` and the left-gutter rows to 95% of the sheet.
 - Regression coverage: `test/style_contract.js` and `test/visual/interactions.spec.js` for date wording, page geometry on A4/Letter, and print-media parity. Do not change unrelated templates or page-margin settings.
 
@@ -1965,7 +1965,7 @@ move it right. The slider is enabled only for Academic Europass Minimal.
 The browser-local key is `cv-date-horizontal-offset-v1`; no visitor setting
 is written to YAML or shared with other browsers. CSS variable
 `--cv-date-horizontal-offset` translates only `.cv-meta`, so the main entry
-text, section headings, centered header, and paper-margin settings do not move.
+text, section headings, left-aligned header content, and paper-margin settings do not move.
 The same offset is inherited by reading view, A4/Letter paper preview and
 native print. Reset options returns the offset to zero and clears the key.
 
@@ -1976,3 +1976,18 @@ preview, native print and reset. The `broken-links-site.yml` and `axe.yml`
 workflows now pin Ubuntu 24.04 and Ruby 3.3.5, matching the deployment
 runtime; this avoids the unavailable Ruby 3.2.2 build on the newer
 `ubuntu-latest` runner image.
+
+## 2026-12-10 — Left-aligned Academic Europass Minimal header
+
+The owner clarified that the name and contact links should begin at the same
+left edge as the research-profile paragraph, to the right of the date/location
+gutter. They should not be centered across the paper or placed in the date
+column. The header container itself may extend to the physical page margins,
+but its visible content uses the shared `--cv-intro-inset` and matching
+content width. On reading view, the inset is the 23% date column plus the
+column gap. On A4/Letter paper preview and native print, it is 25.7% of the
+expanded header width plus the paper column gap, positioning the introduction
+in the right-hand text region. The name, contact links, and profile share the
+same left alignment. The contact links remain in a wrapping flex row,
+left-justified. Other CV templates are unchanged. Playwright verifies the
+alignment in reading view, paper preview, Letter, and native print.
