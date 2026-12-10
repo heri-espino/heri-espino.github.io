@@ -48,6 +48,12 @@ authors:
 YAML
 
 cat >"${tmp_override}" <<'YAML'
+al_folio:
+  features:
+    distill:
+      enabled: true
+  distill:
+    allow_remote_loader: false
 giscus:
   repo: alshedivat/al-folio
   repo_id: R_kgDOExample
