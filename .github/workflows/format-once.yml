@@ -1,0 +1,48 @@
+name: One-time repository formatting
+
+on:
+  push:
+    branches:
+      - cv/europass-intro-symmetric-margins
+    paths:
+      - ".github/workflows/format-once.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Format repository
+        run: npx prettier . --write
+
+      - name: Verify formatting
+        run: npx prettier . --check
+
+      - name: Commit formatted files
+        run: |
+          if git diff --quiet; then
+            echo "Repository is already formatted."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u
+          git commit -m "Format repository with Prettier"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
