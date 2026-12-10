@@ -84,12 +84,6 @@ jobs:
               allow_remote_loader: false
           YAML
 
-      - name: Install Jupyter + ImageMagick runtime deps 🧰
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y imagemagick python3-pip
-          pip3 install --user jupyter nbconvert
-
       - name: Install Playwright browser 🧪
         run: npx playwright install --with-deps chromium webkit
 
