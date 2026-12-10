@@ -1640,14 +1640,15 @@ if (exists("_pages/cv.md")) {
       !script.includes('? "stix-two-text" : controls.font.value;') ||
       !script.includes('controls.font.value = "stix-two-text";') ||
       !css.includes('--cv-font-stack: "STIX Two Text", Georgia, "Times New Roman", serif;') ||
-      !css.includes("--cv-intro-inset: calc(var(--cv-date-column) - 2.5% + var(--cv-column-gap));") ||
+      !css.includes("--cv-intro-inset: calc(var(--cv-date-column) - 1% + var(--cv-column-gap));") ||
+      !css.includes('.cv-page[data-cv-template="europass-minimal"][data-cv-preview="reading"] .cv-intro {\n  padding-right: 0;\n}') ||
       !css.includes("width: calc(100% - var(--cv-intro-inset) - var(--cv-intro-inset));") ||
       !css.includes("margin-left: var(--cv-intro-inset);") ||
       !css.includes("margin-right: var(--cv-intro-inset);") ||
       !css.includes("text-align: justify;") ||
       !css.includes("text-align-last: left;") ||
       !css.includes("justify-content: center;")) {
-    failures.push("Academic Europass Minimal must use STIX Two Text and a centered, justified intro with equal, slightly reduced side margins.");
+    failures.push("Academic Europass Minimal must use STIX Two Text and a centered, justified intro with equal, slightly reduced side margins and no reserved reading-view header inset.");
   }
 }
 

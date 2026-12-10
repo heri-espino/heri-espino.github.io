@@ -1580,10 +1580,10 @@ test("CV Europass Minimal centers its intro with narrower, symmetric margins", a
     });
     expect(metrics.centerOffset).toBeLessThan(2);
     expect(metrics.marginDifference).toBeLessThan(2);
-    expect(metrics.leftInsetRatio).toBeGreaterThan(0.18);
-    expect(metrics.leftInsetRatio).toBeLessThan(0.27);
-    expect(metrics.ratio).toBeGreaterThan(0.46);
-    expect(metrics.ratio).toBeLessThan(0.62);
+    expect(metrics.leftInsetRatio).toBeGreaterThan(0.22);
+    expect(metrics.leftInsetRatio).toBeLessThan(0.29);
+    expect(metrics.ratio).toBeGreaterThan(0.42);
+    expect(metrics.ratio).toBeLessThan(0.56);
   };
 
   await checkIntro(page.locator("#cv-document"));
@@ -1820,7 +1820,9 @@ test("CV mathematics competitions display official titles instead of generic sub
   ];
   const check = async (container) => {
     for (const [title, date] of records) {
-      const record = container.locator("[data-cv-record]").filter({ hasText: title });
+      // Putnam is intentionally listed once as an honour and once as a competition activity.
+      // Restrict this assertion to the Competitor activity rather than counting both CV sections.
+      const record = container.locator("[data-cv-record]").filter({ hasText: title }).filter({ hasText: "Competitor" });
       await expect(record).toHaveCount(1);
       await expect(record.locator(".cv-entry-name")).toHaveText(title);
       await expect(record.locator(".cv-date")).toHaveText(date);

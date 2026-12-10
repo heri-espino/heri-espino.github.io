@@ -3253,6 +3253,9 @@
   padding-bottom: 0;
   box-shadow: none;
 }
+.cv-page[data-cv-template="europass-minimal"][data-cv-preview="reading"] .cv-intro {
+  padding-right: 0;
+}
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-intro h1.post-title {
   font-weight: 400 !important;
   letter-spacing: 0;
@@ -3451,7 +3454,7 @@
 /* Academic Europass Minimal: center the introduction in a slightly wider
    measure than the entry column, with equal insets on both sides. */
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-intro-content {
-  --cv-intro-inset: calc(var(--cv-date-column) - 2.5% + var(--cv-column-gap));
+  --cv-intro-inset: calc(var(--cv-date-column) - 1% + var(--cv-column-gap));
   width: calc(100% - var(--cv-intro-inset) - var(--cv-intro-inset));
   max-width: none;
   margin-left: var(--cv-intro-inset);
