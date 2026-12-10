@@ -1702,6 +1702,8 @@ test("CV Europass Minimal uses full paper margins for its intro and flush-left d
     await expect(intro.locator(".cv-research-profile")).toHaveCSS("text-align", "justify");
     await expect(intro.locator(".cv-contact")).toHaveCSS("justify-content", "flex-start");
     await expect(intro.locator(".cv-contact")).toHaveCSS("text-align", "left");
+    const contactMarginTop = await intro.locator(".cv-contact").evaluate((element) => parseFloat(getComputedStyle(element).marginTop));
+    expect(contactMarginTop, "preserve contact-link vertical spacing").toBeGreaterThan(0);
     await expect(intro.locator("h1")).toHaveCSS("text-align", "left");
     await expect(intro.locator(".cv-contact a")).toHaveText(["heriberto.espinomo@udlap.mx", "LinkedIn", "GitHub", "ORCID", "Portfolio"]);
     const geometry = await intro.evaluate((node) => {

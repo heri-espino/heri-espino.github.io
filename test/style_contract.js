@@ -1861,6 +1861,8 @@ if (exists("_pages/cv.md")) {
   const script = read("assets/js/cv-customize.js");
   const css = read("_sass/_cv.scss");
   const intro = renderer.split('<header class="post-header cv-intro">')[1]?.split("</header>")[0] || "";
+  const contactRule =
+    css.match(/\.cv-page\[data-cv-template="europass-minimal"\] :is\(#cv-document, \.cv-preview-paper-body\) \.cv-contact \{([^}]*)\}/)?.[1] || "";
   if (
     !intro.includes('<div class="cv-intro-content">') ||
     !intro.includes('<nav class="cv-contact"') ||
@@ -1882,6 +1884,8 @@ if (exists("_pages/cv.md")) {
     !css.includes("text-align: justify;") ||
     !css.includes("text-align-last: left;") ||
     !css.includes("justify-content: flex-start;") ||
+    !contactRule.includes("margin-left: var(--cv-intro-inset);") ||
+    contactRule.includes("margin: 0 0 0 var(--cv-intro-inset);") ||
     !script.includes('stored === "Dec 2027 (expected)"') ||
     !renderer.includes('id="cv-date-position-toggle"') ||
     !renderer.includes('id="cv-date-position-panel"') ||

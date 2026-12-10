@@ -1989,5 +1989,7 @@ column gap. On A4/Letter paper preview and native print, it is 25.7% of the
 expanded header width plus the paper column gap, positioning the introduction
 in the right-hand text region. The name, contact links, and profile share the
 same left alignment. The contact links remain in a wrapping flex row,
-left-justified. Other CV templates are unchanged. Playwright verifies the
-alignment in reading view, paper preview, Letter, and native print.
+left-justified. The horizontal inset uses `margin-left` so the existing
+vertical spacing above the links is preserved. Other CV templates are
+unchanged. Playwright verifies the alignment in reading view, paper preview,
+Letter, and native print, including the retained contact-link top margin.
