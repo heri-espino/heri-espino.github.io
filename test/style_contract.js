@@ -1864,7 +1864,9 @@ if (exists("_pages/cv.md")) {
   const contactRule =
     css.match(/\.cv-page\[data-cv-template="europass-minimal"\] :is\(#cv-document, \.cv-preview-paper-body\) \.cv-contact \{([^}]*)\}/)?.[1] || "";
   const dateRuleMatches = [
-    ...css.matchAll(/\.cv-page\[data-cv-template="europass-minimal"\] :is\(#cv-document, \.cv-preview-paper-body\) \.cv-entry-heading \.cv-meta \{([^}]*)\}/g),
+    ...css.matchAll(
+      /\.cv-page\[data-cv-template="europass-minimal"\] :is\(#cv-document, \.cv-preview-paper-body\) \.cv-entry-heading \.cv-meta \{([^}]*)\}/g
+    ),
   ];
   const dateRule = dateRuleMatches.at(-1)?.[1] || "";
   if (
@@ -1895,7 +1897,7 @@ if (exists("_pages/cv.md")) {
     !renderer.includes('id="cv-left-page-margin"') ||
     !renderer.includes('id="cv-left-page-margin-value"') ||
     !script.includes('const leftPageMarginStorageKey = "cv-left-page-margin-v1";') ||
-    !script.includes("leftMarginInput.disabled = controls.template.value !== \"europass-minimal\";") ||
+    !script.includes('leftMarginInput.disabled = controls.template.value !== "europass-minimal";') ||
     !script.includes('leftMarginInput.addEventListener("input"') ||
     !script.includes("const chosenLeftMargin = syncLeftPageMargin();") ||
     !script.includes('"; margin: " +') ||
