@@ -1225,7 +1225,8 @@
 
 @media screen {
   .cv-page[data-cv-preview="paper"] .cv-document {
-    padding: var(--cv-print-margin, 13mm) var(--cv-print-margin, 13mm) var(--cv-print-margin, 13mm) var(--cv-print-margin-left, var(--cv-print-margin, 13mm));
+    padding: var(--cv-print-margin, 13mm) var(--cv-print-margin, 13mm) var(--cv-print-margin, 13mm)
+      var(--cv-print-margin-left, var(--cv-print-margin, 13mm));
   }
 
   @media (max-width: 590px) {
@@ -1299,7 +1300,8 @@
     box-sizing: border-box;
     width: 100%;
     height: var(--cv-paper-height);
-    padding: var(--cv-print-margin, 13mm) var(--cv-print-margin, 13mm) var(--cv-print-margin, 13mm) var(--cv-print-margin-left, var(--cv-print-margin, 13mm));
+    padding: var(--cv-print-margin, 13mm) var(--cv-print-margin, 13mm) var(--cv-print-margin, 13mm)
+      var(--cv-print-margin-left, var(--cv-print-margin, 13mm));
     border: 1px solid #d9e0e7;
     border-radius: 0.2rem;
     background: #fff;
@@ -2955,7 +2957,8 @@
   .cv-page[data-cv-printing="true"][data-cv-print-measuring="true"] .cv-preview-sheet {
     width: var(--cv-paper-width) !important;
     height: var(--cv-paper-height) !important;
-    padding: var(--cv-print-margin, 13mm) var(--cv-print-margin, 13mm) var(--cv-print-margin, 13mm) var(--cv-print-margin-left, var(--cv-print-margin, 13mm)) !important;
+    padding: var(--cv-print-margin, 13mm) var(--cv-print-margin, 13mm) var(--cv-print-margin, 13mm)
+      var(--cv-print-margin-left, var(--cv-print-margin, 13mm)) !important;
     border: 1px solid #d9e0e7 !important;
   }
   .cv-page[data-cv-printing="true"][data-cv-print-measuring="true"] .cv-preview-paper-body {
@@ -2974,7 +2977,8 @@
   .cv-page[data-cv-printing="true"] .cv-preview-sheet {
     box-sizing: border-box;
     height: var(--cv-paper-height);
-    padding: var(--cv-print-margin, 13mm) var(--cv-print-margin, 13mm) var(--cv-print-margin, 13mm) var(--cv-print-margin-left, var(--cv-print-margin, 13mm));
+    padding: var(--cv-print-margin, 13mm) var(--cv-print-margin, 13mm) var(--cv-print-margin, 13mm)
+      var(--cv-print-margin-left, var(--cv-print-margin, 13mm));
   }
 }
 
@@ -3280,7 +3284,8 @@
    viewport-relative padding caused a separate mobile-only measurement drift. */
 @media screen and (max-width: 590px) {
   .cv-page[data-cv-preview="paper"] .cv-preview-sheet {
-    padding: var(--cv-print-margin, 7mm) var(--cv-print-margin, 7mm) var(--cv-print-margin, 7mm) var(--cv-print-margin-left, var(--cv-print-margin, 7mm));
+    padding: var(--cv-print-margin, 7mm) var(--cv-print-margin, 7mm) var(--cv-print-margin, 7mm)
+      var(--cv-print-margin-left, var(--cv-print-margin, 7mm));
   }
 }
 
