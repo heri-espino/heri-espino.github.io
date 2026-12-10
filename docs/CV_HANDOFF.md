@@ -18,7 +18,7 @@ User-selected options (client-side and independent of Jekyll):
 - Template-default, Arial, Georgia, Times New Roman or Garamond-family typography.
 - A4 or US Letter and balanced/compact spacing.
 - Browser Print / Save as PDF; Reset returns the original layout.
-- Academic Europass Minimal offers an **Adjust date margin** button and a horizontal offset slider for its date/location gutter.
+- Academic Europass Minimal offers an **Adjust date margin** button for the date/location gutter and a separate **Left page margin** slider for the physical left edge of the printable page.
 
 **Harvard-inspired** means an independent conservative academic style. It
 is neither official nor endorsed by Harvard University.
@@ -1993,3 +1993,13 @@ left-justified. The horizontal inset uses `margin-left` so the existing
 vertical spacing above the links is preserved. Other CV templates are
 unchanged. Playwright verifies the alignment in reading view, paper preview,
 Letter, and native print, including the retained contact-link top margin.
+
+## 2026-12-10 — Academic Europass Minimal print alignment and left page margin
+
+This update supersedes the earlier flush-left date treatment. Dates and locations are now **right-aligned within the left metadata gutter** in reading view, A4/Letter paper preview, and native print. The existing date-offset slider remains independent and moves only the metadata block.
+
+The name, contact links, and justified introductory paragraph share the exact left edge of the main entry-text column, immediately to the right of the date/location gutter. The same alignment is checked in reading view, both paper sizes, and native print.
+
+A separate **Left page margin** slider is available under Print content and layout. It ranges from **0 to 15 mm**, defaults to **5 mm**, and is enabled only for Academic Europass Minimal. It changes the physical left page margin without changing the top, right, or bottom margins selected by Page margins. The paper preview uses the same left padding as the generated `@page` rule. Its browser-local setting is stored under `cv-left-page-margin-v1`; Reset options returns it to 5 mm and clears the stored override.
+
+Regression coverage verifies right-aligned metadata, shared header/entry alignment, disabled state in other templates, the A4/Letter preview geometry, the native asymmetric `@page` rule, persistence, and reset. No CV source data or other template layouts are changed.
