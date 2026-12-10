@@ -1854,8 +1854,8 @@ if (exists("_pages/cv.md")) {
   }
 }
 
-// Academic Europass Minimal keeps STIX Two Text; the header uses the full
-// paper measure, while the record dates extend left of the centered text.
+// Academic Europass Minimal keeps STIX Two Text; the header container reaches
+// the paper margins while name, links and profile align with the right text column.
 {
   const renderer = read("_includes/cv/render.liquid");
   const script = read("assets/js/cv-customize.js");
@@ -1872,11 +1872,16 @@ if (exists("_pages/cv.md")) {
     !css.includes("width: 111.111111%;") ||
     !css.includes("width: 105.555556%;") ||
     !css.includes("grid-template-columns: minmax(0, 27.052632%) minmax(0, 1fr) !important;") ||
-    !css.includes("margin: 0.65rem 0 0;") ||
+    !css.includes("--cv-intro-inset: calc(var(--cv-date-column) + var(--cv-column-gap));") ||
+    !css.includes("--cv-intro-inset: calc(25.7% + var(--cv-column-gap));") ||
+    !css.includes("width: calc(100% - var(--cv-intro-inset));") ||
+    !css.includes("margin-left: var(--cv-intro-inset);") ||
+    !css.includes("margin: 0.65rem 0 0 var(--cv-intro-inset);") ||
+    !css.includes("text-align: left;") ||
     !css.includes("text-align: left !important;") ||
     !css.includes("text-align: justify;") ||
     !css.includes("text-align-last: left;") ||
-    !css.includes("justify-content: center;") ||
+    !css.includes("justify-content: flex-start;") ||
     !script.includes('stored === "Dec 2027 (expected)"') ||
     !renderer.includes('id="cv-date-position-toggle"') ||
     !renderer.includes('id="cv-date-position-panel"') ||
@@ -1888,7 +1893,7 @@ if (exists("_pages/cv.md")) {
     !css.includes("transform: translateX(var(--cv-date-horizontal-offset, 0mm));")
   ) {
     failures.push(
-      "Academic Europass Minimal must use STIX Two Text, a full-width justified introduction and an adjustable left-aligned date gutter."
+      "Academic Europass Minimal must use STIX Two Text, left-aligned name and links, a justified introduction, and an adjustable date gutter."
     );
   }
 }

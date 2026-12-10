@@ -1558,7 +1558,7 @@ test("CV Europass Minimal uses a rule-free date gutter and selectable Google Fon
   await expect(heading).toHaveCSS("border-bottom-width", "0px");
   await expect(heading).toHaveCSS("font-weight", "400");
   await expect(page.locator("#cv-document h1")).toHaveCSS("font-weight", "400");
-  await expect(page.locator("#cv-document h1")).toHaveCSS("text-align", "center");
+  await expect(page.locator("#cv-document h1")).toHaveCSS("text-align", "left");
   expect(await page.locator("#cv-sections").evaluate((el) => parseFloat(getComputedStyle(el).rowGap))).toBeCloseTo(41.6, 1);
   const sectionOrder = await page.locator("#cv-sections > [data-cv-section]").evaluateAll((nodes) => nodes.map((node) => node.dataset.cvTitle));
   expect(sectionOrder.slice(0, 3)).toEqual(["Education", "Professional Experience", "Manuscripts"]);
@@ -1683,10 +1683,26 @@ test("CV Europass Minimal uses full paper margins for its intro and flush-left d
 
   await page.locator("#cv-panel-toggle").click();
   await page.locator("#cv-template").selectOption("europass-minimal");
+  const readingAlignment = await page.locator("#cv-document .cv-intro").evaluate((node) => {
+    const profile = node.querySelector(".cv-research-profile").getBoundingClientRect();
+    const name = node.querySelector("h1").getBoundingClientRect();
+    const contact = node.querySelector(".cv-contact").getBoundingClientRect();
+    const main = node.parentElement.querySelector(".cv-content .cv-entry .cv-entry-heading > div").getBoundingClientRect();
+    return {
+      nameToProfile: name.left - profile.left,
+      contactToProfile: contact.left - profile.left,
+      profileToMain: profile.left - main.left,
+    };
+  });
+  for (const [key, offset] of Object.entries(readingAlignment)) {
+    expect(Math.abs(offset), `reading ${key}`).toBeLessThan(3);
+  }
   const checkHeader = async (paper) => {
     const intro = paper.locator(".cv-intro").first();
     await expect(intro.locator(".cv-research-profile")).toHaveCSS("text-align", "justify");
-    await expect(intro.locator(".cv-contact")).toHaveCSS("justify-content", "center");
+    await expect(intro.locator(".cv-contact")).toHaveCSS("justify-content", "flex-start");
+    await expect(intro.locator(".cv-contact")).toHaveCSS("text-align", "left");
+    await expect(intro.locator("h1")).toHaveCSS("text-align", "left");
     await expect(intro.locator(".cv-contact a")).toHaveText(["heriberto.espinomo@udlap.mx", "LinkedIn", "GitHub", "ORCID", "Portfolio"]);
     const geometry = await intro.evaluate((node) => {
       const body = node.closest(".cv-preview-paper-body");
@@ -1697,7 +1713,13 @@ test("CV Europass Minimal uses full paper margins for its intro and flush-left d
       const rightMargin = paperBox.right - parseFloat(style.borderRightWidth) - parseFloat(style.paddingRight);
       const header = node.getBoundingClientRect();
       const profile = node.querySelector(".cv-research-profile").getBoundingClientRect();
-      const meta = body.querySelector(".cv-entry .cv-meta").getBoundingClientRect();
+      const metaNode = body.querySelector(".cv-entry .cv-meta");
+      const meta = metaNode.getBoundingClientRect();
+      const metadataTextRight = Array.from(metaNode.querySelectorAll(".cv-date, .cv-location")).reduce((right, element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return Math.max(right, range.getBoundingClientRect().right);
+      }, meta.left);
       const main = body.querySelector(".cv-entry .cv-entry-heading > div").getBoundingClientRect();
       const heading = body.querySelector(".cv-section > h2").getBoundingClientRect();
       const contact = node.querySelector(".cv-contact").getBoundingClientRect();
@@ -1705,17 +1727,17 @@ test("CV Europass Minimal uses full paper margins for its intro and flush-left d
       return {
         headerLeft: header.left - leftMargin,
         headerRight: rightMargin - header.right,
-        profileLeft: profile.left - leftMargin,
-        profileRight: rightMargin - profile.right,
         dateLeft: meta.left - leftMargin,
         contentAlignment: main.left - heading.left,
-        nameCentered: (name.left + name.right) / 2 - (leftMargin + rightMargin) / 2,
-        contactCentered: (contact.left + contact.right) / 2 - (leftMargin + rightMargin) / 2,
+        nameToProfile: name.left - profile.left,
+        contactToProfile: contact.left - profile.left,
+        profileAfterDateText: profile.left - metadataTextRight,
       };
     });
-    for (const [key, offset] of Object.entries(geometry)) {
-      expect(Math.abs(offset), key).toBeLessThan(3);
+    for (const key of ["headerLeft", "headerRight", "dateLeft", "contentAlignment", "nameToProfile", "contactToProfile"]) {
+      expect(Math.abs(geometry[key]), key).toBeLessThan(3);
     }
+    expect(geometry.profileAfterDateText).toBeGreaterThan(0);
   };
 
   await page.locator("#cv-preview").click();
