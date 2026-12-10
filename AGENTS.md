@@ -638,3 +638,12 @@ The owner has **explicitly corrected and superseded** the older handoff's assert
 - **Mathematics Learning Center:** Use owner-requested title `Lead Research Data Scientist` in both CV name and role. Preserve dates, employer, highlights, and all other experience. Deploy and verify after merging.
 
 - **Official mathematics contest names:** Display the full official titles for Putnam and OMUM in Selected Extracurricular Activities; do not replace them with generic subject subtitles. Preserve OIMU, original dates, organizations, descriptions and honours. MAA and CIMAT edition links identify the events, not personal results. Verify deployment.
+
+
+## 2026-12-10 — Shared degree-date defaults and adjustable Europass date margin
+
+- The canonical Education defaults in `_data/cv.yml` are **Aug 2021 — Dec 2026** for both Data Science and Actuarial Science, without an expected qualifier. Keep `scripts/verify-public-profile.mjs`, `test/style_contract.js`, and the Playwright date assertions synchronized with both values.
+- The existing graduation editor remains the only editor for degree start/end text. The separate **Adjust date margin** button controls only the date/location gutter; it is not a second graduation editor.
+- The date-margin slider ranges from −8 mm to +8 mm, defaults to 0 mm, and is enabled only for Academic Europass Minimal. Negative values move the metadata block left; positive values move it right. Persist only in the current browser under `cv-date-horizontal-offset-v1`; reset removes the key.
+- CSS variable `--cv-date-horizontal-offset` moves only `.cv-meta`. Preserve the main entry text alignment, section headings, centered full-width header, and page-margin controls. The offset must be identical in reading, A4/Letter paper preview, and native print.
+- The broken-link-site and accessibility workflows use the same pinned runner/runtime as deployment: Ubuntu 24.04 and Ruby 3.3.5. Do not pair Ruby 3.2.2 with `ubuntu-latest`, whose current runner image no longer provides that old patch release.

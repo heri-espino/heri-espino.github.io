@@ -18,12 +18,13 @@ User-selected options (client-side and independent of Jekyll):
 - Template-default, Arial, Georgia, Times New Roman or Garamond-family typography.
 - A4 or US Letter and balanced/compact spacing.
 - Browser Print / Save as PDF; Reset returns the original layout.
+- Academic Europass Minimal offers an **Adjust date margin** button and a horizontal offset slider for its date/location gutter.
 
 **Harvard-inspired** means an independent conservative academic style. It
 is neither official nor endorsed by Harvard University.
 
-Chronology uses the _start_ date of a range (e.g., an Aug 2023--Dec 2026
-expected degree sorts as Aug 2023). Month/year values have month precision;
+Chronology uses the _start_ date of a range (e.g., an Aug 2021--Dec 2026
+degree sorts as Aug 2021). Month/year values have month precision;
 unknown dates are last. Undated Technical Skills and Languages remain at
 the end of the chronological view. No JavaScript means the YAML grouped view
 remains visible.
@@ -1742,9 +1743,8 @@ the original Jekyll-rendered `defaultValue`.
 text stays literal even when it contains markup. `data-cv-date` retains the
 canonical source for chronological sorting; edited text is cloned for
 chronological display, paper preview and browser Print/Save PDF. The
-no-JavaScript CV continues to show canonical YAML dates, which remain
-`Aug 2023 — Dec 2026 (expected)` and
-`Aug 2021 — Dec 2026 (expected)` until explicitly changed globally.
+no-JavaScript CV continues to show the canonical YAML defaults:
+`Aug 2021 — Dec 2026` for both degrees.
 
 **Tests:** `test/style_contract.js` guards start/end inputs, browser keys,
 legacy completion restoration, print-safe text rendering, and reset behavior.
@@ -1948,3 +1948,32 @@ Supersedes the previous symmetric-introduction layout: the name and contacts sta
 - For **Europass Minimal · academic**, keep the main records centered at 90% of the physical paper content box. The name, five contact links, and justified research introduction instead extend across 100% of that box.
 - Dates (and corresponding location metadata) are flush-left in the left gutter. On paper previews and native print, their left edge is the real printable margin, while the main text and section-heading alignment remains unchanged. Geometry uses the 90% centered record width to expand header width by `1 / 0.9` and the left-gutter rows to 95% of the sheet.
 - Regression coverage: `test/style_contract.js` and `test/visual/interactions.spec.js` for date wording, page geometry on A4/Letter, and print-media parity. Do not change unrelated templates or page-margin settings.
+
+
+## 2026-12-10 — Shared degree-date defaults and adjustable Europass date margin
+
+The owner set both public CV Education defaults to **Aug 2021 — Dec 2026**:
+Data Science and Actuarial Science. The values are canonical in
+`_data/cv.yml`, appear without an expected qualifier, and are reflected in
+the generated public research catalog. The per-degree browser editor remains
+independent and continues to preserve custom start/end text, old completion
+keys, chronological source dates, paper preview and native print.
+
+Academic Europass Minimal adds an **Adjust date margin** button in Customize CV.
+It opens a range control from **−8 mm to +8 mm**, defaulting to **0 mm**.
+Negative values move the date/location metadata block left; positive values
+move it right. The slider is enabled only for Academic Europass Minimal.
+The browser-local key is `cv-date-horizontal-offset-v1`; no visitor setting
+is written to YAML or shared with other browsers. CSS variable
+`--cv-date-horizontal-offset` translates only `.cv-meta`, so the main entry
+text, section headings, centered header, and paper-margin settings do not move.
+The same offset is inherited by reading view, A4/Letter paper preview and
+native print. Reset options returns the offset to zero and clears the key.
+
+Regression coverage in `test/style_contract.js` and
+`test/visual/interactions.spec.js` checks the default dates, disabled state
+outside Europass Minimal, horizontal movement, local persistence, paper
+preview, native print and reset. The `broken-links-site.yml` and `axe.yml`
+workflows now pin Ubuntu 24.04 and Ruby 3.3.5, matching the deployment
+runtime; this avoids the unavailable Ruby 3.2.2 build on the newer
+`ubuntu-latest` runner image.

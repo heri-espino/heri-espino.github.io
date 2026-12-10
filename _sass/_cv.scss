@@ -3590,6 +3590,31 @@
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-entry-heading .cv-meta {
   align-items: flex-start;
   text-align: left !important;
+  transform: translateX(var(--cv-date-horizontal-offset, 0mm));
+}
+
+.cv-date-position-control {
+  margin-block: 0.75rem;
+}
+.cv-date-position-panel {
+  margin-top: 0.55rem;
+  padding: 0.65rem 0;
+}
+.cv-date-position-panel label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-weight: 600;
+}
+.cv-date-position-panel output {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cv-date-position-panel input[type="range"] {
+  width: 100%;
+  margin: 0.6rem 0 0.25rem;
+  accent-color: var(--cv-accent);
 }
 
 /* The paper-body width is 90% of the physical content box. Expand only its
