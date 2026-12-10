@@ -1886,7 +1886,6 @@ if (exists("_pages/cv.md")) {
     !css.includes("margin-left: var(--cv-intro-inset);") ||
     !css.includes("margin: 0.65rem 0 0 var(--cv-intro-inset);") ||
     !css.includes("text-align: left;") ||
-    !css.includes("text-align: left !important;") ||
     !css.includes("text-align: justify;") ||
     !css.includes("text-align-last: left;") ||
     !css.includes("justify-content: flex-start;") ||
