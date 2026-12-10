@@ -2,9 +2,11 @@
 
 ## Inventory and decision
 
-The 2026-12-10 inventory found 108 branch refs: `main`, `gh-pages`, and 106 pull-request head branches. Of the 106 pull requests, 101 were merged, three were closed without merging, and two were open (#56 and #106).
+At initial inventory on 2026-12-10, before PR #106 merged and PR #107 opened, there were 108 branch refs: `main`, `gh-pages`, and 106 pull-request head branches. Of those pull requests, 101 were merged, three were closed without merging, and two were open (#56 and #106).
 
-PR #106 was merged after its full validation suite passed. PR #56 remains open and is intentionally preserved; it is an older print-workflow proposal and is not part of the current CV implementation.
+PR #106 was merged after its full validation suite passed. A concurrent follow-up, PR #107, was then opened on the same branch name with a separate header-alignment change. It remains open pending the owner's decision on whether the name/contact block should align with the main text column or span the full paper width. The cleanup preserves it.
+
+PR #56 remains open and is intentionally preserved; it is an older print-workflow proposal and is not part of the current CV implementation.
 
 The three closed, unmerged branches were reviewed individually:
 
@@ -21,4 +23,4 @@ The three closed, unmerged branches were reviewed individually:
 
 The workflow is path-filtered to run when its own file is added or updated on `main`, and can also be run manually with `workflow_dispatch`. It is idempotent: already-absent or protected refs are reported and skipped rather than stopping the cleanup.
 
-After the cleanup, the expected branch inventory is `main`, `gh-pages`, and the open PR #56 branch. Future merged PR branches can be pruned by manually dispatching the same workflow.
+After the cleanup, the expected branch inventory is `main`, `gh-pages`, and the open PR #56 and #107 branches. Future merged PR branches can be pruned by manually dispatching the same workflow.
