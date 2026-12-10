@@ -647,7 +647,6 @@ The owner has **explicitly corrected and superseded** the older handoff's assert
 - CSS variable `--cv-date-horizontal-offset` moves only `.cv-meta`. Preserve the main entry text alignment, section headings, centered full-width header, and page-margin controls. The offset must be identical in reading, A4/Letter paper preview, and native print.
 - The broken-link-site and accessibility workflows use the same pinned runner/runtime as deployment: Ubuntu 24.04 and Ruby 3.3.5. Do not pair Ruby 3.2.2 with `ubuntu-latest`, whose current runner image no longer provides that old patch release.
 
-
 ## 2026-12-10 — Repository branch cleanup
 
 - The reviewed branch inventory and cleanup policy are recorded in `docs/BRANCH_CLEANUP.md`.
