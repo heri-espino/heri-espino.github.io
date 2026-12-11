@@ -1924,7 +1924,7 @@ Added "Spectral algorithms for smoothness-indexed penalized least-squares select
 
 ## Mathematics Learning Center role title
 
-Owner requested Lead Research Data Scientist instead of Research Data Scientist. Changed both canonical name and displayed role only; source-derived profile and CV views inherit the title. Updated rendered profile and browser assertions. Preserve dates and responsibilities.
+Owner correction (2026-12-11): split the Mathematics Learning Center employment into two consecutive records in `_data/cv.yml`: Lead Research Data Scientist (Aug 2026 — Present) and Research Data Scientist (Aug 2025 — Jul 2026). Employer, location and all six existing highlights are preserved. The allocation of the three leadership/communication/decision-support highlights to the lead role and the three technical highlights to the earlier role is an editorial assumption pending owner confirmation. Updated rendered profile verification and browser assertions for both roles and dates in reading, paper preview and print. This supersedes the former single-role instruction.
 
 ## Official mathematics competition names
 
