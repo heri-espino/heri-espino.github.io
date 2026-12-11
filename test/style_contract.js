@@ -1884,7 +1884,7 @@ if (exists("_pages/cv.md")) {
       /\.cv-page\[data-cv-template="europass-minimal"\] #cv-document \.cv-intro \{[^}]*--cv-intro-inset: calc\(var\(--cv-date-column\) \+ var\(--cv-column-gap\)\);/s
     ) ||
     !css.match(
-      /\.cv-page\[data-cv-template="europass-minimal"\] \.cv-preview-paper-body \.cv-intro \{[^}]*--cv-intro-inset: calc\(25\.7% \+ var\(--cv-column-gap\) \+ 1\.25rem\);/s
+      /\.cv-page\[data-cv-template="europass-minimal"\] \.cv-preview-paper-body \.cv-intro \{[^}]*--cv-intro-inset: calc\(24\.35% \+ var\(--cv-column-gap\) \+ 0\.625rem\);/s
     ) ||
     !css.includes("width: calc(100% - var(--cv-intro-inset));") ||
     !css.includes("margin-left: var(--cv-intro-inset);") ||
