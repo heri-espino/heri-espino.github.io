@@ -1924,7 +1924,7 @@ Added "Spectral algorithms for smoothness-indexed penalized least-squares select
 
 ## Mathematics Learning Center role title
 
-Owner requested Lead Research Data Scientist instead of Research Data Scientist. Changed both canonical name and displayed role only; source-derived profile and CV views inherit the title. Updated rendered profile and browser assertions. Preserve dates and responsibilities.
+Owner correction (2026-12-11): split the Mathematics Learning Center employment into two consecutive records in `_data/cv.yml`: Lead Research Data Scientist (Aug 2026 — Present) and Research Data Scientist (Aug 2025 — Jul 2026). Employer, location and all six existing highlights are preserved. The allocation of the three leadership/communication/decision-support highlights to the lead role and the three technical highlights to the earlier role is an editorial assumption pending owner confirmation. Updated rendered profile verification and browser assertions for both roles and dates in reading, paper preview and print. This supersedes the former single-role instruction.
 
 ## Official mathematics competition names
 
@@ -2015,3 +2015,7 @@ The owner confirmed Nov 2025 for all three DataCamp courses and requested remova
 ## 2026-12-11 — Separate Putnam selection honours
 
 The owner requested two separate Selected Representative honours for December 2024 and December 2025, without the displayed MAA event link. Retain the inaugural cohort suffix only for 2024 and a year-specific university selection bullet for each. Both honours retain the institution names and Puebla location, followed by the two scholarship records. The separate competition activity and its official links remain unchanged. Source, rendered-profile and browser checks enforce the split and absence of honour links.
+
+## TrendEstimation software DOI (2026-12-11)
+
+The owner supplied `10.5281/zenodo.25036047` for the `trendestimation/trendestimation` software repository. The Programming Experience entry in `_data/cv.yml` now includes a Zenodo link via the DOI resolver alongside the existing GitHub and Portfolio links. Do not infer a specific release version; independent resolution was unavailable in this session.

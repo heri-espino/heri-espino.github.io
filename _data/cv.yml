@@ -60,11 +60,19 @@ cv:
         organization: Universidad de las Américas Puebla
         organization_url: https://www.udlap.mx/
         location: Puebla, Mexico
-        date: Aug 2025 — Present
+        date: Aug 2026 — Present
         highlights:
           - "Research leadership: proposed questions and independently designed statistical studies."
           - "Stakeholder communication: explained findings to technical and nontechnical leaders."
           - "Decision support: presented evidence and proposed university improvements."
+      - name: Research Data Scientist — Mathematics Learning Center
+        role: "Research Data Scientist"
+        subtitle: "Mathematics Learning Center"
+        organization: Universidad de las Américas Puebla
+        organization_url: https://www.udlap.mx/
+        location: Puebla, Mexico
+        date: Aug 2025 — Jul 2026
+        highlights:
           - "Reproducibility: automated Conda/Python analyses and LaTeX report generation."
           - "Dashboard engineering: built Streamlit views of academic and tutoring records."
           - "Risk screening: implemented dashboard algorithms to flag students needing support."
@@ -353,6 +361,7 @@ cv:
         links:
           - { label: GitHub, url: "https://github.com/trendestimation/trendestimation" }
           - { label: Portfolio, url: "https://heri-espino.github.io/projects/trendestimation.html" }
+          - { label: Zenodo, url: "https://doi.org/10.5281/zenodo.25036047", doi: "10.5281/zenodo.25036047" }
         highlights:
           - "Numerical modeling: implemented finite-difference penalized least-squares trends."
           - "Model selection: compared spectral trends using CV, GCV, AICc and BIC."

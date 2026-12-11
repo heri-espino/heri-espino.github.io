@@ -102,7 +102,17 @@ const cvSection = (name) => {
   assert(end > start, "CV section markup not closed: " + name);
   return cvRecord.slice(start, end);
 };
-assert(cvSection("professional-experience").includes("Lead Research Data Scientist"), "Updated Mathematics Learning Center role missing");
+const centerRoles = [...cvSection("professional-experience").matchAll(/<article\b[\s\S]*?<\/article>/g)]
+  .map((match) => match[0])
+  .filter((record) => record.includes("Mathematics Learning Center"));
+assert.equal(centerRoles.length, 2, "Expected two Mathematics Learning Center roles");
+for (const [index, role, date] of [
+  [0, "Lead Research Data Scientist", "Aug 2026 — Present"],
+  [1, "Research Data Scientist", "Aug 2025 — Jul 2026"],
+]) {
+  assert(centerRoles[index].includes('class="cv-entry-role">' + role + "</span>"), "Missing Mathematics Learning Center role: " + role);
+  assert(centerRoles[index].includes('class="cv-date">' + date + "</span>"), "Incorrect Mathematics Learning Center dates: " + role);
+}
 const manuscripts = cvSection("manuscripts");
 assert(
   manuscripts.includes("Spectral algorithms for smoothness-indexed penalized least-squares selection") &&
