@@ -3658,13 +3658,13 @@
 
 /* The paper-body width is 90% of the physical content box. Expand the intro
    container to the page margins, then use the 25.7% inset (5% outer inset +
-   23% of the centered 90% record width) to place its content to the right of
-   the date/location gutter, in the same right-hand text region as the entries. */
+   23% of the centered 90% record width) plus the 1.25rem details-body inset
+   to align its content with the actual entry-text edge in paper preview/print. */
 .cv-page[data-cv-template="europass-minimal"] .cv-preview-paper-body .cv-intro {
   width: 111.111111%;
   max-width: none;
   margin-left: -5.555556%;
-  --cv-intro-inset: calc(25.7% + var(--cv-column-gap));
+  --cv-intro-inset: calc(25.7% + var(--cv-column-gap) + 1.25rem);
 }
 
 /* Reach the physical left margin with the date gutter without moving the main
