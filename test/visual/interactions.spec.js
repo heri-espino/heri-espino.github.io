@@ -1427,11 +1427,13 @@ test("CV NYU and IESE icons, Zenodo DOIs, and no redundant research context rows
   await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
 
   const zenodo = document.locator(".cv-links a:has(.cv-zenodo-mark)");
-  await expect(zenodo).toHaveCount(4);
-  for (let i = 0; i < 4; i++) {
+  await expect(zenodo).toHaveCount(5);
+  for (let i = 0; i < 5; i++) {
     const label = await zenodo.nth(i).innerText();
     expect(label).toContain("DOI: 10.5281/zenodo.");
   }
+
+  await expect(zenodo.filter({ hasText: "10.5281/zenodo.25036047" })).toHaveAttribute("href", "https://doi.org/10.5281/zenodo.25036047");
 
   const redundantExplanations = [
     "Independent research software · numerical validation",
@@ -1459,7 +1461,7 @@ test("CV NYU and IESE icons, Zenodo DOIs, and no redundant research context rows
   await page.locator("#cv-preview").click();
   const paper = page.locator("#cv-paged-preview");
   await assertCleanCV(paper);
-  await expect(paper.locator(".cv-links a:has(.cv-zenodo-mark)")).toHaveCount(4);
+  await expect(paper.locator(".cv-links a:has(.cv-zenodo-mark)")).toHaveCount(5);
 
   await page.emulateMedia({ media: "print" });
   await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
