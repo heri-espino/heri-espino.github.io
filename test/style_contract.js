@@ -491,9 +491,8 @@ if (exists("_pages/cv.md")) {
   // The owner-selected CV display ranges are canonical YAML defaults;
   // browser-local edits remain independent presentation preferences.
   const educationSource = read("_data/cv.yml").split("    Education:")[1]?.split("    Professional Experience:")[0] || "";
-  const defaultEducationDates = educationSource.match(/date: Aug 2021 — Dec 2026/g) || [];
-  if (defaultEducationDates.length !== 2) {
-    failures.push("Both completed degree records must default to Aug 2021 — Dec 2026.");
+  if (!educationSource.includes("date: Dec 2022 — Dec 2026") || !educationSource.includes("date: Aug 2021 — May 2025")) {
+    failures.push("Degree records must use the owner-selected published dates.");
   }
   // Three manuscripts remain under editorial consideration; the Elsevier journal
   // article is now explicitly published, not a pending submission.
@@ -524,9 +523,8 @@ if (exists("_pages/cv.md")) {
   ) {
     failures.push("CV disclosures require animated open/close plus reduced-motion and print fallbacks.");
   }
-  const degreeSource = read("_data/cv.yml");
-  if ((degreeSource.match(/date: Aug 2021 — Dec 2026/g) || []).length !== 2) {
-    failures.push("Both bachelor's degrees must default to Aug 2021 — Dec 2026.");
+  if (!cvScript.includes('const entryOrderStorageKey = "cv-entry-order-v1";') || !cvScript.includes("syncEntryOrder(section)")) {
+    failures.push("Individual entry ordering must update the original document and persist locally.");
   }
   // Closing settings must free the entire CV width, with no reserved rail.
   const nameAnchored = cvStyles.split("/* CV controls belong to the name/header, NOT the viewport.")[1] || "";
@@ -1877,7 +1875,7 @@ if (exists("_pages/cv.md")) {
     !script.includes('controls.font.value = "stix-two-text";') ||
     !css.includes('--cv-font-stack: "STIX Two Text", Georgia, "Times New Roman", serif;') ||
     !css.includes('.cv-page[data-cv-template="europass-minimal"][data-cv-preview="reading"] .cv-intro {\n  padding-right: 0;\n}') ||
-    !css.includes("--cv-date-column: var(--cv-paper-date-column, 20%);") ||
+    !css.includes("--cv-date-column: calc(var(--cv-paper-date-column, 20%) + var(--cv-date-horizontal-offset, 0mm));") ||
     !css.includes("--cv-intro-inset: calc(var(--cv-date-column) + var(--cv-column-gap));") ||
     !css.includes("grid-template-columns: minmax(0, var(--cv-date-column)) minmax(0, 1fr);") ||
     !css.includes("margin-left: calc(var(--cv-date-column) + var(--cv-column-gap));") ||
@@ -1907,10 +1905,10 @@ if (exists("_pages/cv.md")) {
     !script.includes('root.style.setProperty("--cv-date-horizontal-offset"') ||
     !script.includes('dateOffsetInput.addEventListener("input"') ||
     !script.includes("window.localStorage.removeItem(dateOffsetStorageKey)") ||
-    !css.includes("transform: translateX(var(--cv-date-horizontal-offset, 0mm));")
+    !css.includes("--cv-date-column: calc(23% + var(--cv-date-horizontal-offset, 0mm));")
   ) {
     failures.push(
-      "Academic Europass Minimal must align its header with the entry column, right-align dates, justify the introduction, and expose independent date and text-column position controls."
+      "Academic Europass Minimal must align its header with the entry column, right-align dates, justify the introduction, and expose shared date and text-column position controls."
     );
   }
 }

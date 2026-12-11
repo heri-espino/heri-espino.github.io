@@ -1207,6 +1207,27 @@
   cursor: pointer;
 }
 
+.cv-page .cv-entry-order-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.35rem;
+}
+.cv-page .cv-entry-order-item .cv-entry-option {
+  min-width: 0;
+  margin: 0;
+}
+.cv-page .cv-entry-order-item .cv-entry-option span {
+  overflow-wrap: anywhere;
+}
+.cv-page .cv-entry-order-item.is-dragging {
+  opacity: 0.55;
+}
+.cv-page .cv-entry-order-item button:focus-visible {
+  outline: 2px solid var(--cv-accent);
+  outline-offset: 2px;
+}
+.cv-page .cv-entry-order-item[hidden],
 .cv-page .cv-entry-option[hidden],
 .cv-page .cv-entry-option-group[hidden] {
   display: none !important;
@@ -3331,7 +3352,7 @@
 }
 
 .cv-page[data-cv-template="europass-minimal"] {
-  --cv-date-column: 23%;
+  --cv-date-column: calc(23% + var(--cv-date-horizontal-offset, 0mm));
   --cv-column-gap: 1rem;
 }
 @media screen {
@@ -3344,7 +3365,7 @@
 .cv-page[data-cv-template="europass-minimal"] .cv-preview-paper-body {
   width: 100%;
   margin-inline: auto;
-  --cv-date-column: var(--cv-paper-date-column, 20%);
+  --cv-date-column: calc(var(--cv-paper-date-column, 20%) + var(--cv-date-horizontal-offset, 0mm));
   --cv-column-gap: 9pt;
 }
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-intro {
@@ -3446,7 +3467,7 @@
 @media screen and (max-width: 590px) {
   .cv-page[data-cv-template="europass-minimal"][data-cv-preview="reading"] #cv-document {
     width: 100%;
-    --cv-date-column: 25%;
+    --cv-date-column: calc(25% + var(--cv-date-horizontal-offset, 0mm));
     --cv-column-gap: 0.45rem;
   }
 }
@@ -3600,12 +3621,12 @@
   text-align-last: left;
 }
 
-/* Dates and locations are right-aligned within the left gutter in reading,
-   paper preview and native print. The separate offset still moves this block. */
+/* Dates remain right-aligned. Both position controls resize the shared
+   first grid track instead of translating dates over adjacent text. */
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-entry-heading .cv-meta {
   align-items: flex-end;
   text-align: right !important;
-  transform: translateX(var(--cv-date-horizontal-offset, 0mm));
+  transform: none;
 }
 
 .cv-date-position-control {
