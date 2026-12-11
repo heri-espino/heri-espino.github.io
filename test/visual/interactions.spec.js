@@ -1552,7 +1552,7 @@ test("CV Europass Minimal uses a rule-free date gutter and selectable Google Fon
     headingDisplay: "contents",
     dateLeft: true,
     border: "0px",
-    alignment: "left",
+    alignment: "right",
   });
   const heading = page.locator("#cv-sections .cv-details > summary").first();
   await expect(heading).toHaveCSS("border-bottom-width", "0px");
@@ -1582,7 +1582,7 @@ test("CV Europass Minimal uses a rule-free date gutter and selectable Google Fon
     headingDisplay: "contents",
     dateLeft: true,
     border: "0px",
-    alignment: "left",
+    alignment: "right",
   });
   await expect(page.locator(".cv-preview-paper-body h1").first()).toHaveCSS("font-family", /STIX Two Text/);
   expect(
@@ -1598,7 +1598,7 @@ test("CV Europass Minimal uses a rule-free date gutter and selectable Google Fon
     headingDisplay: "contents",
     dateLeft: true,
     border: "0px",
-    alignment: "left",
+    alignment: "right",
   });
   await expect(page.locator(".cv-preview-paper-body h1").first()).toHaveCSS("font-weight", "400");
   await expect(page.locator(".cv-preview-paper-body h1").first()).toHaveCSS("font-family", /STIX Two Text/);
