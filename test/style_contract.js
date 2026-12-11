@@ -1661,6 +1661,7 @@ if (exists("_pages/cv.md")) {
   if (
     !source.includes("https://zenodo.org/records/23432463") ||
     !source.includes("https://doi.org/10.5281/zenodo.21291269") ||
+    !source.includes("https://doi.org/10.5281/zenodo.25036047") ||
     !renderer.includes('class="cv-zenodo-mark"') ||
     !renderer.includes("if link.doi") ||
     !/\{\{\s*-?\s*link\.doi\s*\|\s*escape\s*-?\s*\}\}/.test(renderer) ||
@@ -1671,14 +1672,14 @@ if (exists("_pages/cv.md")) {
   }
   const zenodoLinks = source.split("\n").filter((line) => /url: "https:\/\/(?:zenodo\.org\/records\/|doi\.org\/10\.5281\/zenodo\.)/.test(line));
   if (
-    zenodoLinks.length !== 4 ||
+    zenodoLinks.length !== 5 ||
     zenodoLinks.some((line) => {
       const record = line.match(/(?:zenodo\.org\/records\/|zenodo\.)(\d+)/);
       const doi = line.match(/doi: "10\.5281\/zenodo\.(\d+)"/);
       return !record || !doi || record[1] !== doi[1];
     })
   ) {
-    failures.push("All four Zenodo CV resources must display the DOI matching their linked record.");
+    failures.push("All five Zenodo CV resources must display the DOI matching their linked record.");
   }
   if (
     !source.includes("LaTeX/Beamer, Marp, Markdown") ||
