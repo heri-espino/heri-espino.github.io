@@ -18,7 +18,7 @@ User-selected options (client-side and independent of Jekyll):
 - Template-default, Arial, Georgia, Times New Roman or Garamond-family typography.
 - A4 or US Letter and balanced/compact spacing.
 - Browser Print / Save as PDF; Reset returns the original layout.
-- Academic Europass Minimal offers an **Adjust date margin** button for the date/location gutter and a separate **Left page margin** slider for the physical left edge of the printable page.
+- Academic Europass Minimal offers an **Adjust date margin** button for the date/location gutter and a separate **Text column position** slider for the shared alignment boundary in the printable page.
 
 **Harvard-inspired** means an independent conservative academic style. It
 is neither official nor endorsed by Harvard University.
@@ -1994,12 +1994,8 @@ vertical spacing above the links is preserved. Other CV templates are
 unchanged. Playwright verifies the alignment in reading view, paper preview,
 Letter, and native print, including the retained contact-link top margin.
 
-## 2026-12-10 — Academic Europass Minimal print alignment and left page margin
+## 2026-12-10 — Academic Europass Minimal shared text-column boundary
 
-This update supersedes the earlier flush-left date treatment. Dates and locations are now **right-aligned within the left metadata gutter** in reading view, A4/Letter paper preview, and native print. The existing date-offset slider remains independent and moves only the metadata block.
+The owner clarified that the intended movable boundary is the red alignment axis in the screenshot, not the physical page edge. The **Text column position** slider under Print content and layout sets the paper date-column width from 15–32%, default 20%. It moves the name, contact links, justified introduction, section headings, entry text, and skills values together. Dates and locations remain right-aligned in the first column, with the independent date offset still available.
 
-The name, contact links, and justified introductory paragraph share the exact left edge of the main entry-text column, immediately to the right of the date/location gutter. The same alignment is checked in reading view, both paper sizes, and native print.
-
-A separate **Left page margin** slider is available under Print content and layout. It ranges from **0 to 15 mm**, defaults to **5 mm**, and is enabled only for Academic Europass Minimal. It changes the physical left page margin without changing the top, right, or bottom margins selected by Page margins. The paper preview uses the same left padding as the generated `@page` rule. Its browser-local setting is stored under `cv-left-page-margin-v1`; Reset options returns it to 5 mm and clears the stored override.
-
-Regression coverage verifies right-aligned metadata, shared header/entry alignment, disabled state in other templates, the A4/Letter preview geometry, the native asymmetric `@page` rule, persistence, and reset. No CV source data or other template layouts are changed.
+All paper elements now use the same containing width and the same date-column percentage plus column gap. The physical margins follow the original Page margins preset; there is no separate physical left-margin override. The slider is saved in browser-local storage under `cv-content-boundary-v1` and reset to 20%. Other templates and reading view remain unchanged. Regression coverage checks the column movement, shared alignment, A4/Letter and native print, persistence, reset, and unchanged physical margins.

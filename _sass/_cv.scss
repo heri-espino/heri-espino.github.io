@@ -1225,8 +1225,7 @@
 
 @media screen {
   .cv-page[data-cv-preview="paper"] .cv-document {
-    padding: var(--cv-print-margin, 13mm) var(--cv-print-margin, 13mm) var(--cv-print-margin, 13mm)
-      var(--cv-print-margin-left, var(--cv-print-margin, 13mm));
+    padding: var(--cv-print-margin, 13mm);
   }
 
   @media (max-width: 590px) {
@@ -1300,8 +1299,7 @@
     box-sizing: border-box;
     width: 100%;
     height: var(--cv-paper-height);
-    padding: var(--cv-print-margin, 13mm) var(--cv-print-margin, 13mm) var(--cv-print-margin, 13mm)
-      var(--cv-print-margin-left, var(--cv-print-margin, 13mm));
+    padding: var(--cv-print-margin, 13mm);
     border: 1px solid #d9e0e7;
     border-radius: 0.2rem;
     background: #fff;
@@ -2957,8 +2955,7 @@
   .cv-page[data-cv-printing="true"][data-cv-print-measuring="true"] .cv-preview-sheet {
     width: var(--cv-paper-width) !important;
     height: var(--cv-paper-height) !important;
-    padding: var(--cv-print-margin, 13mm) var(--cv-print-margin, 13mm) var(--cv-print-margin, 13mm)
-      var(--cv-print-margin-left, var(--cv-print-margin, 13mm)) !important;
+    padding: var(--cv-print-margin, 13mm) !important;
     border: 1px solid #d9e0e7 !important;
   }
   .cv-page[data-cv-printing="true"][data-cv-print-measuring="true"] .cv-preview-paper-body {
@@ -2977,8 +2974,7 @@
   .cv-page[data-cv-printing="true"] .cv-preview-sheet {
     box-sizing: border-box;
     height: var(--cv-paper-height);
-    padding: var(--cv-print-margin, 13mm) var(--cv-print-margin, 13mm) var(--cv-print-margin, 13mm)
-      var(--cv-print-margin-left, var(--cv-print-margin, 13mm));
+    padding: var(--cv-print-margin, 13mm);
   }
 }
 
@@ -3284,8 +3280,7 @@
    viewport-relative padding caused a separate mobile-only measurement drift. */
 @media screen and (max-width: 590px) {
   .cv-page[data-cv-preview="paper"] .cv-preview-sheet {
-    padding: var(--cv-print-margin, 7mm) var(--cv-print-margin, 7mm) var(--cv-print-margin, 7mm)
-      var(--cv-print-margin-left, var(--cv-print-margin, 7mm));
+    padding: var(--cv-print-margin, 7mm);
   }
 }
 
@@ -3347,8 +3342,9 @@
   }
 }
 .cv-page[data-cv-template="europass-minimal"] .cv-preview-paper-body {
-  width: 90%;
+  width: 100%;
   margin-inline: auto;
+  --cv-date-column: var(--cv-paper-date-column, 20%);
   --cv-column-gap: 9pt;
 }
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-intro {
@@ -3569,9 +3565,7 @@
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-intro {
   text-align: left;
 }
-/* The source document and paginated paper clone have different horizontal
-   geometry; scope their inset variables separately to preserve both layouts. */
-.cv-page[data-cv-template="europass-minimal"] #cv-document .cv-intro {
+.cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-intro {
   --cv-intro-inset: calc(var(--cv-date-column) + var(--cv-column-gap));
 }
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-intro h1.post-title {
@@ -3638,44 +3632,37 @@
   accent-color: var(--cv-accent);
 }
 
-.cv-left-margin-control {
+.cv-content-boundary-control {
   margin-top: 0.85rem;
   padding-top: 0.65rem;
   border-top: 1px solid var(--cv-border);
 }
-.cv-left-margin-control label {
+.cv-content-boundary-control label {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
   font-weight: 600;
 }
-.cv-left-margin-control output {
+.cv-content-boundary-control output {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.cv-left-margin-control input[type="range"] {
+.cv-content-boundary-control input[type="range"] {
   width: 100%;
   margin: 0.6rem 0 0.25rem;
   accent-color: var(--cv-accent);
 }
 
-/* Match the shared 23% gutter and the paper clone's additional inset.
-   The final 10px correction aligns the intro text edge with entry content
-   in both desktop and mobile paginated previews. */
-.cv-page[data-cv-template="europass-minimal"] .cv-preview-paper-body .cv-intro {
-  width: 111.111111%;
+/* Paper rows, headings and header all resolve the same percentage against
+   the same containing width. Do not expand the header or individual rows:
+   that would create different percentage reference boxes. */
+.cv-page[data-cv-template="europass-minimal"]
+  .cv-preview-paper-body
+  :is(.cv-intro, .cv-content, .cv-section, .cv-entry-list, .cv-compact-grid, .cv-entry, .cv-compact-entry, .cv-skills) {
+  box-sizing: border-box;
+  width: 100%;
   max-width: none;
-  margin-left: -5.555556%;
-  --cv-intro-inset: calc(23% + var(--cv-column-gap) + 0.625rem + 10px);
-}
-
-/* Reach the physical left margin with the date gutter without moving the main
-   entry text: the expanded row is 95% of the sheet, starting at its left edge.
-   27.052632% of this row = the original 5% paper inset + 23% of the 90%
-   centered record width. Apply to both A4 and Letter, preview and native print. */
-.cv-page[data-cv-template="europass-minimal"] .cv-preview-paper-body :is(.cv-entry, .cv-compact-entry) {
-  width: 105.555556%;
-  margin-left: -5.555556%;
-  grid-template-columns: minmax(0, 27.052632%) minmax(0, 1fr) !important;
+  margin-inline: 0;
+  padding-inline: 0;
 }

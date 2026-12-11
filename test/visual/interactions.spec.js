@@ -1670,62 +1670,69 @@ test("CV date margin control moves the Europass gutter and persists through prev
   expect(await page.evaluate(() => localStorage.getItem("cv-date-horizontal-offset-v1"))).toBeNull();
 });
 
-test("CV Europass Minimal left page margin slider controls paper preview and native print", async ({ page }) => {
+test("CV Europass Minimal text column slider moves the shared boundary without changing page margins", async ({ page }) => {
   await page.route("https://fonts.googleapis.com/css2?**", (route) =>
     route.fulfill({ contentType: "text/css", body: "/* deterministic webfont fixture */" })
   );
   await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
   await page.locator("#cv-panel-toggle").click();
-
   const template = page.locator("#cv-template");
-  const slider = page.locator("#cv-left-page-margin");
-  const output = page.locator("#cv-left-page-margin-value");
+  const slider = page.locator("#cv-content-boundary");
+  const output = page.locator("#cv-content-boundary-value");
   const pageRule = () => page.locator("#cv-page-size").textContent();
-
   await expect(slider).toBeDisabled();
   await template.selectOption("europass-minimal");
   await expect(slider).toBeEnabled();
-  await expect(slider).toHaveValue("5");
-  await expect(output).toHaveText("5 mm");
-  await expect.poll(pageRule).toContain("margin: 7mm 7mm 7mm 5mm");
-
+  await expect(slider).toHaveValue("20");
+  await expect(output).toHaveText("20%");
   await page.locator("#cv-preview").click();
-  const paper = page.locator("#cv-paged-preview .cv-preview-sheet").first();
-  await expect(paper).toBeVisible();
-  const paddingLeft = () => paper.evaluate((sheet) => parseFloat(getComputedStyle(sheet).paddingLeft));
-  expect(await paddingLeft()).toBeCloseTo((5 * 96) / 25.4, 1);
-
+  const paper = page.locator("#cv-paged-preview .cv-preview-paper-body").first();
+  const geometry = () =>
+    paper.evaluate((body) => {
+      const sheet = body.closest(".cv-preview-sheet");
+      const x = (selector) => body.querySelector(selector).getBoundingClientRect().left - body.getBoundingClientRect().left;
+      const entry = x(".cv-entry-heading > div");
+      return {
+        entry,
+        name: x(".cv-intro h1"),
+        contact: x(".cv-contact"),
+        profile: x(".cv-research-profile"),
+        heading: x(".cv-section > h2"),
+        padding: getComputedStyle(sheet).paddingLeft,
+      };
+    });
+  const assertAligned = (g) => {
+    for (const key of ["name", "contact", "profile", "heading"]) {
+      expect(Math.abs(g[key] - g.entry), key).toBeLessThan(3);
+    }
+  };
+  const before = await geometry();
+  const ruleBefore = await pageRule();
+  assertAligned(before);
   await slider.evaluate((element) => {
-    element.value = "3";
+    element.value = "15";
     element.dispatchEvent(new Event("input", { bubbles: true }));
   });
-  await expect(slider).toHaveValue("3");
-  await expect(output).toHaveText("3 mm");
-  await expect.poll(pageRule).toContain("margin: 7mm 7mm 7mm 3mm");
-  expect(await paddingLeft()).toBeCloseTo((3 * 96) / 25.4, 1);
-  expect(await page.evaluate(() => localStorage.getItem("cv-left-page-margin-v1"))).toBe("3");
-
-  await template.selectOption("minimal");
-  await expect(slider).toBeDisabled();
-  await expect.poll(pageRule).toContain("margin: 7mm 7mm 7mm 7mm");
-  await template.selectOption("europass-minimal");
-  await expect(slider).toHaveValue("3");
-
+  await expect(output).toHaveText("15%");
+  const after = await geometry();
+  assertAligned(after);
+  expect(after.entry).toBeLessThan(before.entry - 15);
+  expect(after.padding).toBe(before.padding);
+  expect(await pageRule()).toBe(ruleBefore);
+  expect(await page.evaluate(() => localStorage.getItem("cv-content-boundary-v1"))).toBe("15");
   await page.reload({ waitUntil: "networkidle" });
   await page.locator("#cv-panel-toggle").click();
   await template.selectOption("europass-minimal");
-  await expect(slider).toHaveValue("3");
+  await expect(slider).toHaveValue("15");
   await page.locator("#cv-preview").click();
   await page.emulateMedia({ media: "print" });
   await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
-  await expect.poll(pageRule).toContain("margin: 7mm 7mm 7mm 3mm");
+  assertAligned(await geometry());
   await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
   await page.emulateMedia({ media: "screen" });
-
   await page.locator("#cv-reset").click();
-  await expect(slider).toHaveValue("5");
-  expect(await page.evaluate(() => localStorage.getItem("cv-left-page-margin-v1"))).toBeNull();
-  await expect.poll(pageRule).toContain("margin: 7mm 7mm 7mm 7mm");
+  await expect(slider).toHaveValue("20");
+  expect(await page.evaluate(() => localStorage.getItem("cv-content-boundary-v1"))).toBeNull();
 });
 
 test("CV Europass Minimal aligns its header with the entry column and right-aligns dates", async ({ page }) => {
