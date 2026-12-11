@@ -3342,8 +3342,9 @@
   }
 }
 .cv-page[data-cv-template="europass-minimal"] .cv-preview-paper-body {
-  width: 90%;
+  width: 100%;
   margin-inline: auto;
+  --cv-date-column: var(--cv-paper-date-column, 20%);
   --cv-column-gap: 9pt;
 }
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-intro {
@@ -3562,8 +3563,10 @@
    margins, but align its name, contact links and research paragraph with the
    main text column, immediately to the right of the date/location gutter. */
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-intro {
-  --cv-intro-inset: calc(var(--cv-date-column) + var(--cv-column-gap));
   text-align: left;
+}
+.cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-intro {
+  --cv-intro-inset: calc(var(--cv-date-column) + var(--cv-column-gap));
 }
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-intro h1.post-title {
   width: calc(100% - var(--cv-intro-inset));
@@ -3597,10 +3600,11 @@
   text-align-last: left;
 }
 
-/* Dates are flush-left in their gutter, in reading, paper-preview and print. */
+/* Dates and locations are right-aligned within the left gutter in reading,
+   paper preview and native print. The separate offset still moves this block. */
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-entry-heading .cv-meta {
-  align-items: flex-start;
-  text-align: left !important;
+  align-items: flex-end;
+  text-align: right !important;
   transform: translateX(var(--cv-date-horizontal-offset, 0mm));
 }
 
@@ -3628,23 +3632,37 @@
   accent-color: var(--cv-accent);
 }
 
-/* The paper-body width is 90% of the physical content box. Expand the intro
-   container to the page margins, then use the 25.7% inset (5% outer inset +
-   23% of the centered 90% record width) to place its content to the right of
-   the date/location gutter, in the same right-hand text region as the entries. */
-.cv-page[data-cv-template="europass-minimal"] .cv-preview-paper-body .cv-intro {
-  width: 111.111111%;
-  max-width: none;
-  margin-left: -5.555556%;
-  --cv-intro-inset: calc(25.7% + var(--cv-column-gap));
+.cv-content-boundary-control {
+  margin-top: 0.85rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--cv-border);
+}
+.cv-content-boundary-control label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-weight: 600;
+}
+.cv-content-boundary-control output {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cv-content-boundary-control input[type="range"] {
+  width: 100%;
+  margin: 0.6rem 0 0.25rem;
+  accent-color: var(--cv-accent);
 }
 
-/* Reach the physical left margin with the date gutter without moving the main
-   entry text: the expanded row is 95% of the sheet, starting at its left edge.
-   27.052632% of this row = the original 5% paper inset + 23% of the 90%
-   centered record width. Apply to both A4 and Letter, preview and native print. */
-.cv-page[data-cv-template="europass-minimal"] .cv-preview-paper-body :is(.cv-entry, .cv-compact-entry) {
-  width: 105.555556%;
-  margin-left: -5.555556%;
-  grid-template-columns: minmax(0, 27.052632%) minmax(0, 1fr) !important;
+/* Paper rows, headings and header all resolve the same percentage against
+   the same containing width. Do not expand the header or individual rows:
+   that would create different percentage reference boxes. */
+.cv-page[data-cv-template="europass-minimal"]
+  .cv-preview-paper-body
+  :is(.cv-intro, .cv-content, .cv-section, .cv-entry-list, .cv-compact-grid, .cv-entry, .cv-compact-entry, .cv-skills) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: 0;
 }

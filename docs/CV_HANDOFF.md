@@ -18,7 +18,7 @@ User-selected options (client-side and independent of Jekyll):
 - Template-default, Arial, Georgia, Times New Roman or Garamond-family typography.
 - A4 or US Letter and balanced/compact spacing.
 - Browser Print / Save as PDF; Reset returns the original layout.
-- Academic Europass Minimal offers an **Adjust date margin** button and a horizontal offset slider for its date/location gutter.
+- Academic Europass Minimal offers an **Adjust date margin** button for the date/location gutter and a separate **Text column position** slider for the shared alignment boundary in the printable page.
 
 **Harvard-inspired** means an independent conservative academic style. It
 is neither official nor endorsed by Harvard University.
@@ -1993,3 +1993,9 @@ left-justified. The horizontal inset uses `margin-left` so the existing
 vertical spacing above the links is preserved. Other CV templates are
 unchanged. Playwright verifies the alignment in reading view, paper preview,
 Letter, and native print, including the retained contact-link top margin.
+
+## 2026-12-10 — Academic Europass Minimal shared text-column boundary
+
+The owner clarified that the intended movable boundary is the red alignment axis in the screenshot, not the physical page edge. The **Text column position** slider under Print content and layout sets the paper date-column width from 15–32%, default 20%. It moves the name, contact links, justified introduction, section headings, entry text, and skills values together. Dates and locations remain right-aligned in the first column, with the independent date offset still available.
+
+All paper elements now use the same containing width and the same date-column percentage plus column gap. The physical margins follow the original Page margins preset; there is no separate physical left-margin override. The slider is saved in browser-local storage under `cv-content-boundary-v1` and reset to 20%. Other templates and reading view remain unchanged. Regression coverage checks the column movement, shared alignment, A4/Letter and native print, persistence, reset, and unchanged physical margins.

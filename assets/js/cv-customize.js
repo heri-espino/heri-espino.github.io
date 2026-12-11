@@ -61,6 +61,8 @@
   const datePositionPanel = document.getElementById("cv-date-position-panel");
   const dateOffsetInput = document.getElementById("cv-date-offset");
   const dateOffsetOutput = document.getElementById("cv-date-offset-value");
+  const boundaryInput = document.getElementById("cv-content-boundary");
+  const boundaryOutput = document.getElementById("cv-content-boundary-value");
 
   if (
     Object.values(controls).some((element) => !element) ||
@@ -88,6 +90,8 @@
     !datePositionPanel ||
     !dateOffsetInput ||
     !dateOffsetOutput ||
+    !boundaryInput ||
+    !boundaryOutput ||
     !sectionOrderList ||
     sectionOrderPresetButtons.length !== 2 ||
     sectionOrderRows.length !== sections.length
@@ -361,6 +365,39 @@
   // Only whitelisted values can alter @page. Never insert arbitrary user strings into CSS.
   const pageSizes = { a4: "A4", letter: "letter" };
   const pageMargins = { latex: "7mm", narrow: "5mm", standard: "10mm", wide: "15mm" };
+  // One paper-column width controls the shared text boundary, not @page margins.
+  const contentBoundaryStorageKey = "cv-content-boundary-v1";
+  const defaultContentBoundary = 20;
+  const syncContentBoundary = () => {
+    const requested = Number(boundaryInput.value);
+    const width = Number.isFinite(requested) ? Math.max(15, Math.min(32, Math.round(requested))) : defaultContentBoundary;
+    boundaryInput.value = String(width);
+    boundaryOutput.textContent = width + "%";
+    boundaryInput.disabled = controls.template.value !== "europass-minimal";
+    root.style.setProperty("--cv-paper-date-column", width + "%");
+  };
+  const restoreContentBoundary = () => {
+    try {
+      const stored = window.localStorage.getItem(contentBoundaryStorageKey);
+      const width = stored === null ? defaultContentBoundary : Number(stored);
+      if (Number.isInteger(width) && width >= 15 && width <= 32) boundaryInput.value = String(width);
+    } catch (_error) {
+      // Storage disabled; the live control remains available.
+    }
+    syncContentBoundary();
+  };
+  const persistContentBoundary = () => {
+    try {
+      if (Number(boundaryInput.value) === defaultContentBoundary) {
+        window.localStorage.removeItem(contentBoundaryStorageKey);
+      } else {
+        window.localStorage.setItem(contentBoundaryStorageKey, boundaryInput.value);
+      }
+    } catch (_error) {
+      // The visual adjustment remains active for this session.
+    }
+  };
+  restoreContentBoundary();
   const paletteColors = {
     velvet: "#00166c",
     sapphire: "#123b63",
@@ -886,6 +923,7 @@
         : "false";
     }
     const chosenMargin = pageMargins[controls.margin.value] || pageMargins.standard;
+    syncContentBoundary();
     root.style.setProperty("--cv-print-margin", chosenMargin);
     entries.forEach((item) => {
       item.element.dataset.cvIncluded = item.included ? "true" : "false";
@@ -1030,6 +1068,11 @@
     persistDateOffset();
     render();
   });
+  boundaryInput.addEventListener("input", () => {
+    syncContentBoundary();
+    persistContentBoundary();
+    render();
+  });
 
   resetButton.addEventListener("click", () => {
     shortSkills = false;
@@ -1061,15 +1104,18 @@
       /* Storage disabled. */
     }
     controls.template.value = "minimal";
+    boundaryInput.value = String(defaultContentBoundary);
     dateOffsetInput.value = "0";
     datePositionPanel.hidden = true;
     datePositionToggle.setAttribute("aria-expanded", "false");
     try {
       window.localStorage.removeItem(dateOffsetStorageKey);
+      window.localStorage.removeItem(contentBoundaryStorageKey);
     } catch (_error) {
       /* Storage disabled. */
     }
     syncDateOffset();
+    syncContentBoundary();
     controls.font.value = "site";
     controls.paper.value = "a4";
     viewDensity.reading = "balanced";

@@ -267,6 +267,26 @@
               </select>
             </label>
           </div>
+          <div class="cv-content-boundary-control">
+            <label for="cv-content-boundary">
+              Text column position · Europass Minimal
+              <output id="cv-content-boundary-value" for="cv-content-boundary">20%</output>
+            </label>
+            <input
+              type="range"
+              id="cv-content-boundary"
+              min="15"
+              max="32"
+              step="1"
+              value="20"
+              aria-label="Text column position for Europass Minimal"
+              aria-describedby="cv-content-boundary-help"
+              disabled
+            >
+            <p class="cv-tools-help" id="cv-content-boundary-help">
+              Move the boundary between dates and main text. Lower values move the entire main text column left; page margins stay unchanged.
+            </p>
+          </div>
         </details>
         <details class="cv-entry-picker" id="cv-entry-picker">
           <summary>Choose individual entries <span id="cv-entry-count"></span></summary>

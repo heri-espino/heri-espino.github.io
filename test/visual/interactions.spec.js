@@ -1552,7 +1552,7 @@ test("CV Europass Minimal uses a rule-free date gutter and selectable Google Fon
     headingDisplay: "contents",
     dateLeft: true,
     border: "0px",
-    alignment: "left",
+    alignment: "right",
   });
   const heading = page.locator("#cv-sections .cv-details > summary").first();
   await expect(heading).toHaveCSS("border-bottom-width", "0px");
@@ -1582,7 +1582,7 @@ test("CV Europass Minimal uses a rule-free date gutter and selectable Google Fon
     headingDisplay: "contents",
     dateLeft: true,
     border: "0px",
-    alignment: "left",
+    alignment: "right",
   });
   await expect(page.locator(".cv-preview-paper-body h1").first()).toHaveCSS("font-family", /STIX Two Text/);
   expect(
@@ -1598,7 +1598,7 @@ test("CV Europass Minimal uses a rule-free date gutter and selectable Google Fon
     headingDisplay: "contents",
     dateLeft: true,
     border: "0px",
-    alignment: "left",
+    alignment: "right",
   });
   await expect(page.locator(".cv-preview-paper-body h1").first()).toHaveCSS("font-weight", "400");
   await expect(page.locator(".cv-preview-paper-body h1").first()).toHaveCSS("font-family", /STIX Two Text/);
@@ -1670,7 +1670,72 @@ test("CV date margin control moves the Europass gutter and persists through prev
   expect(await page.evaluate(() => localStorage.getItem("cv-date-horizontal-offset-v1"))).toBeNull();
 });
 
-test("CV Europass Minimal uses full paper margins for its intro and flush-left dates", async ({ page }) => {
+test("CV Europass Minimal text column slider moves the shared boundary without changing page margins", async ({ page }) => {
+  await page.route("https://fonts.googleapis.com/css2?**", (route) =>
+    route.fulfill({ contentType: "text/css", body: "/* deterministic webfont fixture */" })
+  );
+  await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
+  await page.locator("#cv-panel-toggle").click();
+  const template = page.locator("#cv-template");
+  const slider = page.locator("#cv-content-boundary");
+  const output = page.locator("#cv-content-boundary-value");
+  const pageRule = () => page.locator("#cv-page-size").textContent();
+  await expect(slider).toBeDisabled();
+  await template.selectOption("europass-minimal");
+  await expect(slider).toBeEnabled();
+  await expect(slider).toHaveValue("20");
+  await expect(output).toHaveText("20%");
+  await page.locator("#cv-preview").click();
+  const paper = page.locator("#cv-paged-preview .cv-preview-paper-body").first();
+  const geometry = () =>
+    paper.evaluate((body) => {
+      const sheet = body.closest(".cv-preview-sheet");
+      const x = (selector) => body.querySelector(selector).getBoundingClientRect().left - body.getBoundingClientRect().left;
+      const entry = x(".cv-entry-heading > div");
+      return {
+        entry,
+        name: x(".cv-intro h1"),
+        contact: x(".cv-contact"),
+        profile: x(".cv-research-profile"),
+        heading: x(".cv-section > h2"),
+        padding: getComputedStyle(sheet).paddingLeft,
+      };
+    });
+  const assertAligned = (g) => {
+    for (const key of ["name", "contact", "profile", "heading"]) {
+      expect(Math.abs(g[key] - g.entry), key).toBeLessThan(3);
+    }
+  };
+  const before = await geometry();
+  const ruleBefore = await pageRule();
+  assertAligned(before);
+  await slider.evaluate((element) => {
+    element.value = "15";
+    element.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  await expect(output).toHaveText("15%");
+  const after = await geometry();
+  assertAligned(after);
+  expect(after.entry).toBeLessThan(before.entry - 15);
+  expect(after.padding).toBe(before.padding);
+  expect(await pageRule()).toBe(ruleBefore);
+  expect(await page.evaluate(() => localStorage.getItem("cv-content-boundary-v1"))).toBe("15");
+  await page.reload({ waitUntil: "networkidle" });
+  await page.locator("#cv-panel-toggle").click();
+  await template.selectOption("europass-minimal");
+  await expect(slider).toHaveValue("15");
+  await page.locator("#cv-preview").click();
+  await page.emulateMedia({ media: "print" });
+  await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+  assertAligned(await geometry());
+  await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+  await page.emulateMedia({ media: "screen" });
+  await page.locator("#cv-reset").click();
+  await expect(slider).toHaveValue("20");
+  expect(await page.evaluate(() => localStorage.getItem("cv-content-boundary-v1"))).toBeNull();
+});
+
+test("CV Europass Minimal aligns its header with the entry column and right-aligns dates", async ({ page }) => {
   await page.route("https://fonts.googleapis.com/css2?**", (route) =>
     route.fulfill({ contentType: "text/css", body: "/* deterministic webfont fixture */" })
   );
@@ -1714,14 +1779,20 @@ test("CV Europass Minimal uses full paper margins for its intro and flush-left d
       const leftMargin = paperBox.left + parseFloat(style.borderLeftWidth) + parseFloat(style.paddingLeft);
       const rightMargin = paperBox.right - parseFloat(style.borderRightWidth) - parseFloat(style.paddingRight);
       const header = node.getBoundingClientRect();
-      const profile = node.querySelector(".cv-research-profile").getBoundingClientRect();
+      const profileNode = node.querySelector(".cv-research-profile");
+      const profile = profileNode.getBoundingClientRect();
+      const profileStyle = getComputedStyle(profileNode);
+      const introStyle = getComputedStyle(node);
+      const entryNode = body.querySelector(".cv-entry");
+      const entry = entryNode.getBoundingClientRect();
       const metaNode = body.querySelector(".cv-entry .cv-meta");
       const meta = metaNode.getBoundingClientRect();
-      const metadataTextRight = Array.from(metaNode.querySelectorAll(".cv-date, .cv-location")).reduce((right, element) => {
+      const metadataTextRight = Array.from(metaNode.querySelectorAll(".cv-date, .cv-location, .cv-credential")).reduce((right, element) => {
         const range = document.createRange();
         range.selectNodeContents(element);
         return Math.max(right, range.getBoundingClientRect().right);
       }, meta.left);
+      const metaStyle = getComputedStyle(metaNode);
       const main = body.querySelector(".cv-entry .cv-entry-heading > div").getBoundingClientRect();
       const heading = body.querySelector(".cv-section > h2").getBoundingClientRect();
       const contact = node.querySelector(".cv-contact").getBoundingClientRect();
@@ -1729,16 +1800,28 @@ test("CV Europass Minimal uses full paper margins for its intro and flush-left d
       return {
         headerLeft: header.left - leftMargin,
         headerRight: rightMargin - header.right,
-        dateLeft: meta.left - leftMargin,
+        dateRightAlignment: meta.right - metadataTextRight,
+        dateTextAlign: metaStyle.textAlign,
+        dateItemsAlign: metaStyle.alignItems,
         contentAlignment: main.left - heading.left,
+        profileToMain: profile.left - main.left,
+        profileMarginLeft: profileStyle.marginLeft,
+        introInset: introStyle.getPropertyValue("--cv-intro-inset").trim(),
+        profileLeft: profile.left,
+        mainLeft: main.left,
+        entryLeft: entry.left,
+        entryWidth: entry.width,
+        paperBodyWidth: body.getBoundingClientRect().width,
         nameToProfile: name.left - profile.left,
         contactToProfile: contact.left - profile.left,
         profileAfterDateText: profile.left - metadataTextRight,
       };
     });
-    for (const key of ["headerLeft", "headerRight", "dateLeft", "contentAlignment", "nameToProfile", "contactToProfile"]) {
-      expect(Math.abs(geometry[key]), key).toBeLessThan(3);
+    for (const key of ["headerLeft", "headerRight", "dateRightAlignment", "contentAlignment", "profileToMain", "nameToProfile", "contactToProfile"]) {
+      expect(Math.abs(geometry[key]), `${key}: ${JSON.stringify(geometry)}`).toBeLessThan(3);
     }
+    expect(geometry.dateTextAlign).toBe("right");
+    expect(geometry.dateItemsAlign).toBe("flex-end");
     expect(geometry.profileAfterDateText).toBeGreaterThan(0);
   };
 

@@ -1863,6 +1863,12 @@ if (exists("_pages/cv.md")) {
   const intro = renderer.split('<header class="post-header cv-intro">')[1]?.split("</header>")[0] || "";
   const contactRule =
     css.match(/\.cv-page\[data-cv-template="europass-minimal"\] :is\(#cv-document, \.cv-preview-paper-body\) \.cv-contact \{([^}]*)\}/)?.[1] || "";
+  const dateRuleMatches = [
+    ...css.matchAll(
+      /\.cv-page\[data-cv-template="europass-minimal"\] :is\(#cv-document, \.cv-preview-paper-body\) \.cv-entry-heading \.cv-meta \{([^}]*)\}/g
+    ),
+  ];
+  const dateRule = dateRuleMatches.at(-1)?.[1] || "";
   if (
     !intro.includes('<div class="cv-intro-content">') ||
     !intro.includes('<nav class="cv-contact"') ||
@@ -1871,21 +1877,28 @@ if (exists("_pages/cv.md")) {
     !script.includes('controls.font.value = "stix-two-text";') ||
     !css.includes('--cv-font-stack: "STIX Two Text", Georgia, "Times New Roman", serif;') ||
     !css.includes('.cv-page[data-cv-template="europass-minimal"][data-cv-preview="reading"] .cv-intro {\n  padding-right: 0;\n}') ||
-    !css.includes("width: 111.111111%;") ||
-    !css.includes("width: 105.555556%;") ||
-    !css.includes("grid-template-columns: minmax(0, 27.052632%) minmax(0, 1fr) !important;") ||
+    !css.includes("--cv-date-column: var(--cv-paper-date-column, 20%);") ||
     !css.includes("--cv-intro-inset: calc(var(--cv-date-column) + var(--cv-column-gap));") ||
-    !css.includes("--cv-intro-inset: calc(25.7% + var(--cv-column-gap));") ||
+    !css.includes("grid-template-columns: minmax(0, var(--cv-date-column)) minmax(0, 1fr);") ||
+    !css.includes("margin-left: calc(var(--cv-date-column) + var(--cv-column-gap));") ||
     !css.includes("width: calc(100% - var(--cv-intro-inset));") ||
     !css.includes("margin-left: var(--cv-intro-inset);") ||
     !css.includes("margin: 0.65rem 0 0 var(--cv-intro-inset);") ||
     !css.includes("text-align: left;") ||
-    !css.includes("text-align: left !important;") ||
     !css.includes("text-align: justify;") ||
     !css.includes("text-align-last: left;") ||
     !css.includes("justify-content: flex-start;") ||
     !contactRule.includes("margin-left: var(--cv-intro-inset);") ||
     contactRule.includes("margin: 0 0 0 var(--cv-intro-inset);") ||
+    !dateRule.includes("align-items: flex-end;") ||
+    !dateRule.includes("text-align: right !important;") ||
+    !renderer.includes('id="cv-content-boundary"') ||
+    !renderer.includes('id="cv-content-boundary-value"') ||
+    !script.includes('const contentBoundaryStorageKey = "cv-content-boundary-v1";') ||
+    !script.includes('boundaryInput.disabled = controls.template.value !== "europass-minimal";') ||
+    !script.includes('boundaryInput.addEventListener("input"') ||
+    !script.includes('root.style.setProperty("--cv-paper-date-column", width + "%");') ||
+    css.includes("--cv-print-margin-left") ||
     !script.includes('stored === "Dec 2027 (expected)"') ||
     !renderer.includes('id="cv-date-position-toggle"') ||
     !renderer.includes('id="cv-date-position-panel"') ||
@@ -1897,7 +1910,7 @@ if (exists("_pages/cv.md")) {
     !css.includes("transform: translateX(var(--cv-date-horizontal-offset, 0mm));")
   ) {
     failures.push(
-      "Academic Europass Minimal must use STIX Two Text, left-aligned name and links, a justified introduction, and an adjustable date gutter."
+      "Academic Europass Minimal must align its header with the entry column, right-align dates, justify the introduction, and expose independent date and text-column position controls."
     );
   }
 }
