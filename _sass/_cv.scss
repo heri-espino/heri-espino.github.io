@@ -3567,8 +3567,12 @@
    margins, but align its name, contact links and research paragraph with the
    main text column, immediately to the right of the date/location gutter. */
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-intro {
-  --cv-intro-inset: calc(var(--cv-date-column) + var(--cv-column-gap));
   text-align: left;
+}
+/* The source document and paginated paper clone have different horizontal
+   geometry; scope their inset variables separately to preserve both layouts. */
+.cv-page[data-cv-template="europass-minimal"] #cv-document .cv-intro {
+  --cv-intro-inset: calc(var(--cv-date-column) + var(--cv-column-gap));
 }
 .cv-page[data-cv-template="europass-minimal"] :is(#cv-document, .cv-preview-paper-body) .cv-intro h1.post-title {
   width: calc(100% - var(--cv-intro-inset));
