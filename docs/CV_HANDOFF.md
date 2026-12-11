@@ -1999,3 +1999,11 @@ Letter, and native print, including the retained contact-link top margin.
 The owner clarified that the intended movable boundary is the red alignment axis in the screenshot, not the physical page edge. The **Text column position** slider under Print content and layout sets the paper date-column width from 15–32%, default 20%. It moves the name, contact links, justified introduction, section headings, entry text, and skills values together. Dates and locations remain right-aligned in the first column, with the independent date offset still available.
 
 All paper elements now use the same containing width and the same date-column percentage plus column gap. The physical margins follow the original Page margins preset; there is no separate physical left-margin override. The slider is saved in browser-local storage under `cv-content-boundary-v1` and reset to 20%. Other templates and reading view remain unchanged. Regression coverage checks the column movement, shared alignment, A4/Letter and native print, persistence, reset, and unchanged physical margins.
+
+## 2026-12-11 — Shared position, individual entry order, and degree defaults
+
+Both position controls now move the right-hand text boundary and right-aligned date column together, using a shared calculated grid track. The fine-tune offset applies in reading and paper layouts; the percentage slider remains paper-specific. Physical margins are unchanged.
+
+The individual-entry panel supports drag handles and up/down buttons within each section. The original record nodes are reordered so reading, paper preview and PDF share the same order. Chronological modes retain date sorting; moving entries selects grouped mode. The order persists under `cv-entry-order-v1` and Reset options restores the authored sequence. New or renamed records not present in storage are appended in source order.
+
+Published degree dates: Data Science Dec 2022 — Dec 2026; Actuarial Science Aug 2021 — May 2025. The existing linked scholarship end-date behavior is preserved. Old published defaults migrate to the new dates, while other manual overrides remain intact. Browser tests cover dates, movement, ordering, filtering, print and reset.

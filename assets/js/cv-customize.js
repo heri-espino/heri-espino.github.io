@@ -268,7 +268,10 @@
             // Preserve deliberate, nondefault overrides (such as Jun 2027).
             const legacyDefault =
               stored === "Dec 2026 (expected)" || (input.dataset.cvGraduationInput === "data-science" && stored === "Dec 2027 (expected)");
-            input.value = storageKey === graduationStorageKey && legacyDefault ? input.defaultValue : stored;
+            const previousPublishedDefault =
+              (storageKey === graduationStorageKey && input.dataset.cvGraduationInput === "actuarial-science" && stored === "Dec 2026") ||
+              (storageKey === graduationStartStorageKey && input.dataset.cvGraduationStartInput === "data-science" && stored === "Aug 2021");
+            input.value = (storageKey === graduationStorageKey && legacyDefault) || previousPublishedDefault ? input.defaultValue : stored;
           }
         }
       }
@@ -298,7 +301,7 @@
   };
 
   // The date-gutter offset is a browser-local presentation preference.
-  // It moves only the date/location metadata block in Academic Europass Minimal.
+  // Fine-tune the shared date/text boundary in Academic Europass Minimal.
   const dateOffsetStorageKey = "cv-date-horizontal-offset-v1";
   const syncDateOffset = () => {
     const requested = Number(dateOffsetInput.value);
@@ -331,9 +334,49 @@
   };
   restoreDateOffset();
 
-  // Build checkboxes from existing Jekyll-rendered entries; do not duplicate data.
-  // Checkbox changes affect both grouped and chronological views.
+  // Entry order is browser-local and scoped to each canonical section.
+  const entryOrderStorageKey = "cv-entry-order-v1";
   const entryControls = new Map();
+  const entryGroups = new Map();
+  let savedEntryOrder = {};
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(entryOrderStorageKey) || "{}");
+    if (saved && typeof saved === "object" && !Array.isArray(saved)) savedEntryOrder = saved;
+  } catch (_error) {
+    // Invalid or unavailable storage leaves the authored order intact.
+  }
+  let draggedEntry = null;
+  const syncEntryOrder = (section) => {
+    const state = entryGroups.get(section);
+    state.order.forEach((item, index) => {
+      item.element.parentElement.appendChild(item.element);
+      const control = entryControls.get(item);
+      state.group.appendChild(control.row);
+      control.up.disabled = index === 0;
+      control.down.disabled = index === state.order.length - 1;
+    });
+  };
+  const saveEntryOrder = () => {
+    try {
+      const values = Object.fromEntries(
+        Array.from(entryGroups, ([section, state]) => [section.dataset.cvSection, state.order.map((item) => item.orderKey)])
+      );
+      window.localStorage.setItem(entryOrderStorageKey, JSON.stringify(values));
+    } catch (_error) {
+      // Reordering still works in this session.
+    }
+  };
+  const moveEntry = (item, index) => {
+    const state = entryGroups.get(item.section);
+    const from = state.order.indexOf(item);
+    if (index < 0 || index >= state.order.length || from === index) return;
+    state.order.splice(from, 1);
+    state.order.splice(index, 0, item);
+    syncEntryOrder(item.section);
+    saveEntryOrder();
+    controls.order.value = "sections";
+    render();
+  };
   sections.forEach((section) => {
     const groupEntries = entries.filter((item) => item.section === section);
     if (!groupEntries.length) return;
@@ -342,7 +385,18 @@
     const legend = document.createElement("legend");
     legend.textContent = section.dataset.cvTitle;
     group.appendChild(legend);
+    const occurrences = new Map();
     groupEntries.forEach((item) => {
+      const count = (occurrences.get(item.label) || 0) + 1;
+      occurrences.set(item.label, count);
+      item.orderKey = JSON.stringify([item.label, count]);
+      const row = document.createElement("div");
+      row.className = "cv-entry-order-item";
+      const handle = document.createElement("span");
+      handle.className = "cv-section-drag-indicator";
+      handle.textContent = "⠿";
+      handle.draggable = true;
+      handle.setAttribute("aria-hidden", "true");
       const label = document.createElement("label");
       label.className = "cv-entry-option";
       const checkbox = document.createElement("input");
@@ -352,14 +406,66 @@
       const title = document.createElement("span");
       title.textContent = item.label;
       label.append(checkbox, title);
-      group.appendChild(label);
-      entryControls.set(item, { checkbox, label, group });
+      const actions = document.createElement("div");
+      actions.className = "cv-section-order-actions";
+      const makeMoveButton = (direction, symbol, delta) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = symbol;
+        button.dataset.cvEntryMove = direction;
+        button.setAttribute("aria-label", "Move " + item.label + " " + direction);
+        button.addEventListener("click", () => {
+          moveEntry(item, entryGroups.get(section).order.indexOf(item) + delta);
+        });
+        return button;
+      };
+      const up = makeMoveButton("up", "↑", -1);
+      const down = makeMoveButton("down", "↓", 1);
+      actions.append(up, down);
+      row.append(handle, label, actions);
+      group.appendChild(row);
+      entryControls.set(item, { checkbox, label, group, row, up, down });
       checkbox.addEventListener("change", () => {
         item.included = checkbox.checked;
         render();
       });
+      handle.addEventListener("dragstart", (event) => {
+        draggedEntry = item;
+        row.classList.add("is-dragging");
+        event.dataTransfer.effectAllowed = "move";
+        event.dataTransfer.setData("text/plain", item.orderKey);
+      });
+      handle.addEventListener("dragend", () => {
+        draggedEntry = null;
+        row.classList.remove("is-dragging");
+      });
+      row.addEventListener("dragover", (event) => {
+        if (!draggedEntry || draggedEntry.section !== section || draggedEntry === item) return;
+        event.preventDefault();
+        event.dataTransfer.dropEffect = "move";
+      });
+      row.addEventListener("drop", (event) => {
+        if (!draggedEntry || draggedEntry.section !== section || draggedEntry === item) return;
+        event.preventDefault();
+        const order = entryGroups.get(section).order;
+        const bounds = row.getBoundingClientRect();
+        const after = event.clientY > bounds.top + bounds.height / 2;
+        const from = order.indexOf(draggedEntry);
+        let target = order.indexOf(item) + (after ? 1 : 0);
+        if (from < target) target -= 1;
+        const moved = draggedEntry;
+        draggedEntry = null;
+        entryControls.get(moved).row.classList.remove("is-dragging");
+        moveEntry(moved, target);
+      });
     });
+    const saved = savedEntryOrder[section.dataset.cvSection];
+    const byKey = new Map(groupEntries.map((item) => [item.orderKey, item]));
+    const restored = Array.isArray(saved) ? [...new Set(saved)].filter((key) => byKey.has(key)).map((key) => byKey.get(key)) : [];
+    const order = [...restored, ...groupEntries.filter((item) => !restored.includes(item))];
+    entryGroups.set(section, { group, original: groupEntries, order });
     entryOptions.appendChild(group);
+    syncEntryOrder(section);
   });
 
   // Only whitelisted values can alter @page. Never insert arbitrary user strings into CSS.
@@ -1017,10 +1123,10 @@
   entrySearch.addEventListener("input", () => {
     const query = entrySearch.value.trim().toLocaleLowerCase();
     for (const [item, control] of entryControls) {
-      control.label.hidden = !(item.label.toLocaleLowerCase().includes(query) || item.section.dataset.cvTitle.toLocaleLowerCase().includes(query));
+      control.row.hidden = !(item.label.toLocaleLowerCase().includes(query) || item.section.dataset.cvTitle.toLocaleLowerCase().includes(query));
     }
     for (const group of entryOptions.querySelectorAll("fieldset")) {
-      group.hidden = !Array.from(group.querySelectorAll(".cv-entry-option")).some((label) => !label.hidden);
+      group.hidden = !Array.from(group.querySelectorAll(".cv-entry-order-item")).some((row) => !row.hidden);
     }
   });
   const setAllEntries = (included) => {
@@ -1078,7 +1184,12 @@
     shortSkills = false;
     controls.order.value = "sections";
     customSectionIds = null;
+    for (const [section, state] of entryGroups) {
+      state.order = [...state.original];
+      syncEntryOrder(section);
+    }
     try {
+      window.localStorage.removeItem(entryOrderStorageKey);
       window.localStorage.removeItem(sectionOrderStorageKey);
     } catch (_error) {
       /* Storage disabled. */
