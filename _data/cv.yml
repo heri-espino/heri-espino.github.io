@@ -1009,15 +1009,13 @@ cv:
         role: "Course"
         organization: "DataCamp"
         date: "Nov 2025"
-        credential: "30e121f2a320b4a1682ccb67a51ab77173042a09"
         url: "https://www.datacamp.com/completed/statement-of-accomplishment/course/30e121f2a320b4a1682ccb67a51ab77173042a09"
         highlights:
           - "PyTorch: trained CNNs and RNNs with backpropagation and model evaluation."
       - name: "Introduction to Deep Learning with PyTorch"
-        date: "Date not recorded"
+        date: "Nov 2025"
         role: "Course"
         organization: "DataCamp"
-        credential: "9c159fb3b2c68ff7af623165fbf22414496b18d7"
         url: "https://www.datacamp.com/completed/statement-of-accomplishment/course/9c159fb3b2c68ff7af623165fbf22414496b18d7"
         highlights:
           - "PyTorch: built neural networks using tensors, loss functions and training loops."
@@ -1025,7 +1023,6 @@ cv:
         role: "Course"
         organization: "DataCamp"
         date: "Nov 2025"
-        credential: "fe0968fbf0b0e02fe69c2a46168bde207561edaf"
         url: "https://www.datacamp.com/completed/statement-of-accomplishment/course/fe0968fbf0b0e02fe69c2a46168bde207561edaf"
         highlights:
           - "Speech processing: extracted acoustic features and modeled language in Python."
