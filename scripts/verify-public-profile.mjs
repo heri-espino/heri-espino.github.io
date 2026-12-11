@@ -38,8 +38,8 @@ assert.equal(catalog.person.public_profile, "https://heri-espino.github.io/about
 assert(catalog.person.education.length === 2, "Degree programs must come from public CV");
 assert.deepEqual(
   catalog.person.education.map((e) => e.date_display),
-  ["Aug 2021 — Dec 2026", "Aug 2021 — Dec 2026"],
-  "Both published degree dates must reflect December 2026 completion"
+  ["Dec 2022 — Dec 2026", "Aug 2021 — May 2025"],
+  "Published degree dates must match the owner-selected enrollment and completion dates"
 );
 assert(catalog.person.research_interests.length >= 5);
 
@@ -128,7 +128,8 @@ assert(
   "All three leading honours must show Puebla, Mexico"
 );
 assert.equal((awards.match(/data-cv-scholarship-key="/g) || []).length, 2, "Scholarships must be linked to degree editor");
-assert.equal((awards.match(/class="cv-date">Aug 2021 — Dec 2026<\/span>/g) || []).length, 2, "Both default scholarship dates must match");
+assert(firstHonours[1].includes('class="cv-date">Aug 2021 — May 2025</span>'), "Actuarial scholarship must match its degree completion");
+assert(firstHonours[2].includes('class="cv-date">Aug 2021 — Dec 2026</span>'), "Data Science scholarship must match its degree completion");
 const competitionRecords = [...cvSection("selected-extracurricular-activities").matchAll(/<article\b[\s\S]*?<\/article>/g)].map((match) => match[0]);
 for (const [title, date] of [
   ["William Lowell Putnam Mathematical Competition", "Dec 2024, Dec 2025"],

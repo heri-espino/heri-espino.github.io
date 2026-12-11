@@ -1623,12 +1623,15 @@ test("CV date offset moves both dates and text together in reading, paper previe
   await page.locator("#cv-template").selectOption("europass-minimal");
   await expect(slider).toBeEnabled();
   const measure = (selector) =>
-    page.locator(selector).first().evaluate((body) => {
-      const entry = body.querySelector("[data-cv-record]");
-      const text = entry.querySelector(".cv-entry-heading > div").getBoundingClientRect().left;
-      const date = entry.querySelector(".cv-meta").getBoundingClientRect().right;
-      return { text, date, gap: text - date };
-    });
+    page
+      .locator(selector)
+      .first()
+      .evaluate((body) => {
+        const entry = body.querySelector("[data-cv-record]");
+        const text = entry.querySelector(".cv-entry-heading > div").getBoundingClientRect().left;
+        const date = entry.querySelector(".cv-meta").getBoundingClientRect().right;
+        return { text, date, gap: text - date };
+      });
   const setOffset = (value) =>
     slider.evaluate((element, offset) => {
       element.value = offset;
