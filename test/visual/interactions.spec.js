@@ -1680,7 +1680,7 @@ test("CV individual entry order survives preview, native print, reload and reset
   await expect(rows.first()).toContainText("Actuarial Science");
   await rows.first().locator("input").uncheck();
   await page.locator("#cv-preview").click();
-  const paper = page.locator('#cv-paged-preview [data-cv-section="education"] [data-cv-record] h3');
+  const paper = page.locator("#cv-paged-preview [data-cv-graduation-key] h3");
   await expect(paper).toHaveCount(1);
   await rows.first().locator("input").check();
   await expect(paper).toHaveText([...original].reverse());
