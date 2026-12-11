@@ -1946,26 +1946,34 @@ test("CV honours separate both scholarships and the inaugural Mexican Putnam sel
   await expect(cv.locator('[data-cv-section="education"]')).not.toContainText("Scholarship");
   const awards = cv.locator('[data-cv-section="awards"]');
   await expect(awards.locator("summary [role=heading]")).toHaveText("Honours and Awards");
-  await expect(awards.locator("[data-cv-record]")).toHaveCount(7);
+  await expect(awards.locator("[data-cv-record]")).toHaveCount(8);
   const scholarships = awards.locator("[data-cv-record]").filter({ hasText: "Academic Scholarship" });
   await expect(scholarships).toHaveCount(2);
   await expect(scholarships.locator(".cv-date")).toHaveText(["Aug 2021 — May 2025", "Aug 2021 — Dec 2026"]);
   await expect(scholarships.filter({ hasText: "Actuarial Science" })).toContainText("40%");
   await expect(scholarships.filter({ hasText: "Data Science" })).toContainText("40%");
-  const putnam = awards.locator("[data-cv-record]").filter({ hasText: "Inaugural Mexican Cohort" });
-  await expect(putnam).toContainText("top 10 Putnam representatives in 2024 and 2025");
-  await expect(putnam.locator(".cv-highlights li")).toHaveCount(1);
-  await expect(putnam.locator(".cv-date")).toHaveText("Dec 2024, Dec 2025");
-  await expect(putnam.locator(".cv-location")).toHaveText("Puebla, Mexico");
+  const putnam = awards.locator("[data-cv-record]").filter({ hasText: "William Lowell Putnam Mathematical Competition" });
+  await expect(putnam).toHaveCount(2);
+  await expect(putnam.nth(0)).toContainText("top 10 Putnam representatives in 2024.");
+  await expect(putnam.nth(1)).toContainText("top 10 Putnam representatives in 2025.");
+  await expect(putnam.nth(1)).not.toContainText("Inaugural Mexican Cohort");
+  await expect(putnam.locator(".cv-highlights li")).toHaveCount(2);
+  await expect(putnam.locator(".cv-date")).toHaveText(["Dec 2024", "Dec 2025"]);
+  await expect(putnam.locator(".cv-location")).toHaveText(["Puebla, Mexico", "Puebla, Mexico"]);
+  await expect(putnam.locator('a[href*="maa.org/news/"]')).toHaveCount(0);
   await expect(scholarships.locator(".cv-location")).toHaveText(["Puebla, Mexico", "Puebla, Mexico"]);
   const leading = awards.locator("[data-cv-record]");
   await expect(leading.nth(0)).toContainText("Inaugural Mexican Cohort");
-  await expect(leading.nth(1)).toContainText("Actuarial Science");
-  await expect(leading.nth(2)).toContainText("Data Science");
+  await expect(leading.nth(1)).toContainText("Selected Representative");
+  await expect(leading.nth(2)).toContainText("Actuarial Science");
+  await expect(leading.nth(3)).toContainText("Data Science");
   await expect(cv.locator('[data-cv-section="selected-extracurricular-activities"]')).toContainText("2025");
   await page.locator("#cv-panel-toggle").click();
   await page.locator("#cv-preview").click();
   await expect(page.locator("#cv-paged-preview")).toContainText("Inaugural Mexican Cohort");
+  const printedPutnam = page.locator("#cv-paged-preview [data-cv-record]").filter({ hasText: "Selected Representative" });
+  await expect(printedPutnam.locator(".cv-date")).toHaveText(["Dec 2024", "Dec 2025"]);
+  await expect(printedPutnam.locator('a[href*="maa.org/news/"]')).toHaveCount(0);
   await expect(page.locator("#cv-paged-preview .cv-entry-role").filter({ hasText: "Academic Scholarship" })).toHaveCount(2);
 });
 
@@ -2115,7 +2123,7 @@ test("CV mathematics competitions display official titles instead of generic sub
   ];
   const check = async (container) => {
     for (const [title, date] of records) {
-      // Putnam is intentionally listed once as an honour and once as a competition activity.
+      // Putnam has two selection honours and one competition activity.
       // Restrict this assertion to the Competitor activity rather than counting both CV sections.
       const record = container.locator("[data-cv-record]").filter({ hasText: title }).filter({ hasText: "Competitor" });
       await expect(record).toHaveCount(1);
