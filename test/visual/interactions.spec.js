@@ -1772,7 +1772,12 @@ test("CV Europass Minimal aligns its header with the entry column and right-alig
       const leftMargin = paperBox.left + parseFloat(style.borderLeftWidth) + parseFloat(style.paddingLeft);
       const rightMargin = paperBox.right - parseFloat(style.borderRightWidth) - parseFloat(style.paddingRight);
       const header = node.getBoundingClientRect();
-      const profile = node.querySelector(".cv-research-profile").getBoundingClientRect();
+      const profileNode = node.querySelector(".cv-research-profile");
+      const profile = profileNode.getBoundingClientRect();
+      const profileStyle = getComputedStyle(profileNode);
+      const introStyle = getComputedStyle(node);
+      const entryNode = body.querySelector(".cv-entry");
+      const entry = entryNode.getBoundingClientRect();
       const metaNode = body.querySelector(".cv-entry .cv-meta");
       const meta = metaNode.getBoundingClientRect();
       const metadataTextRight = Array.from(metaNode.querySelectorAll(".cv-date, .cv-location, .cv-credential")).reduce((right, element) => {
@@ -1793,13 +1798,20 @@ test("CV Europass Minimal aligns its header with the entry column and right-alig
         dateItemsAlign: metaStyle.alignItems,
         contentAlignment: main.left - heading.left,
         profileToMain: profile.left - main.left,
+        profileMarginLeft: profileStyle.marginLeft,
+        introInset: introStyle.getPropertyValue("--cv-intro-inset").trim(),
+        profileLeft: profile.left,
+        mainLeft: main.left,
+        entryLeft: entry.left,
+        entryWidth: entry.width,
+        paperBodyWidth: body.getBoundingClientRect().width,
         nameToProfile: name.left - profile.left,
         contactToProfile: contact.left - profile.left,
         profileAfterDateText: profile.left - metadataTextRight,
       };
     });
     for (const key of ["headerLeft", "headerRight", "dateRightAlignment", "contentAlignment", "profileToMain", "nameToProfile", "contactToProfile"]) {
-      expect(Math.abs(geometry[key]), key).toBeLessThan(3);
+      expect(Math.abs(geometry[key]), `${key}: ${JSON.stringify(geometry)}`).toBeLessThan(3);
     }
     expect(geometry.dateTextAlign).toBe("right");
     expect(geometry.dateItemsAlign).toBe("flex-end");
