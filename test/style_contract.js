@@ -1803,7 +1803,10 @@ if (exists("_pages/cv.md")) {
     (awards.match(/role: "Academic Scholarship"/g) || []).length !== 2 ||
     (awards.match(/Tuition scholarship: 40%\./g) || []).length !== 2 ||
     !awards.includes("Inaugural Mexican Cohort") ||
-    !awards.includes("top 10 Putnam representatives in 2024 and 2025")
+    !awards.includes("top 10 Putnam representatives in 2024.") ||
+    !awards.includes("top 10 Putnam representatives in 2025.") ||
+    (awards.match(/role: "Selected Representative"/g) || []).length !== 2 ||
+    awards.includes("MAA · Mexico pilot (2024)")
   ) {
     failures.push("Education scholarships must be separate honours, with the Putnam selection also under Awards.");
   }

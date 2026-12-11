@@ -430,13 +430,18 @@ cv:
     Awards:
       - name: "William Lowell Putnam Mathematical Competition — Inaugural Mexican Cohort"
         role: "Selected Representative"
-        date: "Dec 2024, Dec 2025"
+        date: "Dec 2024"
         organization: "Universidad de las Américas Puebla · Mathematical Association of America"
         location: "Puebla, Mexico"
-        links:
-          - { label: "MAA · Mexico pilot (2024)", url: "https://maa.org/news/results-of-the-85th-william-lowell-putnam-mathematical-competition/" }
         highlights:
-          - "University selection: among UDLAP's top 10 Putnam representatives in 2024 and 2025."
+          - "University selection: among UDLAP's top 10 Putnam representatives in 2024."
+      - name: "William Lowell Putnam Mathematical Competition"
+        role: "Selected Representative"
+        date: "Dec 2025"
+        organization: "Universidad de las Américas Puebla · Mathematical Association of America"
+        location: "Puebla, Mexico"
+        highlights:
+          - "University selection: among UDLAP's top 10 Putnam representatives in 2025."
       - name: "Actuarial Science"
         role: "Academic Scholarship"
         date: "Aug 2021 — May 2025"

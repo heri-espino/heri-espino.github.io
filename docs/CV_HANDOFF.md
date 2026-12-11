@@ -2011,3 +2011,7 @@ Published degree dates: Data Science Dec 2022 — Dec 2026; Actuarial Science Au
 ## 2026-12-11 — DataCamp credential display
 
 The owner confirmed Nov 2025 for all three DataCamp courses and requested removal of their printed credential IDs. The CV entries omit the credential field, retain certificate links and descriptions, and match the independent-course catalog dates. Catalog verification IDs remain available as metadata; the credentials page does not display them. Source and browser regressions guard the revised dates and absent visible IDs.
+
+## 2026-12-11 — Separate Putnam selection honours
+
+The owner requested two separate Selected Representative honours for December 2024 and December 2025, without the displayed MAA event link. Retain the inaugural cohort suffix only for 2024 and a year-specific university selection bullet for each. Both honours retain the institution names and Puebla location, followed by the two scholarship records. The separate competition activity and its official links remain unchanged. Source, rendered-profile and browser checks enforce the split and absence of honour links.
