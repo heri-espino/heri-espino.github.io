@@ -2015,3 +2015,7 @@ The owner confirmed Nov 2025 for all three DataCamp courses and requested remova
 ## 2026-12-11 — Separate Putnam selection honours
 
 The owner requested two separate Selected Representative honours for December 2024 and December 2025, without the displayed MAA event link. Retain the inaugural cohort suffix only for 2024 and a year-specific university selection bullet for each. Both honours retain the institution names and Puebla location, followed by the two scholarship records. The separate competition activity and its official links remain unchanged. Source, rendered-profile and browser checks enforce the split and absence of honour links.
+
+## TrendEstimation software DOI (2026-12-11)
+
+The owner supplied `10.5281/zenodo.25036047` for the `trendestimation/trendestimation` software repository. The Programming Experience entry in `_data/cv.yml` now includes a Zenodo link via the DOI resolver alongside the existing GitHub and Portfolio links. Do not infer a specific release version; independent resolution was unavailable in this session.
