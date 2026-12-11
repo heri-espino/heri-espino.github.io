@@ -3660,14 +3660,14 @@
   accent-color: var(--cv-accent);
 }
 
-/* The paper-body and entry rows use slightly different containing blocks.
-   This midpoint inset aligns the intro's text edge with the rendered entry
-   column in both A4 and Letter paper preview/native print. */
+/* The paper clone's entry content sits 0.625rem inside the shared 23%
+   gutter. Apply that same paper-specific inset to the intro so its text edge
+   tracks the entry column at desktop and mobile preview scales. */
 .cv-page[data-cv-template="europass-minimal"] .cv-preview-paper-body .cv-intro {
   width: 111.111111%;
   max-width: none;
   margin-left: -5.555556%;
-  --cv-intro-inset: calc(24.35% + var(--cv-column-gap) + 0.625rem);
+  --cv-intro-inset: calc(23% + var(--cv-column-gap) + 0.625rem);
 }
 
 /* Reach the physical left margin with the date gutter without moving the main
