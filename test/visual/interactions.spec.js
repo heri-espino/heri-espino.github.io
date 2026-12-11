@@ -90,8 +90,14 @@ test("CV uses the same eight concise research bullets in reading, paper and prin
   await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
   const professional = page.locator('#cv-document [data-cv-section="professional-experience"]');
   const experiences = professional.locator("[data-cv-record]");
-  await expect(experiences).toHaveCount(5);
-  await expect(experiences.filter({ hasText: "Mathematics Learning Center" }).locator(".cv-entry-role")).toHaveText("Lead Research Data Scientist");
+  await expect(experiences).toHaveCount(6);
+  const expectCenterRoles = async (root) => {
+    const centerRoles = root.locator("[data-cv-record]").filter({ hasText: "Mathematics Learning Center" });
+    await expect(centerRoles).toHaveCount(2);
+    await expect(centerRoles.locator(".cv-entry-role")).toHaveText(["Lead Research Data Scientist", "Research Data Scientist"]);
+    await expect(centerRoles.locator(".cv-date")).toHaveText(["Aug 2026 — Present", "Aug 2025 — Jul 2026"]);
+  };
+  await expectCenterRoles(professional);
   const independent = experiences.first();
   await expect(independent).toContainText("Independent Researcher");
   await expect(independent).toContainText("Scientific Software Developer");
@@ -118,11 +124,13 @@ test("CV uses the same eight concise research bullets in reading, paper and prin
   await page.locator("#cv-panel-toggle").click();
   await page.locator("#cv-preview").click();
   const paper = page.locator("#cv-paged-preview");
+  await expectCenterRoles(paper);
   const paperEntry = paper.locator("[data-cv-record]").filter({ hasText: "Independent Researcher" }).first();
   await expect(paperEntry.locator(".cv-highlights li")).toHaveText(expected);
   await page.emulateMedia({ media: "print" });
   await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
   await expect(page.locator("#cv-document")).toBeHidden();
+  await expectCenterRoles(paper);
   const printEntry = paper.locator("[data-cv-record]").filter({ hasText: "Independent Researcher" }).first();
   await expect(printEntry.locator(".cv-highlights li")).toHaveText(expected);
   await page.emulateMedia({ media: "screen" });
