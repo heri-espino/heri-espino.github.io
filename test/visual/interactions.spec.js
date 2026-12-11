@@ -2130,3 +2130,24 @@ test("CV mathematics competitions display official titles instead of generic sub
   // preview root rather than relying on source-only data-cv-section metadata.
   await check(page.locator("#cv-paged-preview"));
 });
+
+test("CV DataCamp courses show November 2025 without credential IDs in reading and paper", async ({ page }) => {
+  await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
+  const check = async (root) => {
+    for (const title of [
+      "Intermediate Deep Learning with PyTorch",
+      "Introduction to Deep Learning with PyTorch",
+      "Spoken Language Processing in Python",
+    ]) {
+      const record = root.locator("[data-cv-record]").filter({ hasText: title });
+      await expect(record).toHaveCount(1);
+      await expect(record.locator(".cv-date")).toHaveText("Nov 2025");
+      await expect(record.locator(".cv-credential")).toHaveCount(0);
+      await expect(record.locator('a[href*="datacamp.com/completed/"]')).toHaveCount(1);
+    }
+  };
+  await check(page.locator("#cv-document"));
+  await page.locator("#cv-panel-toggle").click();
+  await page.locator("#cv-preview").click();
+  await check(page.locator("#cv-paged-preview"));
+});

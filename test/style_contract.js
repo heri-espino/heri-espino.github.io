@@ -784,10 +784,6 @@ if (exists("_pages/cv.md")) {
   ) {
     failures.push("CV must omit standalone explanatory research rows while retaining real names and sources.");
   }
-  const metadataExceptions = ['date: "Date not recorded"'];
-  if (!metadataExceptions.every((phrase) => cvSources.includes(phrase))) {
-    failures.push("Unknown credential/library dates must remain explicitly distinguished from verified dates.");
-  }
 
   const credentialSource = read("_data/credentials.yml");
   const creds = cvSources.split("    Credentials:")[1]?.split("    Languages:")[0] || "";
@@ -827,6 +823,12 @@ if (exists("_pages/cv.md")) {
     const [, name] = match;
     const description = match[0].match(/^        description: "([^"]+)"$/m)?.[1];
     const cvBlock = cvByName.get(name) || "";
+    if (
+      match[0].includes('issuer: "DataCamp"') &&
+      (!match[0].includes('issued: "Nov 2025"') || !cvBlock.includes('date: "Nov 2025"') || /^        credential:/m.test(cvBlock))
+    ) {
+      failures.push("DataCamp courses must show Nov 2025 without a displayed credential ID: " + name);
+    }
     if (
       !description ||
       description.length > 94 ||

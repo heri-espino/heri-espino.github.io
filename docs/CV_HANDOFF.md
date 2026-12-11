@@ -2007,3 +2007,7 @@ Both position controls now move the right-hand text boundary and right-aligned d
 The individual-entry panel supports drag handles and up/down buttons within each section. The original record nodes are reordered so reading, paper preview and PDF share the same order. Chronological modes retain date sorting; moving entries selects grouped mode. The order persists under `cv-entry-order-v1` and Reset options restores the authored sequence. New or renamed records not present in storage are appended in source order.
 
 Published degree dates: Data Science Dec 2022 — Dec 2026; Actuarial Science Aug 2021 — May 2025. The existing linked scholarship end-date behavior is preserved. Old published defaults migrate to the new dates, while other manual overrides remain intact. Browser tests cover dates, movement, ordering, filtering, print and reset.
+
+## 2026-12-11 — DataCamp credential display
+
+The owner confirmed Nov 2025 for all three DataCamp courses and requested removal of their printed credential IDs. The CV entries omit the credential field, retain certificate links and descriptions, and match the independent-course catalog dates. Catalog verification IDs remain available as metadata; the credentials page does not display them. Source and browser regressions guard the revised dates and absent visible IDs.
