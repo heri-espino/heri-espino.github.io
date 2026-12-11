@@ -1880,8 +1880,12 @@ if (exists("_pages/cv.md")) {
     !css.includes("width: 111.111111%;") ||
     !css.includes("width: 105.555556%;") ||
     !css.includes("grid-template-columns: minmax(0, 27.052632%) minmax(0, 1fr) !important;") ||
-    !css.match(/\.cv-page\[data-cv-template="europass-minimal"\] #cv-document \.cv-intro \{[^}]*--cv-intro-inset: calc\(var\(--cv-date-column\) \+ var\(--cv-column-gap\)\);/s) ||
-    !css.match(/\.cv-page\[data-cv-template="europass-minimal"\] \.cv-preview-paper-body \.cv-intro \{[^}]*--cv-intro-inset: calc\(25\.7% \+ var\(--cv-column-gap\) \+ 1\.25rem\);/s) ||
+    !css.match(
+      /\.cv-page\[data-cv-template="europass-minimal"\] #cv-document \.cv-intro \{[^}]*--cv-intro-inset: calc\(var\(--cv-date-column\) \+ var\(--cv-column-gap\)\);/s
+    ) ||
+    !css.match(
+      /\.cv-page\[data-cv-template="europass-minimal"\] \.cv-preview-paper-body \.cv-intro \{[^}]*--cv-intro-inset: calc\(25\.7% \+ var\(--cv-column-gap\) \+ 1\.25rem\);/s
+    ) ||
     !css.includes("width: calc(100% - var(--cv-intro-inset));") ||
     !css.includes("margin-left: var(--cv-intro-inset);") ||
     !css.includes("margin: 0.65rem 0 0 var(--cv-intro-inset);") ||
