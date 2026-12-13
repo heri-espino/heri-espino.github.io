@@ -26,7 +26,7 @@ const pdfs = {
 };
 const expectedSubmitted = 4;
 const expectedPublished = 3;
-const expectedDrafts = 4;
+const expectedDrafts = 5;
 const expectedInternalResearch = 4;
 const hiddenSlugs = new Set(["smoothness-integrated-trend-distances", "dynamic-forecast-optimal-smoothness", "smoothness-indexed-pls-python"]);
 const hiddenRoutes = [
@@ -78,6 +78,20 @@ const actualSubmitted = countCards(submitted);
 const actualDrafts = countCards(drafts);
 const published = section("published-technical-articles");
 const actualPublished = countCards(published);
+const maxcutRoute = "/papers/hyperplane-sweep-rounding-max-cut.html";
+const maxcutPdf = "papers/hyperplane-sweep-rounding-max-cut.pdf";
+const maxcutImage = "assets/img/portfolio/maxcut-six-evaluations-mean.png";
+if (!drafts.includes(maxcutRoute) || submitted.includes(maxcutRoute) || published.includes(maxcutRoute)) {
+  errors.push("Max-Cut working manuscript must appear only in the working-drafts archive.");
+}
+if (!fs.existsSync(path.join(site, "papers", "hyperplane-sweep-rounding-max-cut.html")) || !drafts.includes("/" + maxcutImage)) {
+  errors.push("Max-Cut working manuscript detail or original convergence figure missing.");
+}
+for (const location of [path.resolve(maxcutPdf), path.join(site, maxcutPdf)]) {
+  if (!fs.existsSync(location) || createHash("sha256").update(fs.readFileSync(location)).digest("hex") !== "60ebaf338db4ec4b2a46039a67b271d16bf330c02700a2ebc686d7701888ee67") {
+    errors.push("Max-Cut manuscript PDF missing or changed: " + location);
+  }
+}
 const articlePagePath = path.join(site, "articles", "abaquant-finanzas-matematicas.html");
 const articleImg = "assets/img/portfolio/abaquant-la-catarina-article.avif";
 const articleLink = "/articles/abaquant-finanzas-matematicas.html";

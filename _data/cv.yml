@@ -180,6 +180,18 @@ cv:
           - "Spectral methods: derived exact SVD-based penalized least-squares selection."
           - "Statistical computing: derived CV derivatives and characterized nonconvexity."
 
+      - name: "Hyperplane sweep rounding for the maximum cut problem"
+        role: "Author"
+        organization: "Working manuscript"
+        date: "Dec 2026"
+        links:
+          - { label: Portfolio, url: "https://heri-espino.github.io/papers/hyperplane-sweep-rounding-max-cut.html" }
+          - { label: PDF, url: "https://heri-espino.github.io/papers/hyperplane-sweep-rounding-max-cut.pdf" }
+          - { label: GitHub, url: "https://github.com/heri-espino/maxkcut/tree/a331a3a1713723b7c408d1d15bbaa09675dc09ef/papers/applied-soft-computing" }
+        highlights:
+          - "Combinatorial optimization: developed event-driven Max-Cut rounding."
+          - "Computational experiments: compared six methods on 71 G-set graphs."
+
     Completed Research:
       - name: Stepping-Stone Volume Validation
         role: "Research Software Developer"

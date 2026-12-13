@@ -16,7 +16,9 @@ nav_order: 2
 {% assign other_papers = items | where_exp: "item", "item.url != '/papers/unit-region-factorization.html' and item.url != '/papers/stepping-stone.html' and item.url != '/papers/activation-patching-effects-add-up.html'" %}
 {% assign other_papers = other_papers | where_exp: "item", "item.url != '/papers/posterior-integration-volatility-wti-asian-options.html'" %}
 {% assign other_papers = other_papers | where_exp: "item", "item.url != '/papers/spectral-algorithms-pls-selection.html'" %}
-{% assign notebook_and_lecture_drafts = other_papers | where: "archive_group", "research_notes" %}
+{% assign working_manuscripts = other_papers | where: "archive_group", "working_manuscripts" %}
+{% assign research_notes = other_papers | where: "archive_group", "research_notes" %}
+{% assign notebook_and_lecture_drafts = working_manuscripts | concat: research_notes %}
 {% assign internal_research_papers = other_papers | where: "archive_group", "internal_research" %}
 {% assign journal_publications = items | where: "publication_stage", "published" %}
 {% assign technical_articles = site.pages | where: "portfolio_type", "article" | sort: "importance" %}
@@ -61,8 +63,8 @@ nav_order: 2
     <div class="papers-archive-heading">
       <div>
         <p class="portfolio-kicker">03 / Working drafts and learning materials</p>
-        <h2 id="working-drafts-title">Research Notes, Lectures &amp; Tutorials <span class="papers-archive-count">({{ notebook_and_lecture_drafts.size }})</span></h2>
-        <p>Exploratory handwritten notes, in-progress mathematical exposition, an Isomap lecture, and a Max-Cut tutorial. These four documents are not submitted journal manuscripts.</p>
+        <h2 id="working-drafts-title">Working Manuscripts, Research Notes, Lectures &amp; Tutorials <span class="papers-archive-count">({{ notebook_and_lecture_drafts.size }})</span></h2>
+        <p>Working manuscripts without confirmed submission status, exploratory handwritten notes, mathematical exposition, an Isomap lecture, and a Max-Cut tutorial.</p>
       </div>
     </div>
     <div class="portfolio-grid" data-portfolio-group data-view="list">
