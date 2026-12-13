@@ -145,7 +145,7 @@ test("Papers separates unsubmitted research notes from internal research studies
   expect(await sections.evaluateAll((nodes) => nodes.map((n) => n.id))).toEqual(ids);
   const drafts = page.locator("#working-drafts");
   const internal = page.locator("#internal-research-papers");
-  await expect(drafts.locator(".portfolio-card")).toHaveCount(4);
+  await expect(drafts.locator(".portfolio-card")).toHaveCount(5);
   await expect(internal.locator(".portfolio-card")).toHaveCount(4);
   for (const href of [
     "/al-folio/papers/handwritten-trend-estimation-notes.html",
@@ -752,7 +752,7 @@ test("CV preserves legacy saved manuscript-section order after renaming", async 
   expect(restored).toEqual(reversed);
   expect(restored).not.toContain("submitted-manuscripts");
   const manuscripts = page.locator('#cv-sections [data-cv-section="manuscripts"]');
-  await expect(manuscripts.locator("[data-cv-record]")).toHaveCount(5);
+  await expect(manuscripts.locator("[data-cv-record]")).toHaveCount(6);
 });
 
 test("CV section order can be changed, survives reload, and resets to source order", async ({ page }) => {
@@ -794,7 +794,7 @@ test("CV defaults to Modern Minimal with right-hand settings and the requested r
   const submitted = page.locator('#cv-sections [data-cv-section="manuscripts"]');
   const completed = page.locator('#cv-sections [data-cv-section="completed-research"]');
   const working = page.locator('#cv-sections [data-cv-section="working-drafts-notes"]');
-  await expect(submitted.locator("[data-cv-record]")).toHaveCount(5);
+  await expect(submitted.locator("[data-cv-record]")).toHaveCount(6);
   const manuscriptOrder = await submitted.locator("[data-cv-record] .cv-entry-name").allTextContents();
   expect(manuscriptOrder[0]).toContain("Stepping–Stone diversion neighborhoods");
   expect(manuscriptOrder[1]).toContain("Unit-Region Factorization");
@@ -2168,4 +2168,19 @@ test("CV DataCamp courses show November 2025 without credential IDs in reading a
   await page.locator("#cv-panel-toggle").click();
   await page.locator("#cv-preview").click();
   await check(page.locator("#cv-paged-preview"));
+});
+
+test("Max-Cut working manuscript appears in Papers and CV without asserting submission", async ({ page }) => {
+  await page.goto("/al-folio/papers/", { waitUntil: "networkidle" });
+  const card = page.locator("#working-drafts .portfolio-card").filter({ hasText: "Hyperplane sweep rounding for the maximum cut problem" });
+  await expect(card).toHaveCount(1);
+  await expect(card).toContainText("Working Manuscript");
+  await card.locator("h3 a").click();
+  await expect(page.locator('.portfolio-actions a[href="/al-folio/papers/hyperplane-sweep-rounding-max-cut.pdf"]')).toHaveCount(1);
+  await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
+  const entry = page.locator('#cv-document [data-cv-section="manuscripts"] [data-cv-record]').filter({
+    hasText: "Hyperplane sweep rounding for the maximum cut problem",
+  });
+  await expect(entry).toHaveCount(1);
+  await expect(entry).toContainText("Working manuscript");
 });

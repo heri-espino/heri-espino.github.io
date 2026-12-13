@@ -115,6 +115,12 @@ for (const [index, role, date] of [
 }
 const manuscripts = cvSection("manuscripts");
 assert(
+  manuscripts.includes("Hyperplane sweep rounding for the maximum cut problem") &&
+    manuscripts.includes("Working manuscript") &&
+    manuscripts.includes("hyperplane-sweep-rounding-max-cut.pdf"),
+  "Max-Cut working manuscript missing from CV"
+);
+assert(
   manuscripts.includes("Spectral algorithms for smoothness-indexed penalized least-squares selection") &&
     manuscripts.includes("Computational Statistics") &&
     manuscripts.includes("Dec 2026") &&
