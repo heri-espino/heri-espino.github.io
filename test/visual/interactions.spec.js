@@ -204,7 +204,7 @@ test("Elsevier journal publication remains in CV Manuscripts with concise DOI an
   await expect(cvJournal.locator(".cv-links a")).toHaveCount(2);
   await expect(cvJournal.locator('.cv-links a[href="' + doiUrl + '"]')).toHaveText("DOI: " + doi);
   await expect(cvJournal.locator('.cv-links a[href="https://heri-espino.github.io/papers/stepping-stone.html"]')).toHaveText("Portfolio");
-  await expect(source.locator("[data-cv-record]")).toHaveCount(5);
+  await expect(source.locator("[data-cv-record]")).toHaveCount(6);
   await expect(page.locator('#cv-document [data-cv-section="published-articles-technical-writing"]')).not.toContainText(
     "Stepping–Stone diversion neighborhoods"
   );
