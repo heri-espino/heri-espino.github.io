@@ -103,7 +103,7 @@ test("CV uses the same eight concise research bullets in reading, paper and prin
   await expect(independent).toContainText("Scientific Software Developer");
   const expected = [
     "Areas: Stochastic/computational geometry, ML interpretability, quant finance.",
-    "Publication: Elsevier Computational Geometry; four other journal submissions.",
+    "Publication: Elsevier Computational Geometry; five other journal submissions.",
     "Ongoing: TrendEstimation (penalized least squares) and Max-Cut/Max-k-Cut SDP.",
     "Software: Built AbaQuant; co-maintained ProximityGraphs and SDP workflows.",
     "Tooling: Docling Math (PDF processing) and AwesomeFigures (visualization).",
@@ -145,7 +145,7 @@ test("Papers separates unsubmitted research notes from internal research studies
   expect(await sections.evaluateAll((nodes) => nodes.map((n) => n.id))).toEqual(ids);
   const drafts = page.locator("#working-drafts");
   const internal = page.locator("#internal-research-papers");
-  await expect(drafts.locator(".portfolio-card")).toHaveCount(5);
+  await expect(drafts.locator(".portfolio-card")).toHaveCount(4);
   await expect(internal.locator(".portfolio-card")).toHaveCount(4);
   for (const href of [
     "/al-folio/papers/handwritten-trend-estimation-notes.html",
@@ -165,7 +165,7 @@ test("Papers separates unsubmitted research notes from internal research studies
     await expect(internal.locator(`a[href="${href}"]`).first()).toHaveCount(1);
     await expect(drafts.locator(`a[href="${href}"]`)).toHaveCount(0);
   }
-  await expect(page.locator("#submitted-manuscripts .portfolio-card")).toHaveCount(4);
+  await expect(page.locator("#submitted-manuscripts .portfolio-card")).toHaveCount(5);
   await expect(page.locator("#published-technical-articles .portfolio-card")).toHaveCount(3);
 });
 
@@ -2170,11 +2170,12 @@ test("CV DataCamp courses show November 2025 without credential IDs in reading a
   await check(page.locator("#cv-paged-preview"));
 });
 
-test("Max-Cut working manuscript appears in Papers and CV without asserting submission", async ({ page }) => {
+test("Max-Cut first-author manuscript appears in Papers and CV under review", async ({ page }) => {
   await page.goto("/al-folio/papers/", { waitUntil: "networkidle" });
-  const card = page.locator("#working-drafts .portfolio-card").filter({ hasText: "Hyperplane sweep rounding for the maximum cut problem" });
+  const card = page.locator("#submitted-manuscripts .portfolio-card").filter({ hasText: "Hyperplane sweep rounding for the maximum cut problem" });
   await expect(card).toHaveCount(1);
-  await expect(card).toContainText("Working Manuscript");
+  await expect(card).toContainText("Under Review");
+  await expect(card).toContainText("Applied Soft Computing");
   await card.locator("h3 a").click();
   await expect(page.locator('.portfolio-actions a[href="/al-folio/papers/hyperplane-sweep-rounding-max-cut.pdf"]')).toHaveCount(1);
   await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
@@ -2182,5 +2183,8 @@ test("Max-Cut working manuscript appears in Papers and CV without asserting subm
     hasText: "Hyperplane sweep rounding for the maximum cut problem",
   });
   await expect(entry).toHaveCount(1);
-  await expect(entry).toContainText("Working manuscript");
+  await expect(entry).toContainText("First Author");
+  await expect(entry).toContainText("Applied Soft Computing");
+  await expect(entry).toContainText("Under Review");
+  await expect(entry.locator(".cv-date")).toHaveText("Dec 2026");
 });

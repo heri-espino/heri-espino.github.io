@@ -2,13 +2,12 @@
 layout: portfolio-item
 permalink: /papers/hyperplane-sweep-rounding-max-cut.html
 portfolio_type: paper
-archive_group: working_manuscripts
 importance: 37
-card_kind: "Working manuscript"
+card_kind: "Submitted manuscript"
 title: "Hyperplane sweep rounding for the maximum cut problem"
 card_title: "Hyperplane sweep rounding for the maximum cut problem"
-label: "Working Manuscript"
-status: "Working manuscript · Submission status not confirmed"
+label: Under Review
+status: "Elsevier · Applied Soft Computing · Under Review"
 display_date: "Dec 2026"
 summary: "Develops objective-aware hyperplane rounding on fixed Max-Cut semidefinite embeddings. An exact event-driven search over a great semicircle is combined with random, centroid-guided, and synchronous parallel direction selection."
 framing: "Paired experiments compare six rounding methods on all 71 G-set graphs with 30 starts per graph. Parallel batch widths 32 and 96 attain graph-equal mean terminal reference quality of 95.825% and 95.952%, respectively, under different direction budgets. Reference quality is not a certified approximation ratio; larger-network and equal-time validation remain pending."
@@ -26,7 +25,9 @@ contributions:
   - "Evaluates six rounding methods in 12,780 paired G-set trajectories, distinguishing search quality from resource use."
 ---
 
-**Document type:** Working research manuscript, December 2026. Submission and review status have not been confirmed; no acceptance or publication is claimed.
+**Journal:** _Applied Soft Computing_ (Elsevier). Under review as of December 2026, as reported by the author; not accepted or published.
+
+**First author:** Heriberto Espino-Montelongo. The full author list has not been provided.
 
 The author-supplied blinded PDF retains all 20 numbered article pages. The separate highlights page has been omitted, with the anonymous byline retained.
 
