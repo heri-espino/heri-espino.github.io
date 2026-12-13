@@ -88,7 +88,10 @@ if (!fs.existsSync(path.join(site, "papers", "hyperplane-sweep-rounding-max-cut.
   errors.push("Max-Cut working manuscript detail or original convergence figure missing.");
 }
 for (const location of [path.resolve(maxcutPdf), path.join(site, maxcutPdf)]) {
-  if (!fs.existsSync(location) || createHash("sha256").update(fs.readFileSync(location)).digest("hex") !== "60ebaf338db4ec4b2a46039a67b271d16bf330c02700a2ebc686d7701888ee67") {
+  if (
+    !fs.existsSync(location) ||
+    createHash("sha256").update(fs.readFileSync(location)).digest("hex") !== "60ebaf338db4ec4b2a46039a67b271d16bf330c02700a2ebc686d7701888ee67"
+  ) {
     errors.push("Max-Cut manuscript PDF missing or changed: " + location);
   }
 }
