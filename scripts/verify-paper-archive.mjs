@@ -24,9 +24,9 @@ const pdfs = {
   "componentwise-knn-isomap-lecture": "EspinoMontelongo-2026-Componentwise_Isomap.pdf",
   "maxcut-sdp-eva-clustering-tutorial": "EspinoMontelongo-2026-MaxCut_SDP_EVA.pdf",
 };
-const expectedSubmitted = 4;
+const expectedSubmitted = 5;
 const expectedPublished = 3;
-const expectedDrafts = 5;
+const expectedDrafts = 4;
 const expectedInternalResearch = 4;
 const hiddenSlugs = new Set(["smoothness-integrated-trend-distances", "dynamic-forecast-optimal-smoothness", "smoothness-indexed-pls-python"]);
 const hiddenRoutes = [
@@ -81,11 +81,17 @@ const actualPublished = countCards(published);
 const maxcutRoute = "/papers/hyperplane-sweep-rounding-max-cut.html";
 const maxcutPdf = "papers/hyperplane-sweep-rounding-max-cut.pdf";
 const maxcutImage = "assets/img/portfolio/maxcut-six-evaluations-mean.png";
-if (!drafts.includes(maxcutRoute) || submitted.includes(maxcutRoute) || published.includes(maxcutRoute)) {
-  errors.push("Max-Cut working manuscript must appear only in the working-drafts archive.");
+if (
+  !submitted.includes(maxcutRoute) ||
+  drafts.includes(maxcutRoute) ||
+  published.includes(maxcutRoute) ||
+  !submitted.includes("Applied Soft Computing") ||
+  !submitted.includes("Under Review")
+) {
+  errors.push("Max-Cut manuscript must appear only among submitted manuscripts with its review status.");
 }
-if (!fs.existsSync(path.join(site, "papers", "hyperplane-sweep-rounding-max-cut.html")) || !drafts.includes("/" + maxcutImage)) {
-  errors.push("Max-Cut working manuscript detail or original convergence figure missing.");
+if (!fs.existsSync(path.join(site, "papers", "hyperplane-sweep-rounding-max-cut.html")) || !submitted.includes("/" + maxcutImage)) {
+  errors.push("Max-Cut manuscript detail or original convergence figure missing.");
 }
 for (const location of [path.resolve(maxcutPdf), path.join(site, maxcutPdf)]) {
   if (
