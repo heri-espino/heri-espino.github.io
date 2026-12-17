@@ -790,7 +790,7 @@ cv:
       - {
           name: "Programming Languages",
           values: "Python, Julia, C++, C, R, Java, SQL, VBA, Mosel",
-          short_values: "Python, Julia, C++, C, R, Java, SQL, VBA, Mosel",
+          short_values: "Python, Julia, C++, C, R, Java, SQL, VBA, Mosel, Lean, Rust, .NET",
         }
       - {
           name: "Office & Productivity",
