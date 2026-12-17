@@ -789,8 +789,8 @@ cv:
     Technical Skills:
       - {
           name: "Programming Languages",
-          values: "Python, Julia, C++, C, R, Java, SQL, VBA, Mosel",
-          short_values: "Python, Julia, C++, C, R, Java, SQL, VBA, Mosel, Lean, Rust, .NET",
+          values: "Python, Julia, C++, C, R, Java, SQL, VBA, Mosel, Lean, Rust",
+          short_values: "Python, Julia, C++, C, R, Java, SQL, VBA, Mosel, Lean, Rust",
         }
       - {
           name: "Office & Productivity",
@@ -834,8 +834,8 @@ cv:
         }
       - {
           name: "Development & Systems",
-          values: "Git, GitHub, GitHub Actions, GitLab, Bitbucket, Docker, Docker Compose, Jupyter, Google Colab, RStudio, uv, Conda, Visual Studio Code, Vim, WSL2, Linux (Arch/Ubuntu), macOS, Windows 11, Bash, Zsh, PowerShell",
-          short_values: "Git, GitHub, GitHub Actions, GitLab, Bitbucket, Docker, Docker Compose, Jupyter, Google Colab, RStudio, uv, Conda, Visual Studio Code, Vim, WSL2, Linux (Arch/Ubuntu), macOS, Windows 11, Bash, Zsh, PowerShell",
+          values: "Git, GitHub, GitHub Actions, GitLab, Bitbucket, Docker, Docker Compose, Jupyter, Google Colab, RStudio, uv, Conda, Visual Studio Code, Vim, WSL2, Linux (Arch/Ubuntu), macOS, Windows 11, Bash, Zsh, PowerShell, .NET",
+          short_values: "Git, GitHub, GitHub Actions, GitLab, Bitbucket, Docker, Docker Compose, Jupyter, Google Colab, RStudio, uv, Conda, Visual Studio Code, Vim, WSL2, Linux (Arch/Ubuntu), macOS, Windows 11, Bash, Zsh, PowerShell, .NET",
         }
       - {
           name: "Software Engineering",
