@@ -776,11 +776,11 @@ test("CV section order can be changed, survives reload, and resets to source ord
   expect(await page.evaluate(() => localStorage.getItem("cv-section-order-v3"))).toBeNull();
 });
 
-test("CV defaults to Modern Minimal with right-hand settings and the requested research order", async ({ page }) => {
+test("CV defaults to Europass Minimal with right-hand settings and the requested research order", async ({ page }) => {
   await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
   const cv = page.locator("#cv-page");
-  await expect(cv).toHaveAttribute("data-cv-template", "minimal");
-  await expect(page.locator("#cv-template")).toHaveValue("minimal");
+  await expect(cv).toHaveAttribute("data-cv-template", "europass-minimal");
+  await expect(page.locator("#cv-template")).toHaveValue("europass-minimal");
 
   const sections = await page.locator("#cv-sections > [data-cv-section]").evaluateAll((nodes) => nodes.map((node) => node.dataset.cvSection));
   const professional = sections.indexOf("professional-experience");
@@ -826,7 +826,7 @@ test("CV defaults to Modern Minimal with right-hand settings and the requested r
   await page.locator("#cv-panel-toggle").click();
   await page.locator("#cv-template").selectOption("harvard");
   await page.locator("#cv-reset").click();
-  await expect(cv).toHaveAttribute("data-cv-template", "minimal");
+  await expect(cv).toHaveAttribute("data-cv-template", "europass-minimal");
   await page.locator("#cv-preview").click();
   await expect(page.locator("#cv-paged-preview")).toContainText("Stepping-Stone Volume Validation");
   await expect(page.locator("#cv-paged-preview")).toContainText("Smoothness-Integrated Trend Distances");

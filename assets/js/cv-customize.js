@@ -1214,7 +1214,7 @@
     } catch (_error) {
       /* Storage disabled. */
     }
-    controls.template.value = "minimal";
+    controls.template.value = "europass-minimal";
     boundaryInput.value = String(defaultContentBoundary);
     dateOffsetInput.value = "0";
     datePositionPanel.hidden = true;

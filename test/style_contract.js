@@ -364,16 +364,16 @@ if (exists("_pages/cv.md")) {
   if (!cvStyles.includes(".cv-page .cv-section-order-item") || !cvStyles.includes(".cv-page #cv-sections .cv-details > summary")) {
     failures.push("CV sortable section controls and disclosures must remain styled.");
   }
-  // Default presentation is Modern Minimal, with the settings chevron on
+  // Default presentation is Academic Europass Minimal, with the settings chevron on
   // the right side of the owner's name and no persistent sidebar.
   if (
-    !cvRendererNormalized.includes('data-cv-template="minimal" data-cv-font="site"') ||
-    !cvRendererNormalized.includes('<option value="minimal" selected>Modern minimal</option>') ||
-    !cvScript.includes('controls.template.value = "minimal";') ||
+    !cvRendererNormalized.includes('data-cv-template="europass-minimal" data-cv-font="site"') ||
+    !cvRendererNormalized.includes('<option value="europass-minimal" selected>Europass Minimal · academic</option>') ||
+    !cvScript.includes('controls.template.value = "europass-minimal";') ||
     !cvScriptNormalized.includes('chevron.classList.toggle("fa-chevron-left", !open)') ||
     !cvScriptNormalized.includes('chevron.classList.toggle("fa-chevron-right", open)')
   ) {
-    failures.push("Modern Minimal must be the initial and reset view, with a right-side toggle.");
+    failures.push("Academic Europass Minimal must be the initial and reset view, with a right-side toggle.");
   }
   // Independent scientific research is a genuine source-linked role, not a
   // fabricated university appointment. Keep the five library names in the
@@ -1089,13 +1089,15 @@ if (exists("_pages/cv.md")) {
   const researchCount = [...manuscriptResearchGroup.matchAll(/^      - name: /gm)].length;
   const completedCount = [...completedResearchGroup.matchAll(/^      - name: /gm)].length;
   const draftCount = [...researchDraftGroup.matchAll(/^      - name: /gm)].length;
-  if (researchCount !== 6 || completedCount !== 6 || draftCount !== 7) {
+  if (researchCount !== 6 || completedCount !== 8 || draftCount !== 7) {
     failures.push(
-      "CV Manuscripts must contain one published Elsevier journal article and five pending manuscripts, alongside six completed outputs and seven working drafts."
+      "CV Manuscripts must contain one published Elsevier journal article and five pending manuscripts, alongside eight completed outputs and seven working drafts."
     );
   }
   const completedTitles = [
     "Stepping-Stone Volume Validation",
+    "TrendEstimation — Spectral Methods for Smoothing Parameter Selection",
+    "Activation-Patching Effects Reproducibility",
     "Student Engagement and Adaptation",
     "Instructor Grade Heterogeneity",
     "Support Persistence After Incentives",
@@ -1662,6 +1664,8 @@ if (exists("_pages/cv.md")) {
     !source.includes("https://zenodo.org/records/23432463") ||
     !source.includes("https://doi.org/10.5281/zenodo.21291269") ||
     !source.includes("https://doi.org/10.5281/zenodo.25036047") ||
+    !source.includes("https://doi.org/10.5281/zenodo.25615000") ||
+    !source.includes("https://doi.org/10.5281/zenodo.25614999") ||
     !renderer.includes('class="cv-zenodo-mark"') ||
     !renderer.includes("if link.doi") ||
     !/\{\{\s*-?\s*link\.doi\s*\|\s*escape\s*-?\s*\}\}/.test(renderer) ||
@@ -1672,14 +1676,14 @@ if (exists("_pages/cv.md")) {
   }
   const zenodoLinks = source.split("\n").filter((line) => /url: "https:\/\/(?:zenodo\.org\/records\/|doi\.org\/10\.5281\/zenodo\.)/.test(line));
   if (
-    zenodoLinks.length !== 5 ||
+    zenodoLinks.length !== 8 ||
     zenodoLinks.some((line) => {
       const record = line.match(/(?:zenodo\.org\/records\/|zenodo\.)(\d+)/);
       const doi = line.match(/doi: "10\.5281\/zenodo\.(\d+)"/);
       return !record || !doi || record[1] !== doi[1];
     })
   ) {
-    failures.push("All five Zenodo CV resources must display the DOI matching their linked record.");
+    failures.push("All eight Zenodo CV resources must display the DOI matching their linked record.");
   }
   if (
     !source.includes("LaTeX/Beamer, Marp, Markdown") ||

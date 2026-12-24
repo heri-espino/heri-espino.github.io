@@ -82,12 +82,20 @@ cv:
         organization: Actinver
         organization_url: https://actinver.com/es-MX/home
         location: Mexico City, Mexico
-        date: Jun 2025 — Dec 2025
+        date: Sep 2025 — Dec 2025
         highlights:
           - "Quant research: backtested sentiment-based portfolios with walk-forward splits."
           - "Data engineering: built Dockerized Airflow ETL into PostgreSQL for arbitrary tickers."
-          - "Information retrieval: scraped and normalized news items per ticker."
-
+      - name: Intern
+        role: "Intern"
+        subtitle: "Global Equity"
+        organization: Actinver
+        organization_url: https://actinver.com/es-MX/home
+        location: Mexico City, Mexico
+        date: Jun 2025 — Aug 2025
+        highlights:
+          - "Team coordination: coordinated five people across data retrieval, management, and experiments."
+          - "Data management: prepared market data and valuation multiples for index construction."
       - name: Academic Assistant — Linear Algebra
         role: "Academic Assistant"
         subtitle: "Linear Algebra Course"
@@ -98,7 +106,6 @@ cv:
         highlights:
           - "Slides: authored full-course LaTeX Beamer decks on systems of linear equations."
           - "Topics: vector spaces, linear transformations, eigenvalues, and complex numbers."
-          - "Teaching: presented the slides, incorporated feedback, and revised materials."
       - name: Analyst — Digital Marketing & Analytics
         role: "Analyst"
         subtitle: "Digital Marketing & Analytics"
@@ -108,7 +115,6 @@ cv:
         highlights:
           - "Local analytics: configured and maintained a Google Business Profile."
           - "Geospatial listings: verified Google Maps and Waze presence."
-          - "Web development: created the business's websites."
 
     Manuscripts:
       - name: Geometry and Volume of Stepping-Stone Diversion Neighborhoods in Euclidean Spaces of Arbitrary Dimension
@@ -129,7 +135,6 @@ cv:
         subtitle: "Unit-Region Factorization for Empty-Region Proximity Graphs"
         organization: "Elsevier · Discrete Applied Mathematics · Under Review"
         date: Jun 2026
-        location: Puebla, Mexico
         links:
           - { label: Portfolio, url: "https://heri-espino.github.io/papers/unit-region-factorization.html" }
           - { label: PDF, url: "https://heri-espino.github.io/papers/espino_2026_unit-region-factorization.pdf" }
@@ -142,7 +147,6 @@ cv:
         role: "Author"
         date: Oct 2026
         organization: "Springer Nature · SN Computer Science · Under Review"
-        location: "Puebla, Mexico"
         links:
           - { label: Manuscript, url: "https://heri-espino.github.io/papers/activation-patching-effects-add-up.html" }
           - { label: PDF, url: "https://heri-espino.github.io/papers/espino_2026_activation-patching-effects-add-up.pdf" }
@@ -156,7 +160,6 @@ cv:
         organization: "Wiley · The Journal of Futures Markets · Submitted"
         organization_url: "https://onlinelibrary.wiley.com/journal/10969934"
         date: "Nov 2026"
-        location: Puebla, Mexico
         links:
           - { label: Portfolio, url: "https://heri-espino.github.io/papers/posterior-integration-volatility-wti-asian-options.html" }
           - { label: Manuscript PDF, url: "https://heri-espino.github.io/papers/when-does-posterior-integration-change-option-values.pdf" }
@@ -171,7 +174,6 @@ cv:
         role: "First Author"
         organization: "Elsevier · Computational Statistics & Data Analysis · Under Review"
         date: "Dec 2026"
-        location: Puebla, Mexico
         links:
           - { label: Portfolio, url: "https://heri-espino.github.io/papers/spectral-algorithms-pls-selection.html" }
           - { label: PDF, url: "https://heri-espino.github.io/papers/espino_2026_spectral-algorithms-pls-selection.pdf" }
@@ -202,6 +204,25 @@ cv:
           - { label: GitHub, url: "https://github.com/heri-espino/Stepping-Stone-Volume-Constants" }
         highlights:
           - "Numerical validation: checked Stepping–Stone volumes using Monte Carlo and quadrature."
+      - name: TrendEstimation — Spectral Methods for Smoothing Parameter Selection
+        role: "Research Software Developer"
+        date: "Dec 2026"
+        links:
+          - { label: Zenodo · All versions, url: "https://doi.org/10.5281/zenodo.25614999", doi: "10.5281/zenodo.25614999" }
+          - { label: Project, url: "https://heri-espino.github.io/projects/trendestimation.html" }
+          - { label: GitHub, url: "https://github.com/trendestimation/trendestimation" }
+        highlights:
+          - "Numerical methods: implemented finite-difference penalized least-squares smoothing."
+          - "Model selection: compared spectral trends using CV, GCV, AICc and BIC."
+      - name: Activation-Patching Effects Reproducibility
+        role: "Research Software Developer"
+        date: "Oct 2026"
+        links:
+          - { label: Zenodo · Reproducibility, url: "https://zenodo.org/records/23432463", doi: "10.5281/zenodo.23432463" }
+          - { label: Research record, url: "https://heri-espino.github.io/papers/activation-patching-effects-add-up.html" }
+          - { label: GitHub, url: "https://github.com/heri-espino/Activation-Patching-CNN-Reproducibility" }
+        highlights:
+          - "Reproducibility: archived code, protocols and results for controlled CNN experiments."
       - name: Student Engagement and Adaptation
         role: "Study Lead"
         date: Sep 2026
@@ -238,8 +259,8 @@ cv:
         role: "Research project"
         organization: "Presented at XXIV School of Probability and Statistics · Centro de Investigación en Matemáticas"
         organization_url: "https://www.cimat.mx/"
-        date: Jan 2026 — Mar 2026
-        location: Puebla, Mexico
+        date: Mar 2026
+        location: Guanajuato, Mexico
         links:
           - { label: Portfolio, url: "https://heri-espino.github.io/projects/latent-risk-us-market.html" }
           - { label: PDF, url: "https://heri-espino.github.io/projects/espino_2026_latent-risk-us-market.pdf" }
@@ -330,7 +351,6 @@ cv:
         subtitle: "Financial Mathematics Python Library"
         organization: AbaQuant
         date: Aug 2024 — Present
-        location: Puebla, Mexico
         links:
           - { label: Documentation, url: "https://abaquant.github.io/AbaQuant/" }
           - { label: PyPI, url: "https://pypi.org/project/abaquant/" }
@@ -344,7 +364,6 @@ cv:
         subtitle: "Computational Geometry Python Library"
         organization: ProximityGraphs
         date: Aug 2025 — Present
-        location: Puebla, Mexico
         links:
           - { label: Documentation, url: "https://proximitygraphs.github.io/ProximityGraphs/" }
           - { label: GitHub, url: "https://github.com/ProximityGraphs/ProximityGraphs" }
