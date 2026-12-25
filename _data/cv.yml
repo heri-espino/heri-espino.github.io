@@ -150,7 +150,6 @@ cv:
         links:
           - { label: Manuscript, url: "https://heri-espino.github.io/papers/activation-patching-effects-add-up.html" }
           - { label: PDF, url: "https://heri-espino.github.io/papers/espino_2026_activation-patching-effects-add-up.pdf" }
-          - { label: Zenodo · Reproducibility, url: "https://zenodo.org/records/23432463", doi: "10.5281/zenodo.23432463" }
         highlights:
           - "Mechanistic interpretability: tested CNN activation-patching additivity."
           - "Experimental design: isolated logit additivity from metric-induced effects."
