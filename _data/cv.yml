@@ -106,6 +106,7 @@ cv:
         highlights:
           - "Slides: authored full-course LaTeX Beamer decks on systems of linear equations."
           - "Topics: vector spaces, linear transformations, eigenvalues, and complex numbers."
+          - "Teaching: presented the slides, incorporated feedback, and revised materials."
       - name: Analyst — Digital Marketing & Analytics
         role: "Analyst"
         subtitle: "Digital Marketing & Analytics"
@@ -147,6 +148,7 @@ cv:
         role: "Author"
         date: Oct 2026
         organization: "Springer Nature · SN Computer Science · Under Review"
+        location: "Puebla, Mexico"
         links:
           - { label: Manuscript, url: "https://heri-espino.github.io/papers/activation-patching-effects-add-up.html" }
           - { label: PDF, url: "https://heri-espino.github.io/papers/espino_2026_activation-patching-effects-add-up.pdf" }
