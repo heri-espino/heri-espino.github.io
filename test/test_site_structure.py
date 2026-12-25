@@ -14,6 +14,7 @@ class SiteStructureTests(unittest.TestCase):
         for label in ("Submitted", "Under Review", "Under Revision"):
             self.assertEqual(validator.expected_section({"title": "A new paper", "label": label}), "submitted-manuscripts")
         self.assertIsNone(validator.expected_section({"label": "Under Review", "hide_from_papers": True}))
+        self.assertIsNone(validator.expected_section({"label": "Under Review", "published": False}))
         self.assertEqual(validator.expected_section({"publication_stage": "published"}), "published-technical-articles")
         self.assertEqual(validator.expected_section({"archive_group": "research_notes"}), "working-drafts")
 

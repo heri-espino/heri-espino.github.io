@@ -101,7 +101,7 @@ def check_pdf(source, site, url, origin):
 
 
 def expected_section(record):
-    if record.get("hide_from_papers") is True:
+    if record.get("published") is False or record.get("hide_from_papers") is True:
         return None
     if record.get("portfolio_type") == "article" or record.get("publication_stage") == "published":
         return "published-technical-articles"
@@ -140,7 +140,11 @@ def verify_archive(source, site, catalog):
         route = record["permalink"]
         require(route not in seen, f"Duplicate permalink: {route}")
         seen.add(route)
-        detail = html(site, route)
+        if record.get("published") is False:
+            require(not local_path(site, route).exists() and unquote(route) not in catalog_records,
+                    f"Unpublished source was rendered or catalogued: {route}")
+            continue
+        html(site, route)
         item = catalog_records.get(unquote(route))
         require(item is not None, f"Missing catalog record: {route}")
         require(item["title"] == record["title"] and item["status"] == record["label"],
