@@ -569,7 +569,7 @@
 @media print {
   @page {
     size: A4;
-    margin: 7mm;
+    margin: 10mm;
   }
 
   body:has(.cv-page) {
@@ -1096,6 +1096,10 @@
   display: none !important;
 }
 
+.cv-page [data-cv-description-hidden="true"] .cv-highlights {
+  display: none !important;
+}
+
 .cv-page[data-cv-show-dates="false"][data-cv-show-locations="false"][data-cv-show-credentials="false"] .cv-meta {
   display: none !important;
 }
@@ -1105,12 +1109,14 @@
 }
 
 .cv-page .cv-print-options,
-.cv-page .cv-entry-picker {
+.cv-page .cv-entry-picker,
+.cv-page .cv-description-picker {
   margin-top: 0.95rem;
 }
 
 .cv-page .cv-print-options > summary,
-.cv-page .cv-entry-picker > summary {
+.cv-page .cv-entry-picker > summary,
+.cv-page .cv-description-picker > summary {
   width: fit-content;
   cursor: pointer;
   font-weight: 650;

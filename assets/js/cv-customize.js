@@ -30,6 +30,7 @@
     printUrls: document.getElementById("cv-print-urls"),
     size: document.getElementById("cv-text-size"),
     margin: document.getElementById("cv-page-margin"),
+    shortCv: document.getElementById("cv-short-cv"),
   };
   const timeline = document.getElementById("cv-timeline");
   const timelineItems = document.getElementById("cv-timeline-items");
@@ -48,6 +49,8 @@
   const entryCount = document.getElementById("cv-entry-count");
   const entrySearch = document.getElementById("cv-entry-search");
   const entryOptions = document.getElementById("cv-entry-options");
+  const descriptionPicker = document.getElementById("cv-description-picker");
+  const descriptionOptions = document.getElementById("cv-description-options");
   const allEntriesButton = document.getElementById("cv-entries-all");
   const noEntriesButton = document.getElementById("cv-entries-none");
   const toggles = Array.from(root.querySelectorAll("[data-cv-section-toggle]"));
@@ -82,6 +85,8 @@
     !entryCount ||
     !entrySearch ||
     !entryOptions ||
+    !descriptionPicker ||
+    !descriptionOptions ||
     !allEntriesButton ||
     !noEntriesButton ||
     !profileInput ||
@@ -194,8 +199,73 @@
       timestamp: parseStartDate(element.dataset.cvDate),
       included: true,
       label: element.querySelector("h3")?.textContent.trim() || "Unnamed entry",
+      descriptionKey: element.dataset.cvDescriptionKey,
+      workExperience: element.dataset.cvDescriptionWork === "true",
+      hasDescription: Boolean(element.querySelector("[data-cv-description-content]")),
     }))
   );
+
+  const shortDescriptionsStorageKey = "cv-short-descriptions-v1";
+  const describedEntriesStorageKey = "cv-described-entry-ids-v1";
+  let shortDescriptions = false;
+  let describedEntryKeys = new Set();
+  try {
+    shortDescriptions = window.localStorage.getItem(shortDescriptionsStorageKey) === "true";
+    const saved = JSON.parse(window.localStorage.getItem(describedEntriesStorageKey) || "[]");
+    if (Array.isArray(saved)) describedEntryKeys = new Set(saved.filter((key) => typeof key === "string"));
+  } catch (_error) {
+    // Invalid or unavailable storage leaves the full CV and empty overrides intact.
+  }
+  controls.shortCv.checked = shortDescriptions;
+  const descriptionControls = new Map();
+  const describedEntries = entries.filter((item) => item.hasDescription && !item.workExperience);
+  const descriptionGroups = new Map();
+  describedEntries.forEach((item) => {
+    if (!descriptionGroups.has(item.section)) descriptionGroups.set(item.section, []);
+    descriptionGroups.get(item.section).push(item);
+  });
+  descriptionGroups.forEach((groupEntries, section) => {
+    const group = document.createElement("fieldset");
+    group.className = "cv-entry-option-group";
+    const legend = document.createElement("legend");
+    legend.textContent = section.dataset.cvTitle;
+    group.appendChild(legend);
+    groupEntries.forEach((item) => {
+      const row = document.createElement("div");
+      row.className = "cv-description-option";
+      row.dataset.cvDescriptionOption = item.descriptionKey;
+      const label = document.createElement("label");
+      label.className = "cv-entry-option";
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = describedEntryKeys.has(item.descriptionKey);
+      checkbox.setAttribute("aria-label", "Keep description for " + item.label);
+      const title = document.createElement("span");
+      title.textContent = item.label;
+      label.append(checkbox, title);
+      row.appendChild(label);
+      group.appendChild(row);
+      descriptionControls.set(item.descriptionKey, checkbox);
+      checkbox.addEventListener("change", () => {
+        if (checkbox.checked) describedEntryKeys.add(item.descriptionKey);
+        else describedEntryKeys.delete(item.descriptionKey);
+        try {
+          window.localStorage.setItem(describedEntriesStorageKey, JSON.stringify([...describedEntryKeys]));
+        } catch (_error) {
+          // Selection remains active for this session when storage is unavailable.
+        }
+        render();
+      });
+    });
+    descriptionOptions.appendChild(group);
+  });
+  const syncDescriptionVisibility = () => {
+    for (const item of entries) {
+      if (!item.hasDescription) continue;
+      const visible = !shortDescriptions || item.workExperience || describedEntryKeys.has(item.descriptionKey);
+      item.element.dataset.cvDescriptionHidden = visible ? "false" : "true";
+    }
+  };
 
   // The public YAML description is the default. Only the current browser's
   // optional override changes the live source DOM and its printable clones.
@@ -303,6 +373,7 @@
   // The date-gutter offset is a browser-local presentation preference.
   // Fine-tune the shared date/text boundary in Academic Europass Minimal.
   const dateOffsetStorageKey = "cv-date-horizontal-offset-v1";
+  const defaultDateOffset = -8;
   const syncDateOffset = () => {
     const requested = Number(dateOffsetInput.value);
     const offset = Number.isFinite(requested) ? Math.max(-8, Math.min(8, Math.round(requested))) : 0;
@@ -314,7 +385,7 @@
   const restoreDateOffset = () => {
     try {
       const stored = window.localStorage.getItem(dateOffsetStorageKey);
-      const offset = stored === null ? 0 : Number(stored);
+      const offset = stored === null ? defaultDateOffset : Number(stored);
       if (Number.isInteger(offset) && offset >= -8 && offset <= 8) dateOffsetInput.value = String(offset);
     } catch (_error) {
       // Storage disabled; the in-session control remains available.
@@ -323,7 +394,7 @@
   };
   const persistDateOffset = () => {
     try {
-      if (Number(dateOffsetInput.value) === 0) {
+      if (Number(dateOffsetInput.value) === defaultDateOffset) {
         window.localStorage.removeItem(dateOffsetStorageKey);
       } else {
         window.localStorage.setItem(dateOffsetStorageKey, dateOffsetInput.value);
@@ -470,7 +541,7 @@
 
   // Only whitelisted values can alter @page. Never insert arbitrary user strings into CSS.
   const pageSizes = { a4: "A4", letter: "letter" };
-  const pageMargins = { latex: "7mm", narrow: "5mm", standard: "10mm", wide: "15mm" };
+  const pageMargins = { latex: "10mm", narrow: "8mm", standard: "13mm", wide: "19mm" };
   // One paper-column width controls the shared text boundary, not @page margins.
   const contentBoundaryStorageKey = "cv-content-boundary-v1";
   const defaultContentBoundary = 20;
@@ -1008,6 +1079,7 @@
   };
 
   const render = () => {
+    syncDescriptionVisibility();
     syncSkillView();
     const order = controls.order.value;
     root.dataset.cvTemplate = controls.template.value;
@@ -1095,8 +1167,18 @@
   };
 
   Object.entries(controls)
-    .filter(([key]) => key !== "template")
+    .filter(([key]) => key !== "template" && key !== "shortCv")
     .forEach(([, control]) => control.addEventListener("change", render));
+  controls.shortCv.addEventListener("change", () => {
+    shortDescriptions = controls.shortCv.checked;
+    try {
+      if (shortDescriptions) window.localStorage.setItem(shortDescriptionsStorageKey, "true");
+      else window.localStorage.removeItem(shortDescriptionsStorageKey);
+    } catch (_error) {
+      // Short mode remains active for this session when storage is unavailable.
+    }
+    render();
+  });
   controls.template.addEventListener("change", () => {
     // Changing templates must not change section or chronological ordering.
     // STIX Two Text is the explicit default for Academic Europass Minimal;
@@ -1182,6 +1264,18 @@
 
   resetButton.addEventListener("click", () => {
     shortSkills = false;
+    shortDescriptions = false;
+    controls.shortCv.checked = false;
+    describedEntryKeys.clear();
+    descriptionControls.forEach((checkbox) => {
+      checkbox.checked = false;
+    });
+    try {
+      window.localStorage.removeItem(shortDescriptionsStorageKey);
+      window.localStorage.removeItem(describedEntriesStorageKey);
+    } catch (_error) {
+      /* Storage disabled. */
+    }
     controls.order.value = "sections";
     customSectionIds = null;
     for (const [section, state] of entryGroups) {
@@ -1216,7 +1310,7 @@
     }
     controls.template.value = "europass-minimal";
     boundaryInput.value = String(defaultContentBoundary);
-    dateOffsetInput.value = "0";
+    dateOffsetInput.value = String(defaultDateOffset);
     datePositionPanel.hidden = true;
     datePositionToggle.setAttribute("aria-expanded", "false");
     try {

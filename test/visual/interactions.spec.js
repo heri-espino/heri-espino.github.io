@@ -832,6 +832,41 @@ test("CV defaults to Europass Minimal with right-hand settings and the requested
   await expect(page.locator("#cv-paged-preview")).toContainText("Smoothness-Integrated Trend Distances");
 });
 
+test("CV Short CV mode keeps work descriptions and selectively restores other descriptions", async ({ page }) => {
+  await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
+  await page.locator("#cv-panel-toggle").click();
+
+  const work = page.locator('#cv-document [data-cv-section="professional-experience"] [data-cv-record]').first();
+  const manuscript = page.locator('#cv-document [data-cv-section="manuscripts"] [data-cv-record]').first();
+  await expect(page.locator("#cv-short-cv")).not.toBeChecked();
+  await expect(work.locator(".cv-highlights")).toBeVisible();
+  await expect(manuscript.locator(".cv-highlights")).toBeVisible();
+
+  await page.locator("#cv-short-cv").check();
+  await expect(work.locator(".cv-highlights")).toBeVisible();
+  await expect(manuscript.locator(".cv-highlights")).toBeHidden();
+
+  await page.locator("#cv-description-picker > summary").click();
+  const manuscriptOption = page
+    .locator("#cv-description-options [data-cv-description-option]")
+    .filter({ hasText: "Geometry and Volume of Stepping-Stone" });
+  await manuscriptOption.locator("input").check();
+  await expect(manuscript.locator(".cv-highlights")).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem("cv-short-descriptions-v1"))).toBe("true");
+
+  await page.locator("#cv-preview").click();
+  const paperManuscript = page.locator('#cv-paged-preview [data-cv-section="manuscripts"] [data-cv-record]').first();
+  await expect(paperManuscript.locator(".cv-highlights")).toBeVisible();
+
+  await page.reload({ waitUntil: "networkidle" });
+  await expect(page.locator("#cv-short-cv")).toBeChecked();
+  await page.locator("#cv-panel-toggle").click();
+  await page.locator("#cv-reset").click();
+  await expect(page.locator("#cv-short-cv")).not.toBeChecked();
+  await expect(page.locator('#cv-document [data-cv-section="manuscripts"] [data-cv-record]').first().locator(".cv-highlights")).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem("cv-short-descriptions-v1"))).toBeNull();
+});
+
 test("CV sections animate on interaction but honor reduced-motion and keyboard input", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
@@ -1629,9 +1664,10 @@ test("CV date offset moves both dates and text together in reading, paper previe
   await page.locator("#cv-panel-toggle").click();
   await page.locator("#cv-date-position-toggle").click();
   const slider = page.locator("#cv-date-offset");
-  await expect(slider).toBeDisabled();
-  await page.locator("#cv-template").selectOption("europass-minimal");
   await expect(slider).toBeEnabled();
+  await expect(slider).toHaveValue("-8");
+  await expect(page.locator("#cv-date-offset-value")).toHaveText("-8 mm");
+  await expect(page.locator("#cv-page-margin")).toHaveValue("latex");
   const measure = (selector) =>
     page
       .locator(selector)
@@ -1676,7 +1712,7 @@ test("CV date offset moves both dates and text together in reading, paper previe
   await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
   await page.emulateMedia({ media: "screen" });
   await page.locator("#cv-reset").click();
-  await expect(slider).toHaveValue("0");
+  await expect(slider).toHaveValue("-8");
   expect(await page.evaluate(() => localStorage.getItem("cv-date-horizontal-offset-v1"))).toBeNull();
 });
 
