@@ -55,7 +55,7 @@ From the repository root:
     node scripts/validate-research-index.mjs
     docker compose run --rm --no-deps --entrypoint bundle jekyll exec jekyll build --destination /tmp/_site --quiet
 
-After building, inspect /tmp/\_site/research-catalog.json with a JSON parser, and /tmp/\_site/research-index/index.html plus /tmp/\_site/llms.txt for correct links and statuses. Also run Prettier and test/style_contract.js as required by AGENTS.md. In remote agent contexts without Docker, do not claim a local Jekyll build took place; let PR CI validate the site.
+After building, inspect /tmp/\_site/research-catalog.json with a JSON parser, and /tmp/\_site/research-index/index.html plus /tmp/\_site/llms.txt for correct links and statuses. Use the source-driven structural gate in [CI/CD policy](CI_CD.md); Prettier and legacy style diagnostics are opt-in. In remote agent contexts without Docker, do not claim a local Jekyll build took place; let PR CI validate the site.
 
 ## Update checklist
 

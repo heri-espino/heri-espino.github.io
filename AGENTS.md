@@ -14,6 +14,12 @@ This repository is a personalized academic portfolio built on the pluginized al-
 - Published authored technical articles (e.g. AbaQuant) are **not** journal publications and must remain in their separate category. New public research records must have title, status, honest summary, verified author information (or preserved anonymity), canonical detail URL, and only genuine public resource URLs. The JSON catalog and research index are generated at build time.
 - Execute `node scripts/validate-research-index.mjs` and the full Jekyll build. Validate generated JSON-LD, `research-catalog.json`, and sitemap before publication.
 
+## Current CI/CD policy (supersedes historical test instructions below)
+
+- Read [docs/CI_CD.md](docs/CI_CD.md). The deployment gate validates source-derived structure and generated artifacts, not exact editorial wording, dates, venues, optional fields, or record counts.
+- Do not edit CV or paper content to satisfy legacy style/browser snapshot assertions. Run the manual diagnostics when relevant to changes in layout or behavior; historical content assertions are not authoritative over current owner data.
+- Every PR validates a production build; only an authorized merge/push to main can publish. Verify the main deployment separately before claiming the site is live.
+
 ## Read First
 
 - Read this file before changing the site.

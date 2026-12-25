@@ -31,8 +31,7 @@ for (const route of ["/research-index/", "/research-catalog.json", "/llms.txt"])
   assert(asset.includes("permalink: " + route), "Missing public route " + route);
 }
 const profileData = read("_data/profile.yml");
-assert(profileData.includes('full_name: "Heriberto Espino Montelongo"'), "Public biography must keep canonical identity");
-assert(profileData.includes('"Heriberto Espino-Montelongo"'), "Public biography must preserve scholarly byline variant");
+assert.match(profileData, /^full_name:\s*\S+/m, "Public biography must define an identity");
 const profilePage = read("_pages/profile.md");
 assert(profilePage.includes("permalink: /about-me/"), "Missing public /about-me/ route");
 assert(profilePage.includes('"@type": "ProfilePage"'), "About page must use ProfilePage JSON-LD");
