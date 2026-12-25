@@ -261,6 +261,7 @@ Run the test yourself: [Google Lighthouse PageSpeed Insights](https://pagespeed.
 <!--ts-->
 
 - [Heriberto Espino Montelongo — Academic Portfolio](#heriberto-espino-montelongo--academic-portfolio)
+  - [Site validation and deployment](#site-validation-and-deployment)
   - [Upstream theme and documentation: al-folio](#upstream-theme-and-documentation-al-folio)
   - [User community](#user-community)
   - [Lighthouse PageSpeed Insights](#lighthouse-pagespeed-insights)
