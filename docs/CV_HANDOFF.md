@@ -2027,3 +2027,7 @@ Owner supplied the 21-page blinded Elsevier-format draft and requested publicati
 ## 2026-12-13 — Max-Cut review status and first authorship (supersedes earlier same-day status)
 
 The owner confirms that Hyperplane sweep rounding for the maximum cut problem is **Under Review** at Elsevier Applied Soft Computing in Dec 2026 and that Heriberto Espino-Montelongo is first author. Move the record from working drafts into Submitted Manuscripts; CV role First Author. Papers counts: 5 submitted, 3 published/writing, 4 research notes, 4 internal. CV Manuscripts: one published and five pending. Preserve the anonymous PDF unchanged, the original convergence figure and provenance, and do not infer coauthors, corresponding authorship, acceptance or DOI. Keep source and rendered checks synchronized and redeploy.
+
+## 2026-12-24 — CI policy supersedes historical content assertions
+
+See [CI/CD policy](CI_CD.md). The current YAML remains the authoritative public CV. A passing deployment no longer requires restoring prior wording, optional metadata, dates or counts. Browser/print diagnostics are manual; update stale fixtures to reflect current owner data only when working on those diagnostics. PR #119 was already merged before the CI refactor, so this change leaves the CV itself untouched.

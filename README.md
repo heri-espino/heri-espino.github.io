@@ -6,6 +6,10 @@ This customized GitHub Pages repository is the public portfolio of **Heriberto E
 
 **Important:** A submission or under-review status is not a publication or acceptance. Use the individual manuscript's status field and see [AI_DISCOVERABILITY.md](docs/AI_DISCOVERABILITY.md) and [AGENTS.md](AGENTS.md) before changing claims. The records are maintained in `_pages/papers/`, `_projects/`, and public `_data/` files, not in this README.
 
+## Site validation and deployment
+
+See [CI/CD policy](docs/CI_CD.md) for the automatic production build, local validation commands, and opt-in browser, visual, and maintenance checks.
+
 ## Upstream theme and documentation: al-folio
 
 <div align="center">

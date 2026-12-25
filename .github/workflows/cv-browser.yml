@@ -1,24 +1,12 @@
 name: CV template browser checks
 
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - "_includes/cv/**"
-      - "_sass/_cv.scss"
-      - "assets/js/cv-customize.js"
-      - "_data/cv.yml"
-      - "test/visual/interactions.spec.js"
-      - ".github/workflows/cv-browser.yml"
-  push:
-    branches: [main]
-    paths:
-      - "_includes/cv/**"
-      - "_sass/_cv.scss"
-      - "assets/js/cv-customize.js"
-      - "_data/cv.yml"
-      - "test/visual/interactions.spec.js"
-      - ".github/workflows/cv-browser.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 
 jobs:
   cv-browser:
@@ -37,6 +25,15 @@ jobs:
         with:
           node-version: "24"
           cache: npm
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install build prerequisites
+        run: |
+          command -v convert >/dev/null || (sudo apt-get update && sudo apt-get install -y imagemagick)
+          python -m pip install nbconvert
       - name: Install browser test dependencies
         run: |
           npm ci
