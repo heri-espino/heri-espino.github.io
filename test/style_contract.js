@@ -201,6 +201,9 @@ if (exists("_pages/cv.md")) {
     "cv-print-urls",
     "cv-print-options",
     "cv-entry-picker",
+    "cv-short-cv",
+    "cv-description-picker",
+    "cv-description-options",
     "cv-entry-search",
     "cv-entry-options",
     "cv-entries-all",
@@ -1484,12 +1487,13 @@ if (exists("_pages/cv.md")) {
   const js = read("assets/js/cv-customize.js");
   const css = read("_sass/_cv.scss");
   if (
-    !js.includes('const pageMargins = { latex: "7mm", narrow: "5mm", standard: "10mm", wide: "15mm" };') ||
+    !js.includes('const pageMargins = { latex: "10mm", narrow: "8mm", standard: "13mm", wide: "19mm" };') ||
+    !js.includes("const defaultDateOffset = -8;") ||
     !css.includes("body:has(.cv-page) main") ||
     !css.includes('.cv-page[data-cv-density="latex"] .cv-preview-paper-body .cv-highlights {') ||
     !css.includes('.cv-page[data-cv-density="latex"] .cv-preview-paper-body .cv-entry-list {') ||
     !css.includes("font-size: 6.5pt !important;") ||
-    !css.includes("margin: 7mm;")
+    !css.includes("margin: 10mm;")
   ) {
     failures.push("CV printed margins and preview-measurement typography must stay synchronized.");
   }

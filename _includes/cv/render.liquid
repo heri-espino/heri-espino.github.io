@@ -134,6 +134,15 @@
             Show only programming languages, software, libraries and technical tools in Skills. Your full inventory remains available.
           </p>
         </div>
+        <div class="cv-short-cv-control">
+          <label for="cv-short-cv">
+            <input type="checkbox" id="cv-short-cv" aria-describedby="cv-short-cv-help">
+            Short CV: hide descriptions outside Professional Experience
+          </label>
+          <p class="cv-tools-help" id="cv-short-cv-help">
+            Work-experience descriptions stay visible. Choose individual entries below to keep selected descriptions in the short version.
+          </p>
+        </div>
         <details class="cv-graduation-editor" id="cv-graduation-editor">
           <summary>Edit degree start and graduation dates</summary>
           <p class="cv-tools-help">
@@ -181,7 +190,7 @@
           <div class="cv-date-position-panel" id="cv-date-position-panel" hidden>
             <label for="cv-date-offset">
               Horizontal offset
-              <output id="cv-date-offset-value" for="cv-date-offset">0 mm</output>
+              <output id="cv-date-offset-value" for="cv-date-offset">-8 mm</output>
             </label>
             <input
               type="range"
@@ -189,7 +198,7 @@
               min="-8"
               max="8"
               step="1"
-              value="0"
+              value="-8"
               aria-label="Horizontal date and text column offset for Europass Minimal"
               aria-describedby="cv-date-offset-help"
               disabled
@@ -305,6 +314,11 @@
           </div>
           <div class="cv-entry-options" id="cv-entry-options"></div>
         </details>
+        <details class="cv-description-picker" id="cv-description-picker">
+          <summary>Choose descriptions to keep</summary>
+          <p class="cv-tools-help">These selections apply only in Short CV mode. Professional Experience descriptions are always retained.</p>
+          <div class="cv-entry-options" id="cv-description-options"></div>
+        </details>
         <label class="cv-print-links-option" for="cv-print-urls">
           <input type="checkbox" id="cv-print-urls"> Show full resource URLs on printed copies (clickable links are always retained)
         </label>
@@ -393,6 +407,11 @@
                           class="{% if title == 'Education' or title == 'Professional Experience' or title == 'Manuscripts' or title == 'Completed Research' or title == 'Working Drafts & Notes' or title == 'Programming Experience' %}cv-entry{% else %}cv-compact-entry{% endif %}"
                           data-cv-record
                           data-cv-date="{{ entry.date | default: '' | escape }}"
+                          data-cv-description-key="{{ title | slugify }}-{{ forloop.index0 }}"
+                          data-cv-description-section="{{ title | slugify }}"
+                          {% if title == 'Professional Experience' %}
+                            data-cv-description-work="true"
+                          {% endif %}
                           {% if title == 'Education' %}
                             data-cv-graduation-key="{{ entry.subtitle | slugify }}"
                           {% endif %}
@@ -558,7 +577,7 @@
                             </p>
                           </div>
                           {% if entry.highlights %}
-                            <ul class="cv-highlights">
+                            <ul class="cv-highlights" data-cv-description-content>
                               {% for item in entry.highlights %}
                                 <li>{{ item | escape }}</li>
                               {% endfor %}
