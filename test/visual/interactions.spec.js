@@ -1,6 +1,52 @@
 const { test, expect } = require("@playwright/test");
 const { preparePage, stabilizeVisuals } = require("./helpers");
 
+test("CV optional phone is temporary and appears in reading, paper and print", async ({ page }) => {
+  await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
+  await page.locator("#cv-panel-toggle").click();
+  const input = page.locator("#cv-phone");
+  const source = page.locator("#cv-document .cv-contact-phone");
+  const preview = page.locator("#cv-paged-preview .cv-contact-phone");
+  const number = "+1 202 555 0100";
+  await expect(input).toHaveValue("");
+  await expect(source).toBeHidden();
+  await input.fill(number);
+  await expect(source).toBeVisible();
+  await expect(source).toHaveText(number);
+  await page.locator("#cv-preview").click();
+  await expect(preview).toBeVisible();
+  await expect(preview).toHaveText(number);
+  await page.locator("#cv-template").selectOption("harvard");
+  await expect(preview).toHaveText(number);
+  await page.locator("#cv-print-options > summary").click();
+  const showContact = page.locator('[data-cv-print-toggle="contact"]');
+  await showContact.uncheck();
+  await expect(preview).toBeHidden();
+  await showContact.check();
+  await expect(preview).toBeVisible();
+  expect(
+    await page.evaluate((value) => [JSON.stringify(localStorage), JSON.stringify(sessionStorage)].some((storage) => storage.includes(value)), number)
+  ).toBe(false);
+
+  await page.emulateMedia({ media: "print" });
+  await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+  await expect(preview).toBeVisible();
+  await expect(preview).toHaveText(number);
+  await page.emulateMedia({ media: "screen" });
+  await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+  await input.fill("   ");
+  await expect(preview).toBeHidden();
+  await input.fill(number);
+  await page.locator("#cv-reset").click();
+  await expect(input).toHaveValue("");
+  await expect(source).toBeHidden();
+  await input.fill(number);
+  await page.reload({ waitUntil: "networkidle" });
+  await page.locator("#cv-panel-toggle").click();
+  await expect(input).toHaveValue("");
+  await expect(source).toBeHidden();
+});
+
 test("CV research profile connects mathematics, models and communication in print", async ({ page }) => {
   await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
   const header = page.locator("#cv-document .cv-intro");

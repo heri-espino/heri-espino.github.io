@@ -18,6 +18,7 @@ User-selected options (client-side and independent of Jekyll):
 - Template-default, Arial, Georgia, Times New Roman or Garamond-family typography.
 - A4 or US Letter and balanced/compact spacing.
 - Browser Print / Save as PDF; Reset returns the original layout.
+- Optional **Phone number** in Customize CV: blank by default, rendered in the header immediately and cloned into paper and print views. Clearing the field or resetting removes it; a reload starts blank. The number is never written to YAML, URLs, or browser storage. The header-contact visibility toggle also hides the phone.
 - Academic Europass Minimal offers an **Adjust date margin** button for the date/location gutter and a separate **Text column position** slider for the shared alignment boundary in the printable page.
 
 **Harvard-inspired** means an independent conservative academic style. It
@@ -42,7 +43,7 @@ with XeLaTeX in the agent runtime, yielding two A4 pages after tightening
 vertical page margins. Those source files are deliberately **not** copied
 to this public repository: the original CV includes a phone number and
 contains private-source formatting material. The web CV continues to use
-public contact links only.
+public contact links by default; an optional temporary number can be entered directly in the browser for a tailored printout.
 
 Education was originally reconciled to the uploaded source: Data Science expected
 Dec 2027, GPA 9.6/10; Actuarial Science expected Dec 2026.

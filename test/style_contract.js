@@ -191,6 +191,7 @@ if (exists("_pages/cv.md")) {
   if (/^published:\s*false\s*$/m.test(cvPage)) failures.push("The CV page should remain public.");
   for (const id of [
     "cv-order",
+    "cv-phone",
     "cv-template",
     "cv-font",
     "cv-paper",
@@ -444,6 +445,16 @@ if (exists("_pages/cv.md")) {
     !cvStyles.includes("@media print")
   ) {
     failures.push("The concise research motivation must appear as safe, consistent CV text in screen and PDF.");
+  }
+  if (
+    !cvRenderer.includes('class="cv-contact-phone" hidden') ||
+    !cvRendererNormalized.includes('type="tel" id="cv-phone" autocomplete="off"') ||
+    !cvScript.includes("phoneContact.textContent = number;") ||
+    !cvScript.includes("phoneContact.hidden = number.length === 0;") ||
+    !cvScript.includes('phoneInput.addEventListener("input"') ||
+    !cvScript.includes('phoneInput.value = "";')
+  ) {
+    failures.push("The optional phone must start hidden, be editable as plain text, and reset.");
   }
   // Research-profile edits are local, arbitrary plain text and must survive
   // reloading and paper/print cloning without modifying the YAML default.

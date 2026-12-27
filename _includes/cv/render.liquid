@@ -42,6 +42,11 @@
           </button>
         </div>
         <div class="cv-tools-grid">
+          <label for="cv-phone"
+            >Phone number (optional)
+            <input type="tel" id="cv-phone" autocomplete="off" maxlength="64" placeholder="+52 …" aria-describedby="cv-phone-help">
+            <span class="cv-tools-note" id="cv-phone-help">Only for this visit and your printed PDF.</span>
+          </label>
           <label for="cv-order"
             >Order
             <select id="cv-order">
@@ -347,6 +352,7 @@
           <div class="cv-intro-content">
             <nav class="cv-contact" aria-label="CV contact links">
               <a href="mailto:{{ cv.email }}">{{ cv.email }}</a>
+              <span class="cv-contact-phone" hidden></span>
               {% for social in cv.social_networks %}
                 <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer">{{ social.network }}</a>
               {% endfor %}
