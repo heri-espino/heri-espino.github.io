@@ -55,6 +55,8 @@
   const noEntriesButton = document.getElementById("cv-entries-none");
   const toggles = Array.from(root.querySelectorAll("[data-cv-section-toggle]"));
   const sections = Array.from(root.querySelectorAll(".cv-content [data-cv-section]"));
+  const phoneInput = document.getElementById("cv-phone");
+  const phoneContact = sourceDocument?.querySelector(".cv-contact-phone");
   const profileInput = document.getElementById("cv-profile-text");
   const profileParagraph = sourceDocument?.querySelector(".cv-research-profile");
   const sectionOrderList = document.getElementById("cv-section-order-list");
@@ -89,6 +91,8 @@
     !descriptionOptions ||
     !allEntriesButton ||
     !noEntriesButton ||
+    !phoneInput ||
+    !phoneContact ||
     !profileInput ||
     !profileParagraph ||
     !datePositionToggle ||
@@ -292,6 +296,15 @@
       // The visible CV and printed copies remain editable without persistence.
     }
   };
+
+  // Private contact information is deliberately temporary: no storage or URL.
+  const syncPhone = () => {
+    const number = phoneInput.value.trim();
+    phoneContact.textContent = number;
+    phoneContact.hidden = number.length === 0;
+  };
+  phoneInput.value = "";
+  syncPhone();
 
   // Both degree dates are independently editable in the current browser.
   // Reuse the original graduation key so older saved completion overrides
@@ -1188,6 +1201,10 @@
     }
     render();
   });
+  phoneInput.addEventListener("input", () => {
+    syncPhone();
+    renderPagedPreview();
+  });
   profileInput.addEventListener("input", () => {
     syncProfile();
     persistProfile();
@@ -1288,6 +1305,8 @@
     } catch (_error) {
       /* Storage disabled. */
     }
+    phoneInput.value = "";
+    syncPhone();
     profileInput.value = profileInput.defaultValue;
     syncProfile();
     try {

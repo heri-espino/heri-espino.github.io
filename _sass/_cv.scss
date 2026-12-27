@@ -319,7 +319,8 @@
   font-weight: 600;
 }
 
-.cv-tools select {
+.cv-tools select,
+.cv-tools input[type="tel"] {
   min-width: 0;
   width: 100%;
   border: 1px solid var(--global-divider-color);
@@ -862,6 +863,7 @@
 }
 
 .cv-page .cv-contact a,
+.cv-page .cv-contact-phone,
 .cv-page .cv-links a {
   overflow-wrap: anywhere;
 }
