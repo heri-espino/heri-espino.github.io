@@ -1080,6 +1080,13 @@ cv:
         url: "https://www.coursera.org/account/accomplishments/verify/EBDG9WII4BQN"
         highlights:
           - "Git workflows: used branches, pull requests, code review and GitHub Actions."
+      - name: "Building RAG Apps Using MongoDB"
+        role: "Course"
+        organization: "MongoDB"
+        date: "Dec 2026"
+        url: "https://www.credly.com/badges/9313d54c-4479-4068-b7ee-bc9a2f81c28c/public_url"
+        highlights:
+          - "RAG engineering: studied MongoDB vector search and retrieval workflows for LLM applications."
 
     Languages:
       - { name: Spanish, values: Native }

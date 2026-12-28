@@ -119,3 +119,5 @@
   issuer_key: datacamp
 - match: "pragmatic ai labs"
   issuer_key: pragmatic-ai
+- match: "mongodb"
+  issuer_key: mongodb
