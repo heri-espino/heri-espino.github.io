@@ -1100,7 +1100,7 @@ if (exists("_pages/cv.md")) {
   const completedResearchGroup = cvSources.split("    Completed Research:")[1]?.split("    Working Drafts & Notes:")[0] || "";
   const researchDraftGroup = cvSources.split("    Working Drafts & Notes:")[1]?.split("    Programming Experience:")[0] || "";
   const researchGroup = manuscriptResearchGroup + completedResearchGroup + researchDraftGroup;
-  const researchCount = [...manuscriptResearchGroup.matchAll(/^      - name: /gm)].length;
+  const researchCount = [...manuscriptResearchGroup.matchAll(/^      - name: (?!["']?(?:Supplementary|Supporting) )/gm)].length;
   const completedCount = [...completedResearchGroup.matchAll(/^      - name: /gm)].length;
   const draftCount = [...researchDraftGroup.matchAll(/^      - name: /gm)].length;
   if (researchCount !== 6 || completedCount !== 8 || draftCount !== 7) {
@@ -1110,7 +1110,6 @@ if (exists("_pages/cv.md")) {
   }
   const completedTitles = [
     "Stepping-Stone Volume Validation",
-    "TrendEstimation — Spectral Methods for Smoothing Parameter Selection",
     "Activation-Patching Effects Reproducibility",
     "Student Engagement and Adaptation",
     "Instructor Grade Heterogeneity",
@@ -1679,7 +1678,6 @@ if (exists("_pages/cv.md")) {
     !source.includes("https://zenodo.org/records/23432463") ||
     !source.includes("https://doi.org/10.5281/zenodo.21291269") ||
     !source.includes("https://doi.org/10.5281/zenodo.25036047") ||
-    !source.includes("https://doi.org/10.5281/zenodo.25614999") ||
     !renderer.includes('class="cv-zenodo-mark"') ||
     !renderer.includes("if link.doi") ||
     !/\{\{\s*-?\s*link\.doi\s*\|\s*escape\s*-?\s*\}\}/.test(renderer) ||

@@ -20,6 +20,7 @@ detail_image_alt: "First page of Spectral Methods for Smoothing Parameter Select
 pdf: /papers/spectral-methods-smoothing-parameter-selection.pdf
 secondary_pdf: /papers/spectral-methods-smoothing-parameter-selection-supplement.pdf
 secondary_pdf_label: Supplementary Material PDF
+secondary_image: /assets/img/portfolio/pdf-page-shots/spectral-methods-pls-supplement-first-page.avif
 resource_url: https://doi.org/10.5281/zenodo.25735199
 resource_label: Zenodo Reproducibility Package
 github: https://github.com/heri-espino/spectral-pls-reproducibility/releases/tag/v1.0.1
@@ -32,4 +33,16 @@ contributions:
 
 The manuscript and its supplementary material are **Under Review** at _Computational Statistics & Data Analysis_ (Elsevier).
 
-Heriberto Espino-Montelongo is first and corresponding author. The 12-page supplement gives derivations, exact certificates and additional benchmark results for the 18-page manuscript.
+Heriberto Espino-Montelongo is first and corresponding author.
+
+<section class="portfolio-reading-section" id="supplementary-material" aria-labelledby="supplementary-material-title">
+  <h2 id="supplementary-material-title">Supplementary Material</h2>
+  <p>The supplement gives deletion-score derivations, exact certificates for the cross-validation examples, and additional benchmark results.</p>
+  <p><a href="{{ page.secondary_pdf | relative_url }}">Read the Supplementary Material (PDF, 12 pages)</a></p>
+  <figure class="portfolio-supplement-first-page">
+    <a href="{{ page.secondary_pdf | relative_url }}" aria-label="Open the Supplementary Material PDF">
+      <img src="{{ page.secondary_image | relative_url }}" alt="First page of the Spectral Methods for Smoothing Parameter Selection supplement" loading="lazy" width="1240" height="1754">
+    </a>
+    <figcaption>Supplementary Material, page 1 of 12.</figcaption>
+  </figure>
+</section>

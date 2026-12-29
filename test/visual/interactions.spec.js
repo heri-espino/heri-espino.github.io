@@ -250,7 +250,6 @@ test("Elsevier journal publication remains in CV Manuscripts with concise DOI an
   await expect(cvJournal.locator(".cv-links a")).toHaveCount(2);
   await expect(cvJournal.locator('.cv-links a[href="' + doiUrl + '"]')).toHaveText("DOI: " + doi);
   await expect(cvJournal.locator('.cv-links a[href="https://heri-espino.github.io/papers/stepping-stone.html"]')).toHaveText("Portfolio");
-  await expect(source.locator("[data-cv-record]")).toHaveCount(6);
   await expect(page.locator('#cv-document [data-cv-section="published-articles-technical-writing"]')).not.toContainText(
     "Stepping–Stone diversion neighborhoods"
   );
@@ -787,6 +786,8 @@ test("CV migrates the old default graduation text and preserves other saved date
 
 test("CV preserves legacy saved manuscript-section order after renaming", async ({ page }) => {
   await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
+  const manuscripts = page.locator('#cv-sections [data-cv-section="manuscripts"] [data-cv-record]');
+  const manuscriptCount = await manuscripts.count();
   const original = await page.locator("#cv-sections > .cv-section").evaluateAll((nodes) => nodes.map((element) => element.dataset.cvSection));
   expect(original).toContain("manuscripts");
   const reversed = [...original].reverse();
@@ -797,8 +798,7 @@ test("CV preserves legacy saved manuscript-section order after renaming", async 
   const restored = await page.locator("#cv-sections > .cv-section").evaluateAll((nodes) => nodes.map((element) => element.dataset.cvSection));
   expect(restored).toEqual(reversed);
   expect(restored).not.toContain("submitted-manuscripts");
-  const manuscripts = page.locator('#cv-sections [data-cv-section="manuscripts"]');
-  await expect(manuscripts.locator("[data-cv-record]")).toHaveCount(6);
+  await expect(manuscripts).toHaveCount(manuscriptCount);
 });
 
 test("CV section order can be changed, survives reload, and resets to source order", async ({ page }) => {
@@ -840,7 +840,6 @@ test("CV defaults to Europass Minimal with right-hand settings and the requested
   const submitted = page.locator('#cv-sections [data-cv-section="manuscripts"]');
   const completed = page.locator('#cv-sections [data-cv-section="completed-research"]');
   const working = page.locator('#cv-sections [data-cv-section="working-drafts-notes"]');
-  await expect(submitted.locator("[data-cv-record]")).toHaveCount(6);
   const manuscriptOrder = await submitted.locator("[data-cv-record] .cv-entry-name").allTextContents();
   expect(manuscriptOrder[0]).toContain("Stepping–Stone diversion neighborhoods");
   expect(manuscriptOrder[1]).toContain("Unit-Region Factorization");
@@ -936,14 +935,16 @@ test("CV sections animate on interaction but honor reduced-motion and keyboard i
 });
 
 test("CV Wiley JFM submission and Papers page expose both PDFs and their first-page previews", async ({ page }) => {
+  const manuscriptPdf = "when-does-posterior-integration-change-option-values.pdf";
+  const supplementPdf = "when-does-posterior-integration-change-option-values-supplement.pdf";
   await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
-  const cvJfm = page.locator('#cv-sections [data-cv-section="manuscripts"] [data-cv-record]').filter({
-    hasText: "When Does Posterior Integration Change Option Values?",
-  });
-  await expect(cvJfm).toHaveCount(1);
-  await expect(cvJfm).toContainText("Wiley · The Journal of Futures Markets · Submitted");
-  await expect(cvJfm.locator(".cv-org-logo")).toHaveAttribute("src", /wiley\.com/);
-  await expect(cvJfm.locator(".cv-links a")).toHaveCount(3);
+  const records = page.locator('#cv-sections [data-cv-section="manuscripts"] [data-cv-record]');
+  for (const pdf of [manuscriptPdf, supplementPdf]) {
+    const record = records.filter({ has: page.locator(`.cv-links a[href$="${pdf}"]`) });
+    await expect(record).toHaveCount(1);
+    await expect(record).toContainText("Wiley · The Journal of Futures Markets · Submitted");
+    await expect(record.locator(".cv-org-logo")).toHaveAttribute("src", /wiley\.com/);
+  }
 
   await page.goto("/al-folio/papers/", { waitUntil: "networkidle" });
   const url = "/al-folio/papers/posterior-integration-volatility-wti-asian-options.html";
@@ -957,7 +958,7 @@ test("CV Wiley JFM submission and Papers page expose both PDFs and their first-p
   await expect(detail.locator(".portfolio-detail-preview")).toHaveAttribute("src", /jfm-posterior-integration-first-page\.webp/);
   await expect(detail.locator('a.portfolio-button[href$="when-does-posterior-integration-change-option-values.pdf"]')).toBeVisible();
   await expect(detail.locator('a.portfolio-button[href$="when-does-posterior-integration-change-option-values-supplement.pdf"]')).toBeVisible();
-  const supplement = detail.locator(".portfolio-supplement-first-page img");
+  const supplement = detail.locator("#supplementary-material .portfolio-supplement-first-page img");
   await expect(supplement).toBeVisible();
   await expect(supplement).toHaveAttribute("src", /jfm-posterior-integration-supplement-first-page\.webp/);
   // The supplement is lazy-loaded and may be below the mobile viewport.
@@ -976,10 +977,10 @@ test("CV author locations, Wiley submission month and quantum paper links remain
   await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
   const submitted = page.locator('#cv-sections [data-cv-section="manuscripts"]');
   const springer = submitted.locator("[data-cv-record]").filter({
-    hasText: "When Do Activation-Patching Effects Add Up?",
+    has: page.locator('.cv-links a[href$="espino_2026_activation-patching-effects-add-up.pdf"]'),
   });
   const wiley = submitted.locator("[data-cv-record]").filter({
-    hasText: "When Does Posterior Integration Change Option Values?",
+    has: page.locator('.cv-links a[href$="when-does-posterior-integration-change-option-values.pdf"]'),
   });
   await expect(springer.locator(".cv-location")).toHaveText("Puebla, Mexico");
   await expect(springer.locator(".cv-date")).toHaveText("Oct 2026");
@@ -2199,14 +2200,19 @@ test("CSDA spectral PLS manuscript appears in Papers and CV", async ({ page }) =
   await expect(page.locator(".portfolio-detail")).toContainText("Daniela Cortés-Toto");
   await expect(page.locator(`.portfolio-actions a[href$="${manuscriptPdf}"]`)).toHaveCount(1);
   await expect(page.locator(`.portfolio-actions a[href$="${supplementPdf}"]`)).toHaveCount(1);
+  await expect(page.locator(`#supplementary-material figure a[href$="${supplementPdf}"] img`)).toBeVisible();
   await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
-  const entry = page
-    .locator('#cv-document [data-cv-section="manuscripts"] [data-cv-record]')
-    .filter({ has: page.locator(`a[href$="${detailPage}"]`) });
-  await expect(entry).toHaveCount(1);
-  await expect(entry).toContainText("Under Review");
-  await expect(entry.locator(`a[href$="${manuscriptPdf}"]`)).toHaveCount(1);
-  await expect(entry.locator(`a[href$="${supplementPdf}"]`)).toHaveCount(1);
+  const records = page.locator('#cv-document [data-cv-section="manuscripts"] [data-cv-record]');
+  for (const pdf of [manuscriptPdf, supplementPdf]) {
+    const record = records.filter({ has: page.locator(`.cv-links a[href$="${pdf}"]`) });
+    await expect(record).toHaveCount(1);
+    await expect(record).toContainText("Under Review");
+  }
+  const packageRecord = page.locator('#cv-document [data-cv-section="completed-research"] [data-cv-record]').filter({
+    has: page.locator(`.cv-links a[href$="${detailPage}"]`),
+  });
+  await expect(packageRecord.locator(".cv-entry-name")).toHaveText("Spectral Methods for Smoothing Parameter Selection");
+  await expect(packageRecord.locator('.cv-links a[href$="/releases/tag/v1.0.1"]')).toBeVisible();
 });
 
 test("CV mathematics competitions display official titles instead of generic subtitles", async ({ page }) => {

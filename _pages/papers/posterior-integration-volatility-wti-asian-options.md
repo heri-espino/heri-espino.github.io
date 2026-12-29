@@ -5,6 +5,7 @@ portfolio_type: paper
 pdf: /papers/when-does-posterior-integration-change-option-values.pdf
 secondary_pdf: /papers/when-does-posterior-integration-change-option-values-supplement.pdf
 secondary_pdf_label: Supporting Information PDF
+secondary_image: /assets/img/portfolio/jfm-posterior-integration-supplement-first-page.webp
 importance: 35
 card_kind: "Submitted manuscript"
 title: "When Does Posterior Integration Change Option Values? Evidence from WTI Average Price Options"
@@ -29,17 +30,16 @@ contributions:
 
 **Submission:** _The Journal of Futures Markets_ (Wiley). This is a submitted manuscript, **not** a published or accepted article. The main PDF is anonymous for journal review.
 
-**Files:** [Read the main manuscript (PDF, 10 pages)]({{ '/papers/when-does-posterior-integration-change-option-values.pdf' | relative_url }}) · [Read Supporting Information (PDF, 3 pages)]({{ '/papers/when-does-posterior-integration-change-option-values-supplement.pdf' | relative_url }}).
-
-The preview beside this article is the **complete first page of the main manuscript**. The companion document has its own first-page preview below.
-
-### Supporting Information — first page
-
-<figure class="portfolio-supplement-first-page">
-  <a href="{{ '/papers/when-does-posterior-integration-change-option-values-supplement.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="Open the full Supporting Information PDF">
-    <img src="{{ '/assets/img/portfolio/jfm-posterior-integration-supplement-first-page.webp' | relative_url }}" alt="Complete first page of Supporting Information: When Does Posterior Integration Change Option Values? Evidence from WTI Average Price Options" loading="lazy" width="1150">
-  </a>
-  <figcaption>Supporting Information, page 1 of 3. Select the preview to open the full supplementary PDF.</figcaption>
-</figure>
-
 **Interpretation:** The paper distinguishes a small posterior-integration correction from uncertainty in theoretical model prices. Conditional market-price comparisons use the observed valuation-date futures curve and settlement-price proxies. Sparse recorded trading, unverified vendor timestamps and the one-factor futures-correlation assumption limit the economic interpretation. Commercially licensed Barchart/Databento datasets are not distributed with these documents.
+
+<section class="portfolio-reading-section" id="supplementary-material" aria-labelledby="supplementary-material-title">
+  <h2 id="supplementary-material-title">Supporting Information</h2>
+  <p>The anonymous supplement contains the full volatility benchmark table, numerical-agreement and calibration checks, and sensitivity analyses for liquidity and futures correlation.</p>
+  <p><a href="{{ page.secondary_pdf | relative_url }}">Read the Supporting Information (PDF, 3 pages)</a></p>
+  <figure class="portfolio-supplement-first-page">
+    <a href="{{ page.secondary_pdf | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="Open the Supporting Information PDF">
+      <img src="{{ page.secondary_image | relative_url }}" alt="First page of Supporting Information for When Does Posterior Integration Change Option Values?" loading="lazy" width="1150" height="1489">
+    </a>
+    <figcaption>Supporting Information, page 1 of 3.</figcaption>
+  </figure>
+</section>

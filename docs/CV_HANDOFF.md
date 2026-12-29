@@ -2035,6 +2035,8 @@ The owner confirms **Under Review** for the revised _Spectral Methods for Smooth
 
 The archive card uses Figure 1 cropped from page 12 of the revised manuscript. The detail preview uses its full first page. Zenodo DOI `10.5281/zenodo.25735199` identifies the v1.0.1 reproducibility package.
 
+The Spectral Methods, Activation-Patching and WTI companions now have individual CV entries under Manuscripts and dedicated, linkable sections on their paper pages. Those sections use complete first-page previews from the existing supplement PDFs. The Completed Research record named **Spectral Methods for Smoothing Parameter Selection** links to the matching **v1.0.1** Zenodo deposit and GitHub release.
+
 ## 2026-12-24 — CI policy supersedes historical content assertions
 
 See [CI/CD policy](CI_CD.md). The current YAML remains the authoritative public CV. A passing deployment no longer requires restoring prior wording, optional metadata, dates or counts. Browser/print diagnostics are manual; update stale fixtures to reflect current owner data only when working on those diagnostics. PR #119 was already merged before the CI refactor, so this change leaves the CV itself untouched.
