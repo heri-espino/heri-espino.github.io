@@ -2188,22 +2188,25 @@ test("CV OIMU 2026 participation is visible in reading and print", async ({ page
 });
 
 test("CSDA spectral PLS manuscript appears in Papers and CV", async ({ page }) => {
+  const detailPage = "spectral-algorithms-pls-selection.html";
+  const manuscriptPdf = "spectral-methods-smoothing-parameter-selection.pdf";
+  const supplementPdf = "spectral-methods-smoothing-parameter-selection-supplement.pdf";
   await page.goto("/al-folio/papers/", { waitUntil: "networkidle" });
-  const card = page
-    .locator("#submitted-manuscripts .portfolio-card")
-    .filter({ hasText: "Spectral algorithms for smoothness-indexed penalized least-squares selection" });
+  const card = page.locator("#submitted-manuscripts .portfolio-card").filter({ has: page.locator(`h3 a[href$="${detailPage}"]`) });
   await expect(card).toHaveCount(1);
   await expect(card).toContainText("Under Review");
   await card.locator("h3 a").click();
   await expect(page.locator(".portfolio-detail")).toContainText("Daniela Cortés-Toto");
-  await expect(page.locator('.portfolio-actions a[href="/al-folio/papers/espino_2026_spectral-algorithms-pls-selection.pdf"]')).toHaveCount(1);
+  await expect(page.locator(`.portfolio-actions a[href$="${manuscriptPdf}"]`)).toHaveCount(1);
+  await expect(page.locator(`.portfolio-actions a[href$="${supplementPdf}"]`)).toHaveCount(1);
   await page.goto("/al-folio/cv/", { waitUntil: "networkidle" });
   const entry = page
     .locator('#cv-document [data-cv-section="manuscripts"] [data-cv-record]')
-    .filter({ hasText: "Spectral algorithms for smoothness-indexed penalized least-squares selection" });
+    .filter({ has: page.locator(`a[href$="${detailPage}"]`) });
   await expect(entry).toHaveCount(1);
-  await expect(entry.locator(".cv-date")).toHaveText("Dec 2026");
   await expect(entry).toContainText("Under Review");
+  await expect(entry.locator(`a[href$="${manuscriptPdf}"]`)).toHaveCount(1);
+  await expect(entry.locator(`a[href$="${supplementPdf}"]`)).toHaveCount(1);
 });
 
 test("CV mathematics competitions display official titles instead of generic subtitles", async ({ page }) => {

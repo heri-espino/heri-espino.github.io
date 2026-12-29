@@ -2029,6 +2029,12 @@ Owner supplied the 21-page blinded Elsevier-format draft and requested publicati
 
 The owner confirms that Hyperplane sweep rounding for the maximum cut problem is **Under Review** at Elsevier Applied Soft Computing in Dec 2026 and that Heriberto Espino-Montelongo is first author. Move the record from working drafts into Submitted Manuscripts; CV role First Author. Papers counts: 5 submitted, 3 published/writing, 4 research notes, 4 internal. CV Manuscripts: one published and five pending. Preserve the anonymous PDF unchanged, the original convergence figure and provenance, and do not infer coauthors, corresponding authorship, acceptance or DOI. Keep source and rendered checks synchronized and redeploy.
 
+## 2026-12-28 — Revised spectral smoothing manuscript and supplement
+
+The owner confirms **Under Review** for the revised _Spectral Methods for Smoothing Parameter Selection in Finite-Difference Penalized Least Squares_ and its supplement. The existing Computational Statistics & Data Analysis entry and canonical detail URL are retained. The CV and detail page link to the supplied 18-page manuscript and its 12-page supplement. The previous PDF remains at its original public URL.
+
+The archive card uses Figure 1 cropped from page 12 of the revised manuscript. The detail preview uses its full first page. Zenodo DOI `10.5281/zenodo.25735199` identifies the v1.0.1 reproducibility package.
+
 ## 2026-12-24 — CI policy supersedes historical content assertions
 
 See [CI/CD policy](CI_CD.md). The current YAML remains the authoritative public CV. A passing deployment no longer requires restoring prior wording, optional metadata, dates or counts. Browser/print diagnostics are manual; update stale fixtures to reflect current owner data only when working on those diagnostics. PR #119 was already merged before the CI refactor, so this change leaves the CV itself untouched.
